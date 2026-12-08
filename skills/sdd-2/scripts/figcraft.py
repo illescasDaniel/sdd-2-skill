@@ -846,10 +846,16 @@ def cmd_check(args):
             short = manifest.get("design_sha256", "")[:12]
             if short and short not in line:
                 warns.append("the **Design file:** line does not record the approved sha256 %s" % short)
+        approved_pngs = {}
+        if manifest_path.is_file():
+            approved_pngs = {f.get("file"): f.get("sha256") for f in manifest.get("frames", [])}
         for row in rows:
             png = exports / (slug(row["frame"]) + ".png")
             if not png.is_file():
                 errs.append("Design is approved but frame %r has no export %s" % (row["frame"], png))
+            elif png.name in approved_pngs and approved_pngs[png.name] != sha256(png):
+                errs.append("export %s changed after approval (sha256 differs from manifest.json): the exports are "
+                            "the record of what was approved; restore them, or reopen the proposal" % png.name)
             elif "](assets/%s/design/%s)" % (page.stem, png.name) not in text:
                 warns.append("export %s is not embedded in the page" % png.name)
     return report(page, errs, warns)

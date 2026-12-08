@@ -44,8 +44,8 @@ The template is [skills/sdd-2/assets/feature.md](../skills/sdd-2/assets/feature.
 
 | Command | Checks |
 |---|---|
-| `md_view.py --check PAGE` | Structure, statuses, gates, the mirror between Design, Spec and Architecture (failure and scenario IDs), open questions at approval, embedded exports at approval, remote or missing assets |
-| `figcraft.py check PAGE` | The Design frame table against the proposal (frames it adds or changes, scenario annotations, edits made on the main side by mistake), and after approval the exports and the design file's hash |
+| `md_view.py --check PAGE` | Structure, statuses, gates, the mirror between Design, Spec and Architecture (failure and scenario IDs), open questions and `{{unknown values}}` at approval, quality words in Spec with no measure, embedded exports at approval, remote or missing assets |
+| `figcraft.py check PAGE` | The Design frame table against the proposal (frames it adds or changes, scenario annotations, edits made on the main side by mistake), and after approval the exports and the hashes of the design file and of every exported PNG |
 | `figcraft.py audit FILE` | FigCraft's own design review: spacing grid, radii, type, colour, contrast, copy, naming |
 | `mermaid_check.py PAGE` | Parses every Mermaid block with Mermaid CLI; can write SVGs |
 
@@ -72,11 +72,13 @@ The offline tests cover:
 - the page lint and views (`md_view.py`);
 - the Mermaid helper;
 - `figcraft.py`, run against a fake FigCraft CLI;
-- the plugin manifests.
+- the plugin manifests;
+- seeded faults (`tests/test_seeded_faults.py`): the approved example is broken one way at a time (a scenario or failure missing from Spec, an open question or `{{unknown value}}` at approval, no approval row, exports not embedded, and more), and the lint must fail on each.
 
 When FigCraft is installed, more tests run against it:
 - They build the example's main design and its proposal headless, then audit, export, check and compare it.
 - They merge proposals into the main design, including two parallel ones that conflict, resolved with `--resolve`.
 - They start the plugin's MCP server and confirm that writes outside the root are refused.
+- They seed faults for `figcraft.py check`: a renamed frame, a frame without a scenario, and a deleted or edited export, design file or manifest.
 
 CI does not install FigCraft, so it skips those tests. Behavioural cases that run a real agent are in [evals/](../evals/README.md).

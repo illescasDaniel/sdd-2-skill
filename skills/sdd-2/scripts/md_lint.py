@@ -34,6 +34,41 @@ DESIGN_LINE = re.compile(r"^\*\*(Design file|UI design):\*\*", re.M)
 
 NO_QUESTIONS = re.compile(r"^\W*(none|no open questions)\b", re.I)
 
+PLACEHOLDER = re.compile(r"\{\{[^{}\n]*\}\}")
+
+# Words that promise a quality without a measure. The spec is what the unattended build is judged against, so
+# "fast" or "scalable" needs a number (or a named threshold) in the same sentence.
+VAGUE = re.compile(r"\b(fast|faster|quick|quickly|slow|scalable|efficient|efficiently|performant|responsive|"
+                   r"user-friendly|intuitive|robust|seamless|seamlessly|reasonable|reasonably|lightweight|"
+                   r"high[- ]performance|low[- ]latency|as soon as possible|in a timely manner)\b", re.I)
+
+def contract_sentences(text):
+    """(line number, sentence) for prose and table cells, without code, quoted copy or Mermaid."""
+    for number, line in enumerate(text.split("\n"), 1):
+        line = re.sub(r"`[^`]*`", " ", line)
+        line = re.sub(r"\"[^\"]*\"|\u201c[^\u201d]*\u201d", " ", line)
+        for part in re.split(r"\s*\|\s*|(?<=[.!?;])\s+", line):
+            if part.strip():
+                yield number, part.strip()
+
+def check_contract_words(seen, approved, errs, warns):
+    """{{placeholders}} block the approval; vague quality words without a number are flagged."""
+    for tid in ("design", "spec", "arch"):
+        if tid not in seen:
+            continue
+        text = unfenced(seen[tid]["lines"])
+        for value in sorted(set(PLACEHOLDER.findall(text))):
+            (errs if approved else warns).append(
+                "%s: unknown value %s%s" % (TAB_NAMES[tid], value, " in an approved tab; settle it and approve again"
+                                             if approved else "; settle it (ask the user) before the approval"))
+        if tid != "spec":
+            continue
+        for _, sentence in contract_sentences(text):
+            word = VAGUE.search(sentence)
+            if word and not re.search(r"\d", sentence):
+                warns.append("Spec: %r has no measure (a number or a named threshold): %s"
+                             % (word.group(0), sentence[:90]))
+
 def check_diagrams(lines, errs):
     """Cheap structural check of each ```mermaid block; mermaid_check.py parses them for real."""
     for number, source in mermaid_blocks(lines):
@@ -58,6 +93,19 @@ def open_questions(glance_lines):
             items.append(line.strip())
     return items
 
+SCENARIO_DEF = re.compile(r"^\s*(?:\|\s*|[-*]\s+|#{2,6}\s+)?(?:\*\*)?(S\d+)\b\s*(\([^)]*\))?")
+
+def defined_scenarios(spec_text):
+    """Scenario IDs that Spec defines (a table row, bullet, heading or bold line that starts with the ID), plus the
+    failure IDs in parentheses after them: "S2 (F1)". A mere mention, such as a traceability row, defines nothing."""
+    ids = set()
+    for line in spec_text.split("\n"):
+        m = SCENARIO_DEF.match(line)
+        if m:
+            ids.add(m.group(1))
+            ids.update(FAILURE_ID.findall(m.group(2) or ""))
+    return ids
+
 def check_proposal(seen, errs, warns):
     """The proposal is one approval over Design, Spec and Architecture, so the three must mirror each other."""
     design = seen.get("design")
@@ -68,7 +116,8 @@ def check_proposal(seen, errs, warns):
     problems = errs if approved else warns
     if status.startswith("n/a"):
         return
-    spec_ids = set(SCENARIO_ID.findall(tab_text(seen, "spec")) + FAILURE_ID.findall(tab_text(seen, "spec")))
+    check_contract_words(seen, approved, errs, warns)
+    spec_ids = defined_scenarios(tab_text(seen, "spec"))
     for fid in sorted(set(FAILURE_ID.findall(tab_text(seen, "design"))), key=lambda x: int(x[1:])):
         if fid not in spec_ids:
             problems.append("mirror: failure %s is in Design but not in Spec; every design failure maps to a scenario" % fid)

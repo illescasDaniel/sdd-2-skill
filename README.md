@@ -47,7 +47,7 @@ The plugin includes the skill and FigCraft's headless MCP server. To use it as a
 | [Install](docs/install.md) | Plugin, plain skill, requirements and limits |
 | [Guide](docs/guide.md) | The flow, the page and its tabs, the checks, tests |
 | [FigCraft](docs/figcraft.md) | Headless and headed design, the `figcraft.py` commands |
-| [Evaluation](docs/evaluation.md) | SkillEvaluator: Tier 1 passed on 0.2.0; Tier 2 and quality A 100/100 measured on 0.1.0. Behavioural cases: 14 of 14 runs with the plugin passed, incl. `claude plugin eval` ([evals](evals/README.md)) |
+| [Evaluation](docs/evaluation.md) | SkillEvaluator: Tier 1 passed on 0.2.0; Tier 2 and quality A 100/100 measured on 0.1.0. Behavioural cases: 15 of 15 runs with the plugin passed, incl. `claude plugin eval` ([evals](evals/README.md)) |
 | [The skill](skills/sdd-2/SKILL.md) | What the agent reads |
 | [Contributing](CONTRIBUTING.md) | How a merge to `main` reaches users, and when to bump the version |
 

@@ -28,6 +28,7 @@ def load(name, path):
 
 
 sys.path.insert(0, str(SKILL / 'scripts'))  # md_view imports its renderer from the same folder
+import md_lint as lint  # noqa: E402
 import md_render as render  # noqa: E402
 md = load('md_view', MD_VIEW)
 mermaid_check = load('mermaid_check', MERMAID_CHECK)
@@ -347,6 +348,32 @@ class ProposalLintTests(unittest.TestCase):
         rc, out = self.check(approved_template().replace('| Proposal | 2026-12-07 | Design, Spec, Architecture | "approved" |', '| (none yet) | | | |'))
         self.assertEqual(rc, 1)
         self.assertIn('no row for it', out)
+
+
+    def test_only_lines_that_start_with_an_id_define_a_scenario(self):
+        spec = '| S1 | Given\n- **S2 (F1, F3).** Given\n#### S4 (F2) Export\n**S5.** x\n| `Report` | S9 (F8) | test'
+        self.assertEqual(lint.defined_scenarios(spec), {'S1', 'S2', 'S4', 'S5', 'F1', 'F2', 'F3'})
+
+    def test_vague_spec_words_need_a_measure(self):
+        anchor = 'and no file is created |'
+        text = TEMPLATE.read_text(encoding='utf-8')
+        self.assertIn(anchor, text)
+        rc, out = self.check(text.replace(anchor, anchor + '\n\nThe export is fast and scalable.', 1))
+        self.assertEqual(rc, 0, out)
+        self.assertIn("Spec: 'fast' has no measure", out)
+        rc, out = self.check(text.replace(anchor, anchor + '\n\nThe export is fast: under 2 s for 50 000 rows.', 1))
+        self.assertNotIn('has no measure', out)
+        rc, out = self.check(text.replace(anchor, anchor + '\n\nThe toast says "Export was fast" and `fast_path()` runs.', 1))
+        self.assertNotIn('has no measure', out)
+
+    def test_placeholders_block_the_approval(self):
+        anchor = 'and no file is created |'
+        rc, out = self.check(TEMPLATE.read_text(encoding='utf-8').replace(anchor, anchor + '\n\nThe limit is {{max rows}}.', 1))
+        self.assertEqual(rc, 0, out)
+        self.assertIn('warning: Spec: unknown value {{max rows}}; settle it', out)
+        rc, out = self.check(approved_template().replace(anchor, anchor + '\n\nThe limit is {{max rows}}.', 1))
+        self.assertEqual(rc, 1)
+        self.assertIn('error: Spec: unknown value {{max rows}} in an approved tab', out)
 
 
 class ProposalViewTests(unittest.TestCase):

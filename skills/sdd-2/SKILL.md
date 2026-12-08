@@ -3,10 +3,10 @@ name: sdd-2
 description: 'Use when SDD is adopted for a new or changed screen, API, schema or job: approve one FigCraft or Mermaid design, spec and architecture, then build test-first with fresh reviews. Not for tiny fixes.'
 license: MIT
 permissions: [shell, file_read, file_write, env]
-version: "0.2.0"
+version: "0.3.0"
 metadata:
   author: Daniel Illescas Romero <illescas.daniel@protonmail.com>
-  version: "0.2.0"
+  version: "0.3.0"
   tags: [spec-driven-development, markdown, figcraft, design-review, single-approval, experiment]
 ---
 
