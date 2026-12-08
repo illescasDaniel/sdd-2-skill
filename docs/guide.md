@@ -1,0 +1,48 @@
+# sdd-2 guide
+
+## Origin
+
+sdd-2 started as the experimental Markdown variant of [sdd-html-feature-skill](https://github.com/illescasDaniel/sdd-html-feature-skill) (`sdd-html-feature-beta-md`, branch `claude/sdd-single-phase-design-cffrt3`, commit `444434b`, version 0.3.0). That branch replaced the three approval gates of the HTML skill with one, and by then had little in common with the original, so it moved here under a new name. Version 0.4.0 adds the FigCraft tooling: the design procedure was rewritten after trying FigCraft 0.20.0, because the 0.3.0 draft described a different project of the same name (a Figma plugin).
+
+The rules on spec contents, failure handling, trust boundaries, human checkpoints and subagent cost come from a study guide for the Anthropic Partner Academy CCDV-F course (December 2026); the skill cites it where it is used.
+
+## The page
+
+One page per feature, `sdd/<feature>.md`, with six tabs as `## ` sections: Design, Spec, Architecture, Build, Verify, Approvals. Each tab has a `> status:` line, an `### At a glance` section (what a reader decides from) and a `### Detailed report`. A tab that does not apply stays, with status `n/a` and the reason.
+
+| Tab | Holds |
+|---|---|
+| Design | The user outcome, the FigCraft frame table or the Mermaid diagrams, the walkthrough, alternatives, current system, open questions, and the one approval gate |
+| Spec | Contracts, Given/When/Then scenarios with stable IDs, success criteria, failure handling, budgets, trust boundary, rollout, autonomy boundary, traceability ([checklist](../skills/sdd-2/references/spec-contents.md)) |
+| Architecture | Dependency diagram, interfaces, file plan, test approach |
+| Build | Test-first progress and "How to run" for the QA tester |
+| Verify | The two reviewers' verdicts verbatim, the findings and what happened to each, and the handoff gate |
+| Approvals | Only approvals received in chat |
+
+The template is [skills/sdd-2/assets/feature.md](../skills/sdd-2/assets/feature.md); [examples/csv-export](../examples/README.md) shows the same feature approved.
+
+## Showing the page in chat
+
+`md_view.py` renders a tab, or the `proposal` view (the three proposal glances and the gate), as a self-contained HTML fragment under 12 KB for the host's HTML renderer. A host with an HTML renderer (Claude desktop, T3 Code, Codex) always gets the HTML view, never Markdown. Check ToolSearch and the host instructions before deciding a host has none, call the renderer, and use `--format md` only on a host with no HTML renderer at all or after the renderer returned an error that you quote in chat.
+
+## Checks
+
+| Command | Checks |
+|---|---|
+| `md_view.py --check PAGE` | Structure, statuses, gates, the mirror between Design, Spec and Architecture (failure and scenario IDs), open questions at approval, embedded exports at approval, remote or missing assets |
+| `figcraft.py check PAGE` | The Design frame table against the `.figcraft` file (frames, node IDs, scenario annotations), and after approval the exports and the design file's hash |
+| `figcraft.py audit FILE` | FigCraft's own design review: spacing grid, radii, type, colour, contrast, copy, naming |
+| `mermaid_check.py PAGE` | Parses every Mermaid block with Mermaid CLI; can write SVGs |
+
+## FigCraft modes
+
+- **Headless** (default): `figcraft-cli mcp --headless` with read and write roots. Use it through `figcraft.py call` (nothing to register) or register it in the host with the command `figcraft.py mcp-config` prints.
+- **Headed**: start the app with `figcraft --control PORT` and the same roots, then `figcraft.py call ... --attach PORT`. Edits appear live on the canvas; comments can be read with `comment.list`. `--attach` is deprecated in FigCraft 0.20.0 in favour of an ArtCraft Launcher switch that was not tried.
+
+What was verified and what was not is listed in [design-tool.md](../skills/sdd-2/references/design-tool.md).
+
+## Project instructions (AGENTS.md / CLAUDE.md)
+
+To make every agent in a project follow approved pages, add a paragraph like this:
+
+> Features are specified in `sdd/<feature>.md` (sdd-2 skill). Before changing code a page covers (`sdd-covers` in its frontmatter), read the page. Do not edit an approved design file in `sdd/design/` or change approved behaviour without a new approval in chat.

@@ -1,0 +1,2855 @@
+[
+ {
+  "tool": "create_node",
+  "args": {
+   "type": "frame",
+   "name": "Report / default",
+   "x": 0,
+   "y": 0,
+   "width": 1280,
+   "height": 720,
+   "props": {
+    "layout": "vertical",
+    "padding": 32,
+    "gap": 16,
+    "fill": "#F8FAFC",
+    "sizingV": "fixed"
+   },
+   "children": [
+    {
+     "type": "text",
+     "name": "Title",
+     "text": "Sales report",
+     "props": {
+      "fontFamily": "Inter",
+      "fontSize": 24,
+      "fontStyle": "SemiBold",
+      "fill": "#0F172A"
+     }
+    },
+    {
+     "type": "frame",
+     "name": "Toolbar",
+     "props": {
+      "layout": "horizontal",
+      "gap": 12,
+      "crossAlign": "center",
+      "sizingH": "fill",
+      "sizingV": "hug",
+      "wrap": false,
+      "crossGap": 0,
+      "fill": "none"
+     },
+     "children": [
+      {
+       "type": "frame",
+       "name": "Button / Filters",
+       "props": {
+        "layout": "horizontal",
+        "padding": [
+         8,
+         16,
+         8,
+         16
+        ],
+        "cornerRadius": 8,
+        "sizingH": "hug",
+        "sizingV": "hug",
+        "fill": "#FFFFFF",
+        "stroke": "#E2E8F0",
+        "strokeWeight": 1
+       },
+       "children": [
+        {
+         "type": "text",
+         "name": "Label",
+         "text": "Filters",
+         "props": {
+          "fontFamily": "Inter",
+          "fontSize": 14,
+          "fontStyle": "SemiBold",
+          "fill": "#0F172A"
+         }
+        }
+       ]
+      },
+      {
+       "type": "frame",
+       "name": "Button / Export CSV",
+       "props": {
+        "layout": "horizontal",
+        "padding": [
+         8,
+         16,
+         8,
+         16
+        ],
+        "cornerRadius": 8,
+        "sizingH": "hug",
+        "sizingV": "hug",
+        "fill": "#2563EB",
+        "stroke": null,
+        "strokeWeight": 1
+       },
+       "children": [
+        {
+         "type": "text",
+         "name": "Label",
+         "text": "Export CSV",
+         "props": {
+          "fontFamily": "Inter",
+          "fontSize": 14,
+          "fontStyle": "SemiBold",
+          "fill": "#FFFFFF"
+         }
+        }
+       ]
+      },
+      {
+       "type": "text",
+       "name": "Row count",
+       "text": "128 rows",
+       "props": {
+        "fontFamily": "Inter",
+        "fontSize": 13,
+        "fontStyle": "Regular",
+        "fill": "#64748B"
+       }
+      }
+     ]
+    },
+    {
+     "type": "frame",
+     "name": "Table",
+     "props": {
+      "layout": "vertical",
+      "sizingH": "fill",
+      "sizingV": "hug",
+      "cornerRadius": 8,
+      "clip": true,
+      "stroke": "#E2E8F0",
+      "strokeWeight": 1,
+      "fill": "#FFFFFF"
+     },
+     "children": [
+      {
+       "type": "frame",
+       "name": "Header row",
+       "props": {
+        "layout": "horizontal",
+        "padding": [
+         12,
+         16,
+         12,
+         16
+        ],
+        "gap": 16,
+        "sizingH": "fill",
+        "sizingV": "hug",
+        "fill": "#F1F5F9",
+        "strokeSides": [
+         0,
+         0,
+         1,
+         0
+        ],
+        "stroke": "#E2E8F0",
+        "strokeWeight": 1
+       },
+       "children": [
+        {
+         "type": "text",
+         "name": "Cell 1",
+         "text": "Date",
+         "props": {
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontStyle": "SemiBold",
+          "fill": "#475569",
+          "sizingH": "fill"
+         }
+        },
+        {
+         "type": "text",
+         "name": "Cell 2",
+         "text": "Region",
+         "props": {
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontStyle": "SemiBold",
+          "fill": "#475569",
+          "sizingH": "fill"
+         }
+        },
+        {
+         "type": "text",
+         "name": "Cell 3",
+         "text": "Product",
+         "props": {
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontStyle": "SemiBold",
+          "fill": "#475569",
+          "sizingH": "fill"
+         }
+        },
+        {
+         "type": "text",
+         "name": "Cell 4",
+         "text": "Amount",
+         "props": {
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontStyle": "SemiBold",
+          "fill": "#475569",
+          "sizingH": "fill"
+         }
+        }
+       ]
+      },
+      {
+       "type": "frame",
+       "name": "Row",
+       "props": {
+        "layout": "horizontal",
+        "padding": [
+         12,
+         16,
+         12,
+         16
+        ],
+        "gap": 16,
+        "sizingH": "fill",
+        "sizingV": "hug",
+        "fill": "#FFFFFF",
+        "strokeSides": [
+         0,
+         0,
+         1,
+         0
+        ],
+        "stroke": "#E2E8F0",
+        "strokeWeight": 1
+       },
+       "children": [
+        {
+         "type": "text",
+         "name": "Cell 1",
+         "text": "2026-12-01",
+         "props": {
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontStyle": "Regular",
+          "fill": "#0F172A",
+          "sizingH": "fill"
+         }
+        },
+        {
+         "type": "text",
+         "name": "Cell 2",
+         "text": "North",
+         "props": {
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontStyle": "Regular",
+          "fill": "#0F172A",
+          "sizingH": "fill"
+         }
+        },
+        {
+         "type": "text",
+         "name": "Cell 3",
+         "text": "Desk lamp",
+         "props": {
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontStyle": "Regular",
+          "fill": "#0F172A",
+          "sizingH": "fill"
+         }
+        },
+        {
+         "type": "text",
+         "name": "Cell 4",
+         "text": "€ 1 240.00",
+         "props": {
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontStyle": "Regular",
+          "fill": "#0F172A",
+          "sizingH": "fill"
+         }
+        }
+       ]
+      },
+      {
+       "type": "frame",
+       "name": "Row",
+       "props": {
+        "layout": "horizontal",
+        "padding": [
+         12,
+         16,
+         12,
+         16
+        ],
+        "gap": 16,
+        "sizingH": "fill",
+        "sizingV": "hug",
+        "fill": "#FFFFFF",
+        "strokeSides": [
+         0,
+         0,
+         1,
+         0
+        ],
+        "stroke": "#E2E8F0",
+        "strokeWeight": 1
+       },
+       "children": [
+        {
+         "type": "text",
+         "name": "Cell 1",
+         "text": "2026-12-02",
+         "props": {
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontStyle": "Regular",
+          "fill": "#0F172A",
+          "sizingH": "fill"
+         }
+        },
+        {
+         "type": "text",
+         "name": "Cell 2",
+         "text": "South",
+         "props": {
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontStyle": "Regular",
+          "fill": "#0F172A",
+          "sizingH": "fill"
+         }
+        },
+        {
+         "type": "text",
+         "name": "Cell 3",
+         "text": "Monitor arm",
+         "props": {
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontStyle": "Regular",
+          "fill": "#0F172A",
+          "sizingH": "fill"
+         }
+        },
+        {
+         "type": "text",
+         "name": "Cell 4",
+         "text": "€ 860.50",
+         "props": {
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontStyle": "Regular",
+          "fill": "#0F172A",
+          "sizingH": "fill"
+         }
+        }
+       ]
+      },
+      {
+       "type": "frame",
+       "name": "Row",
+       "props": {
+        "layout": "horizontal",
+        "padding": [
+         12,
+         16,
+         12,
+         16
+        ],
+        "gap": 16,
+        "sizingH": "fill",
+        "sizingV": "hug",
+        "fill": "#FFFFFF",
+        "strokeSides": [
+         0,
+         0,
+         1,
+         0
+        ],
+        "stroke": "#E2E8F0",
+        "strokeWeight": 1
+       },
+       "children": [
+        {
+         "type": "text",
+         "name": "Cell 1",
+         "text": "2026-12-03",
+         "props": {
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontStyle": "Regular",
+          "fill": "#0F172A",
+          "sizingH": "fill"
+         }
+        },
+        {
+         "type": "text",
+         "name": "Cell 2",
+         "text": "East",
+         "props": {
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontStyle": "Regular",
+          "fill": "#0F172A",
+          "sizingH": "fill"
+         }
+        },
+        {
+         "type": "text",
+         "name": "Cell 3",
+         "text": "Desk lamp",
+         "props": {
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontStyle": "Regular",
+          "fill": "#0F172A",
+          "sizingH": "fill"
+         }
+        },
+        {
+         "type": "text",
+         "name": "Cell 4",
+         "text": "€ 412.00",
+         "props": {
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontStyle": "Regular",
+          "fill": "#0F172A",
+          "sizingH": "fill"
+         }
+        }
+       ]
+      },
+      {
+       "type": "frame",
+       "name": "Row",
+       "props": {
+        "layout": "horizontal",
+        "padding": [
+         12,
+         16,
+         12,
+         16
+        ],
+        "gap": 16,
+        "sizingH": "fill",
+        "sizingV": "hug",
+        "fill": "#FFFFFF",
+        "strokeSides": [
+         0,
+         0,
+         1,
+         0
+        ],
+        "stroke": "#E2E8F0",
+        "strokeWeight": 1
+       },
+       "children": [
+        {
+         "type": "text",
+         "name": "Cell 1",
+         "text": "2026-12-04",
+         "props": {
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontStyle": "Regular",
+          "fill": "#0F172A",
+          "sizingH": "fill"
+         }
+        },
+        {
+         "type": "text",
+         "name": "Cell 2",
+         "text": "West",
+         "props": {
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontStyle": "Regular",
+          "fill": "#0F172A",
+          "sizingH": "fill"
+         }
+        },
+        {
+         "type": "text",
+         "name": "Cell 3",
+         "text": "Keyboard",
+         "props": {
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontStyle": "Regular",
+          "fill": "#0F172A",
+          "sizingH": "fill"
+         }
+        },
+        {
+         "type": "text",
+         "name": "Cell 4",
+         "text": "€ 2 015.75",
+         "props": {
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontStyle": "Regular",
+          "fill": "#0F172A",
+          "sizingH": "fill"
+         }
+        }
+       ]
+      },
+      {
+       "type": "frame",
+       "name": "Row",
+       "props": {
+        "layout": "horizontal",
+        "padding": [
+         12,
+         16,
+         12,
+         16
+        ],
+        "gap": 16,
+        "sizingH": "fill",
+        "sizingV": "hug",
+        "fill": "#FFFFFF",
+        "strokeSides": [
+         0,
+         0,
+         1,
+         0
+        ],
+        "stroke": "#E2E8F0",
+        "strokeWeight": 1
+       },
+       "children": [
+        {
+         "type": "text",
+         "name": "Cell 1",
+         "text": "2026-12-05",
+         "props": {
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontStyle": "Regular",
+          "fill": "#0F172A",
+          "sizingH": "fill"
+         }
+        },
+        {
+         "type": "text",
+         "name": "Cell 2",
+         "text": "North",
+         "props": {
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontStyle": "Regular",
+          "fill": "#0F172A",
+          "sizingH": "fill"
+         }
+        },
+        {
+         "type": "text",
+         "name": "Cell 3",
+         "text": "Chair",
+         "props": {
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontStyle": "Regular",
+          "fill": "#0F172A",
+          "sizingH": "fill"
+         }
+        },
+        {
+         "type": "text",
+         "name": "Cell 4",
+         "text": "€ 3 980.00",
+         "props": {
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontStyle": "Regular",
+          "fill": "#0F172A",
+          "sizingH": "fill"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "outline": true
+  }
+ },
+ {
+  "tool": "create_node",
+  "args": {
+   "type": "frame",
+   "name": "Report / exporting",
+   "x": 1360,
+   "y": 0,
+   "width": 1280,
+   "height": 720,
+   "props": {
+    "layout": "vertical",
+    "padding": 32,
+    "gap": 16,
+    "fill": "#F8FAFC",
+    "sizingV": "fixed"
+   },
+   "children": [
+    {
+     "type": "text",
+     "name": "Title",
+     "text": "Sales report",
+     "props": {
+      "fontFamily": "Inter",
+      "fontSize": 24,
+      "fontStyle": "SemiBold",
+      "fill": "#0F172A"
+     }
+    },
+    {
+     "type": "frame",
+     "name": "Toolbar",
+     "props": {
+      "layout": "horizontal",
+      "gap": 12,
+      "crossAlign": "center",
+      "sizingH": "fill",
+      "sizingV": "hug",
+      "wrap": false,
+      "crossGap": 0,
+      "fill": "none"
+     },
+     "children": [
+      {
+       "type": "frame",
+       "name": "Button / Filters",
+       "props": {
+        "layout": "horizontal",
+        "padding": [
+         8,
+         16,
+         8,
+         16
+        ],
+        "cornerRadius": 8,
+        "sizingH": "hug",
+        "sizingV": "hug",
+        "fill": "#FFFFFF",
+        "stroke": "#E2E8F0",
+        "strokeWeight": 1
+       },
+       "children": [
+        {
+         "type": "text",
+         "name": "Label",
+         "text": "Filters",
+         "props": {
+          "fontFamily": "Inter",
+          "fontSize": 14,
+          "fontStyle": "SemiBold",
+          "fill": "#0F172A"
+         }
+        }
+       ]
+      },
+      {
+       "type": "frame",
+       "name": "Button / Export CSV",
+       "props": {
+        "layout": "horizontal",
+        "padding": [
+         8,
+         16,
+         8,
+         16
+        ],
+        "cornerRadius": 8,
+        "sizingH": "hug",
+        "sizingV": "hug",
+        "fill": "#2563EB",
+        "stroke": null,
+        "strokeWeight": 1
+       },
+       "children": [
+        {
+         "type": "text",
+         "name": "Label",
+         "text": "Export CSV",
+         "props": {
+          "fontFamily": "Inter",
+          "fontSize": 14,
+          "fontStyle": "SemiBold",
+          "fill": "#FFFFFF"
+         }
+        }
+       ]
+      },
+      {
+       "type": "text",
+       "name": "Row count",
+       "text": "128 rows",
+       "props": {
+        "fontFamily": "Inter",
+        "fontSize": 13,
+        "fontStyle": "Regular",
+        "fill": "#64748B"
+       }
+      }
+     ]
+    },
+    {
+     "type": "frame",
+     "name": "Table",
+     "props": {
+      "layout": "vertical",
+      "sizingH": "fill",
+      "sizingV": "hug",
+      "cornerRadius": 8,
+      "clip": true,
+      "stroke": "#E2E8F0",
+      "strokeWeight": 1,
+      "fill": "#FFFFFF"
+     },
+     "children": [
+      {
+       "type": "frame",
+       "name": "Header row",
+       "props": {
+        "layout": "horizontal",
+        "padding": [
+         12,
+         16,
+         12,
+         16
+        ],
+        "gap": 16,
+        "sizingH": "fill",
+        "sizingV": "hug",
+        "fill": "#F1F5F9",
+        "strokeSides": [
+         0,
+         0,
+         1,
+         0
+        ],
+        "stroke": "#E2E8F0",
+        "strokeWeight": 1
+       },
+       "children": [
+        {
+         "type": "text",
+         "name": "Cell 1",
+         "text": "Date",
+         "props": {
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontStyle": "SemiBold",
+          "fill": "#475569",
+          "sizingH": "fill"
+         }
+        },
+        {
+         "type": "text",
+         "name": "Cell 2",
+         "text": "Region",
+         "props": {
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontStyle": "SemiBold",
+          "fill": "#475569",
+          "sizingH": "fill"
+         }
+        },
+        {
+         "type": "text",
+         "name": "Cell 3",
+         "text": "Product",
+         "props": {
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontStyle": "SemiBold",
+          "fill": "#475569",
+          "sizingH": "fill"
+         }
+        },
+        {
+         "type": "text",
+         "name": "Cell 4",
+         "text": "Amount",
+         "props": {
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontStyle": "SemiBold",
+          "fill": "#475569",
+          "sizingH": "fill"
+         }
+        }
+       ]
+      },
+      {
+       "type": "frame",
+       "name": "Row",
+       "props": {
+        "layout": "horizontal",
+        "padding": [
+         12,
+         16,
+         12,
+         16
+        ],
+        "gap": 16,
+        "sizingH": "fill",
+        "sizingV": "hug",
+        "fill": "#FFFFFF",
+        "strokeSides": [
+         0,
+         0,
+         1,
+         0
+        ],
+        "stroke": "#E2E8F0",
+        "strokeWeight": 1
+       },
+       "children": [
+        {
+         "type": "text",
+         "name": "Cell 1",
+         "text": "2026-12-01",
+         "props": {
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontStyle": "Regular",
+          "fill": "#0F172A",
+          "sizingH": "fill"
+         }
+        },
+        {
+         "type": "text",
+         "name": "Cell 2",
+         "text": "North",
+         "props": {
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontStyle": "Regular",
+          "fill": "#0F172A",
+          "sizingH": "fill"
+         }
+        },
+        {
+         "type": "text",
+         "name": "Cell 3",
+         "text": "Desk lamp",
+         "props": {
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontStyle": "Regular",
+          "fill": "#0F172A",
+          "sizingH": "fill"
+         }
+        },
+        {
+         "type": "text",
+         "name": "Cell 4",
+         "text": "€ 1 240.00",
+         "props": {
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontStyle": "Regular",
+          "fill": "#0F172A",
+          "sizingH": "fill"
+         }
+        }
+       ]
+      },
+      {
+       "type": "frame",
+       "name": "Row",
+       "props": {
+        "layout": "horizontal",
+        "padding": [
+         12,
+         16,
+         12,
+         16
+        ],
+        "gap": 16,
+        "sizingH": "fill",
+        "sizingV": "hug",
+        "fill": "#FFFFFF",
+        "strokeSides": [
+         0,
+         0,
+         1,
+         0
+        ],
+        "stroke": "#E2E8F0",
+        "strokeWeight": 1
+       },
+       "children": [
+        {
+         "type": "text",
+         "name": "Cell 1",
+         "text": "2026-12-02",
+         "props": {
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontStyle": "Regular",
+          "fill": "#0F172A",
+          "sizingH": "fill"
+         }
+        },
+        {
+         "type": "text",
+         "name": "Cell 2",
+         "text": "South",
+         "props": {
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontStyle": "Regular",
+          "fill": "#0F172A",
+          "sizingH": "fill"
+         }
+        },
+        {
+         "type": "text",
+         "name": "Cell 3",
+         "text": "Monitor arm",
+         "props": {
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontStyle": "Regular",
+          "fill": "#0F172A",
+          "sizingH": "fill"
+         }
+        },
+        {
+         "type": "text",
+         "name": "Cell 4",
+         "text": "€ 860.50",
+         "props": {
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontStyle": "Regular",
+          "fill": "#0F172A",
+          "sizingH": "fill"
+         }
+        }
+       ]
+      },
+      {
+       "type": "frame",
+       "name": "Row",
+       "props": {
+        "layout": "horizontal",
+        "padding": [
+         12,
+         16,
+         12,
+         16
+        ],
+        "gap": 16,
+        "sizingH": "fill",
+        "sizingV": "hug",
+        "fill": "#FFFFFF",
+        "strokeSides": [
+         0,
+         0,
+         1,
+         0
+        ],
+        "stroke": "#E2E8F0",
+        "strokeWeight": 1
+       },
+       "children": [
+        {
+         "type": "text",
+         "name": "Cell 1",
+         "text": "2026-12-03",
+         "props": {
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontStyle": "Regular",
+          "fill": "#0F172A",
+          "sizingH": "fill"
+         }
+        },
+        {
+         "type": "text",
+         "name": "Cell 2",
+         "text": "East",
+         "props": {
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontStyle": "Regular",
+          "fill": "#0F172A",
+          "sizingH": "fill"
+         }
+        },
+        {
+         "type": "text",
+         "name": "Cell 3",
+         "text": "Desk lamp",
+         "props": {
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontStyle": "Regular",
+          "fill": "#0F172A",
+          "sizingH": "fill"
+         }
+        },
+        {
+         "type": "text",
+         "name": "Cell 4",
+         "text": "€ 412.00",
+         "props": {
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontStyle": "Regular",
+          "fill": "#0F172A",
+          "sizingH": "fill"
+         }
+        }
+       ]
+      },
+      {
+       "type": "frame",
+       "name": "Row",
+       "props": {
+        "layout": "horizontal",
+        "padding": [
+         12,
+         16,
+         12,
+         16
+        ],
+        "gap": 16,
+        "sizingH": "fill",
+        "sizingV": "hug",
+        "fill": "#FFFFFF",
+        "strokeSides": [
+         0,
+         0,
+         1,
+         0
+        ],
+        "stroke": "#E2E8F0",
+        "strokeWeight": 1
+       },
+       "children": [
+        {
+         "type": "text",
+         "name": "Cell 1",
+         "text": "2026-12-04",
+         "props": {
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontStyle": "Regular",
+          "fill": "#0F172A",
+          "sizingH": "fill"
+         }
+        },
+        {
+         "type": "text",
+         "name": "Cell 2",
+         "text": "West",
+         "props": {
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontStyle": "Regular",
+          "fill": "#0F172A",
+          "sizingH": "fill"
+         }
+        },
+        {
+         "type": "text",
+         "name": "Cell 3",
+         "text": "Keyboard",
+         "props": {
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontStyle": "Regular",
+          "fill": "#0F172A",
+          "sizingH": "fill"
+         }
+        },
+        {
+         "type": "text",
+         "name": "Cell 4",
+         "text": "€ 2 015.75",
+         "props": {
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontStyle": "Regular",
+          "fill": "#0F172A",
+          "sizingH": "fill"
+         }
+        }
+       ]
+      },
+      {
+       "type": "frame",
+       "name": "Row",
+       "props": {
+        "layout": "horizontal",
+        "padding": [
+         12,
+         16,
+         12,
+         16
+        ],
+        "gap": 16,
+        "sizingH": "fill",
+        "sizingV": "hug",
+        "fill": "#FFFFFF",
+        "strokeSides": [
+         0,
+         0,
+         1,
+         0
+        ],
+        "stroke": "#E2E8F0",
+        "strokeWeight": 1
+       },
+       "children": [
+        {
+         "type": "text",
+         "name": "Cell 1",
+         "text": "2026-12-05",
+         "props": {
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontStyle": "Regular",
+          "fill": "#0F172A",
+          "sizingH": "fill"
+         }
+        },
+        {
+         "type": "text",
+         "name": "Cell 2",
+         "text": "North",
+         "props": {
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontStyle": "Regular",
+          "fill": "#0F172A",
+          "sizingH": "fill"
+         }
+        },
+        {
+         "type": "text",
+         "name": "Cell 3",
+         "text": "Chair",
+         "props": {
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontStyle": "Regular",
+          "fill": "#0F172A",
+          "sizingH": "fill"
+         }
+        },
+        {
+         "type": "text",
+         "name": "Cell 4",
+         "text": "€ 3 980.00",
+         "props": {
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontStyle": "Regular",
+          "fill": "#0F172A",
+          "sizingH": "fill"
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "frame",
+     "name": "Toast / exported",
+     "props": {
+      "layout": "horizontal",
+      "padding": [
+       12,
+       16,
+       12,
+       16
+      ],
+      "gap": 8,
+      "sizingH": "hug",
+      "sizingV": "hug",
+      "cornerRadius": 8,
+      "fill": "#0F172A"
+     },
+     "children": [
+      {
+       "type": "text",
+       "name": "Toast text",
+       "text": "Exported 128 rows",
+       "props": {
+        "fontFamily": "Inter",
+        "fontSize": 14,
+        "fontStyle": "SemiBold",
+        "fill": "#FFFFFF"
+       }
+      }
+     ]
+    }
+   ],
+   "outline": true
+  }
+ },
+ {
+  "tool": "create_node",
+  "args": {
+   "type": "frame",
+   "name": "Report / too many rows",
+   "x": 2720,
+   "y": 0,
+   "width": 1280,
+   "height": 720,
+   "props": {
+    "layout": "vertical",
+    "padding": 32,
+    "gap": 16,
+    "fill": "#F8FAFC",
+    "sizingV": "fixed"
+   },
+   "children": [
+    {
+     "type": "text",
+     "name": "Title",
+     "text": "Sales report",
+     "props": {
+      "fontFamily": "Inter",
+      "fontSize": 24,
+      "fontStyle": "SemiBold",
+      "fill": "#0F172A"
+     }
+    },
+    {
+     "type": "frame",
+     "name": "Toolbar",
+     "props": {
+      "layout": "horizontal",
+      "gap": 12,
+      "crossAlign": "center",
+      "sizingH": "fill",
+      "sizingV": "hug",
+      "wrap": false,
+      "crossGap": 0,
+      "fill": "none"
+     },
+     "children": [
+      {
+       "type": "frame",
+       "name": "Button / Filters",
+       "props": {
+        "layout": "horizontal",
+        "padding": [
+         8,
+         16,
+         8,
+         16
+        ],
+        "cornerRadius": 8,
+        "sizingH": "hug",
+        "sizingV": "hug",
+        "fill": "#FFFFFF",
+        "stroke": "#E2E8F0",
+        "strokeWeight": 1
+       },
+       "children": [
+        {
+         "type": "text",
+         "name": "Label",
+         "text": "Filters",
+         "props": {
+          "fontFamily": "Inter",
+          "fontSize": 14,
+          "fontStyle": "SemiBold",
+          "fill": "#0F172A"
+         }
+        }
+       ]
+      },
+      {
+       "type": "frame",
+       "name": "Button / Export CSV",
+       "props": {
+        "layout": "horizontal",
+        "padding": [
+         8,
+         16,
+         8,
+         16
+        ],
+        "cornerRadius": 8,
+        "sizingH": "hug",
+        "sizingV": "hug",
+        "fill": "#2563EB",
+        "stroke": null,
+        "strokeWeight": 1
+       },
+       "children": [
+        {
+         "type": "text",
+         "name": "Label",
+         "text": "Export CSV",
+         "props": {
+          "fontFamily": "Inter",
+          "fontSize": 14,
+          "fontStyle": "SemiBold",
+          "fill": "#FFFFFF"
+         }
+        }
+       ]
+      },
+      {
+       "type": "text",
+       "name": "Row count",
+       "text": "50 001 rows",
+       "props": {
+        "fontFamily": "Inter",
+        "fontSize": 13,
+        "fontStyle": "Regular",
+        "fill": "#64748B"
+       }
+      }
+     ]
+    },
+    {
+     "type": "frame",
+     "name": "Message / row limit",
+     "props": {
+      "layout": "horizontal",
+      "padding": [
+       12,
+       16,
+       12,
+       16
+      ],
+      "sizingH": "fill",
+      "sizingV": "hug",
+      "cornerRadius": 8,
+      "fill": "#FEF3C7",
+      "stroke": "#F59E0B",
+      "strokeWeight": 1
+     },
+     "children": [
+      {
+       "type": "text",
+       "name": "Message",
+       "text": "Narrow the filters to export at most 50 000 rows.",
+       "props": {
+        "fontFamily": "Inter",
+        "fontSize": 14,
+        "fontStyle": "SemiBold",
+        "fill": "#78350F",
+        "sizingH": "fill"
+       }
+      }
+     ]
+    },
+    {
+     "type": "frame",
+     "name": "Table",
+     "props": {
+      "layout": "vertical",
+      "sizingH": "fill",
+      "sizingV": "hug",
+      "cornerRadius": 8,
+      "clip": true,
+      "stroke": "#E2E8F0",
+      "strokeWeight": 1,
+      "fill": "#FFFFFF"
+     },
+     "children": [
+      {
+       "type": "frame",
+       "name": "Header row",
+       "props": {
+        "layout": "horizontal",
+        "padding": [
+         12,
+         16,
+         12,
+         16
+        ],
+        "gap": 16,
+        "sizingH": "fill",
+        "sizingV": "hug",
+        "fill": "#F1F5F9",
+        "strokeSides": [
+         0,
+         0,
+         1,
+         0
+        ],
+        "stroke": "#E2E8F0",
+        "strokeWeight": 1
+       },
+       "children": [
+        {
+         "type": "text",
+         "name": "Cell 1",
+         "text": "Date",
+         "props": {
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontStyle": "SemiBold",
+          "fill": "#475569",
+          "sizingH": "fill"
+         }
+        },
+        {
+         "type": "text",
+         "name": "Cell 2",
+         "text": "Region",
+         "props": {
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontStyle": "SemiBold",
+          "fill": "#475569",
+          "sizingH": "fill"
+         }
+        },
+        {
+         "type": "text",
+         "name": "Cell 3",
+         "text": "Product",
+         "props": {
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontStyle": "SemiBold",
+          "fill": "#475569",
+          "sizingH": "fill"
+         }
+        },
+        {
+         "type": "text",
+         "name": "Cell 4",
+         "text": "Amount",
+         "props": {
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontStyle": "SemiBold",
+          "fill": "#475569",
+          "sizingH": "fill"
+         }
+        }
+       ]
+      },
+      {
+       "type": "frame",
+       "name": "Row",
+       "props": {
+        "layout": "horizontal",
+        "padding": [
+         12,
+         16,
+         12,
+         16
+        ],
+        "gap": 16,
+        "sizingH": "fill",
+        "sizingV": "hug",
+        "fill": "#FFFFFF",
+        "strokeSides": [
+         0,
+         0,
+         1,
+         0
+        ],
+        "stroke": "#E2E8F0",
+        "strokeWeight": 1
+       },
+       "children": [
+        {
+         "type": "text",
+         "name": "Cell 1",
+         "text": "2026-12-01",
+         "props": {
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontStyle": "Regular",
+          "fill": "#0F172A",
+          "sizingH": "fill"
+         }
+        },
+        {
+         "type": "text",
+         "name": "Cell 2",
+         "text": "North",
+         "props": {
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontStyle": "Regular",
+          "fill": "#0F172A",
+          "sizingH": "fill"
+         }
+        },
+        {
+         "type": "text",
+         "name": "Cell 3",
+         "text": "Desk lamp",
+         "props": {
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontStyle": "Regular",
+          "fill": "#0F172A",
+          "sizingH": "fill"
+         }
+        },
+        {
+         "type": "text",
+         "name": "Cell 4",
+         "text": "€ 1 240.00",
+         "props": {
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontStyle": "Regular",
+          "fill": "#0F172A",
+          "sizingH": "fill"
+         }
+        }
+       ]
+      },
+      {
+       "type": "frame",
+       "name": "Row",
+       "props": {
+        "layout": "horizontal",
+        "padding": [
+         12,
+         16,
+         12,
+         16
+        ],
+        "gap": 16,
+        "sizingH": "fill",
+        "sizingV": "hug",
+        "fill": "#FFFFFF",
+        "strokeSides": [
+         0,
+         0,
+         1,
+         0
+        ],
+        "stroke": "#E2E8F0",
+        "strokeWeight": 1
+       },
+       "children": [
+        {
+         "type": "text",
+         "name": "Cell 1",
+         "text": "2026-12-02",
+         "props": {
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontStyle": "Regular",
+          "fill": "#0F172A",
+          "sizingH": "fill"
+         }
+        },
+        {
+         "type": "text",
+         "name": "Cell 2",
+         "text": "South",
+         "props": {
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontStyle": "Regular",
+          "fill": "#0F172A",
+          "sizingH": "fill"
+         }
+        },
+        {
+         "type": "text",
+         "name": "Cell 3",
+         "text": "Monitor arm",
+         "props": {
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontStyle": "Regular",
+          "fill": "#0F172A",
+          "sizingH": "fill"
+         }
+        },
+        {
+         "type": "text",
+         "name": "Cell 4",
+         "text": "€ 860.50",
+         "props": {
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontStyle": "Regular",
+          "fill": "#0F172A",
+          "sizingH": "fill"
+         }
+        }
+       ]
+      },
+      {
+       "type": "frame",
+       "name": "Row",
+       "props": {
+        "layout": "horizontal",
+        "padding": [
+         12,
+         16,
+         12,
+         16
+        ],
+        "gap": 16,
+        "sizingH": "fill",
+        "sizingV": "hug",
+        "fill": "#FFFFFF",
+        "strokeSides": [
+         0,
+         0,
+         1,
+         0
+        ],
+        "stroke": "#E2E8F0",
+        "strokeWeight": 1
+       },
+       "children": [
+        {
+         "type": "text",
+         "name": "Cell 1",
+         "text": "2026-12-03",
+         "props": {
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontStyle": "Regular",
+          "fill": "#0F172A",
+          "sizingH": "fill"
+         }
+        },
+        {
+         "type": "text",
+         "name": "Cell 2",
+         "text": "East",
+         "props": {
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontStyle": "Regular",
+          "fill": "#0F172A",
+          "sizingH": "fill"
+         }
+        },
+        {
+         "type": "text",
+         "name": "Cell 3",
+         "text": "Desk lamp",
+         "props": {
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontStyle": "Regular",
+          "fill": "#0F172A",
+          "sizingH": "fill"
+         }
+        },
+        {
+         "type": "text",
+         "name": "Cell 4",
+         "text": "€ 412.00",
+         "props": {
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontStyle": "Regular",
+          "fill": "#0F172A",
+          "sizingH": "fill"
+         }
+        }
+       ]
+      },
+      {
+       "type": "frame",
+       "name": "Row",
+       "props": {
+        "layout": "horizontal",
+        "padding": [
+         12,
+         16,
+         12,
+         16
+        ],
+        "gap": 16,
+        "sizingH": "fill",
+        "sizingV": "hug",
+        "fill": "#FFFFFF",
+        "strokeSides": [
+         0,
+         0,
+         1,
+         0
+        ],
+        "stroke": "#E2E8F0",
+        "strokeWeight": 1
+       },
+       "children": [
+        {
+         "type": "text",
+         "name": "Cell 1",
+         "text": "2026-12-04",
+         "props": {
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontStyle": "Regular",
+          "fill": "#0F172A",
+          "sizingH": "fill"
+         }
+        },
+        {
+         "type": "text",
+         "name": "Cell 2",
+         "text": "West",
+         "props": {
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontStyle": "Regular",
+          "fill": "#0F172A",
+          "sizingH": "fill"
+         }
+        },
+        {
+         "type": "text",
+         "name": "Cell 3",
+         "text": "Keyboard",
+         "props": {
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontStyle": "Regular",
+          "fill": "#0F172A",
+          "sizingH": "fill"
+         }
+        },
+        {
+         "type": "text",
+         "name": "Cell 4",
+         "text": "€ 2 015.75",
+         "props": {
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontStyle": "Regular",
+          "fill": "#0F172A",
+          "sizingH": "fill"
+         }
+        }
+       ]
+      },
+      {
+       "type": "frame",
+       "name": "Row",
+       "props": {
+        "layout": "horizontal",
+        "padding": [
+         12,
+         16,
+         12,
+         16
+        ],
+        "gap": 16,
+        "sizingH": "fill",
+        "sizingV": "hug",
+        "fill": "#FFFFFF",
+        "strokeSides": [
+         0,
+         0,
+         1,
+         0
+        ],
+        "stroke": "#E2E8F0",
+        "strokeWeight": 1
+       },
+       "children": [
+        {
+         "type": "text",
+         "name": "Cell 1",
+         "text": "2026-12-05",
+         "props": {
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontStyle": "Regular",
+          "fill": "#0F172A",
+          "sizingH": "fill"
+         }
+        },
+        {
+         "type": "text",
+         "name": "Cell 2",
+         "text": "North",
+         "props": {
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontStyle": "Regular",
+          "fill": "#0F172A",
+          "sizingH": "fill"
+         }
+        },
+        {
+         "type": "text",
+         "name": "Cell 3",
+         "text": "Chair",
+         "props": {
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontStyle": "Regular",
+          "fill": "#0F172A",
+          "sizingH": "fill"
+         }
+        },
+        {
+         "type": "text",
+         "name": "Cell 4",
+         "text": "€ 3 980.00",
+         "props": {
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontStyle": "Regular",
+          "fill": "#0F172A",
+          "sizingH": "fill"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "outline": true
+  }
+ },
+ {
+  "tool": "create_node",
+  "args": {
+   "type": "frame",
+   "name": "Report / default / 320",
+   "x": 4080,
+   "y": 0,
+   "width": 320,
+   "height": 640,
+   "props": {
+    "layout": "vertical",
+    "padding": 16,
+    "gap": 16,
+    "fill": "#F8FAFC",
+    "sizingV": "fixed"
+   },
+   "children": [
+    {
+     "type": "text",
+     "name": "Title",
+     "text": "Sales report",
+     "props": {
+      "fontFamily": "Inter",
+      "fontSize": 20,
+      "fontStyle": "SemiBold",
+      "fill": "#0F172A"
+     }
+    },
+    {
+     "type": "frame",
+     "name": "Toolbar",
+     "props": {
+      "layout": "horizontal",
+      "gap": 12,
+      "crossAlign": "center",
+      "sizingH": "fill",
+      "sizingV": "hug",
+      "wrap": true,
+      "crossGap": 12,
+      "fill": "none"
+     },
+     "children": [
+      {
+       "type": "frame",
+       "name": "Button / Filters",
+       "props": {
+        "layout": "horizontal",
+        "padding": [
+         8,
+         16,
+         8,
+         16
+        ],
+        "cornerRadius": 8,
+        "sizingH": "hug",
+        "sizingV": "hug",
+        "fill": "#FFFFFF",
+        "stroke": "#E2E8F0",
+        "strokeWeight": 1
+       },
+       "children": [
+        {
+         "type": "text",
+         "name": "Label",
+         "text": "Filters",
+         "props": {
+          "fontFamily": "Inter",
+          "fontSize": 14,
+          "fontStyle": "SemiBold",
+          "fill": "#0F172A"
+         }
+        }
+       ]
+      },
+      {
+       "type": "frame",
+       "name": "Button / Export CSV",
+       "props": {
+        "layout": "horizontal",
+        "padding": [
+         8,
+         16,
+         8,
+         16
+        ],
+        "cornerRadius": 8,
+        "sizingH": "hug",
+        "sizingV": "hug",
+        "fill": "#2563EB",
+        "stroke": null,
+        "strokeWeight": 1
+       },
+       "children": [
+        {
+         "type": "text",
+         "name": "Label",
+         "text": "Export CSV",
+         "props": {
+          "fontFamily": "Inter",
+          "fontSize": 14,
+          "fontStyle": "SemiBold",
+          "fill": "#FFFFFF"
+         }
+        }
+       ]
+      },
+      {
+       "type": "text",
+       "name": "Row count",
+       "text": "128 rows",
+       "props": {
+        "fontFamily": "Inter",
+        "fontSize": 13,
+        "fontStyle": "Regular",
+        "fill": "#64748B"
+       }
+      }
+     ]
+    },
+    {
+     "type": "frame",
+     "name": "Table",
+     "props": {
+      "layout": "vertical",
+      "sizingH": "fill",
+      "sizingV": "hug",
+      "cornerRadius": 8,
+      "clip": true,
+      "stroke": "#E2E8F0",
+      "strokeWeight": 1,
+      "fill": "#FFFFFF"
+     },
+     "children": [
+      {
+       "type": "frame",
+       "name": "Header row",
+       "props": {
+        "layout": "horizontal",
+        "padding": [
+         12,
+         16,
+         12,
+         16
+        ],
+        "gap": 16,
+        "sizingH": "fill",
+        "sizingV": "hug",
+        "fill": "#F1F5F9",
+        "strokeSides": [
+         0,
+         0,
+         1,
+         0
+        ],
+        "stroke": "#E2E8F0",
+        "strokeWeight": 1
+       },
+       "children": [
+        {
+         "type": "text",
+         "name": "Cell 1",
+         "text": "Date",
+         "props": {
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontStyle": "SemiBold",
+          "fill": "#475569",
+          "sizingH": "fill"
+         }
+        },
+        {
+         "type": "text",
+         "name": "Cell 2",
+         "text": "Amount",
+         "props": {
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontStyle": "SemiBold",
+          "fill": "#475569",
+          "sizingH": "fill"
+         }
+        }
+       ]
+      },
+      {
+       "type": "frame",
+       "name": "Row",
+       "props": {
+        "layout": "horizontal",
+        "padding": [
+         12,
+         16,
+         12,
+         16
+        ],
+        "gap": 16,
+        "sizingH": "fill",
+        "sizingV": "hug",
+        "fill": "#FFFFFF",
+        "strokeSides": [
+         0,
+         0,
+         1,
+         0
+        ],
+        "stroke": "#E2E8F0",
+        "strokeWeight": 1
+       },
+       "children": [
+        {
+         "type": "text",
+         "name": "Cell 1",
+         "text": "2026-12-01",
+         "props": {
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontStyle": "Regular",
+          "fill": "#0F172A",
+          "sizingH": "fill"
+         }
+        },
+        {
+         "type": "text",
+         "name": "Cell 2",
+         "text": "€ 1 240.00",
+         "props": {
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontStyle": "Regular",
+          "fill": "#0F172A",
+          "sizingH": "fill"
+         }
+        }
+       ]
+      },
+      {
+       "type": "frame",
+       "name": "Row",
+       "props": {
+        "layout": "horizontal",
+        "padding": [
+         12,
+         16,
+         12,
+         16
+        ],
+        "gap": 16,
+        "sizingH": "fill",
+        "sizingV": "hug",
+        "fill": "#FFFFFF",
+        "strokeSides": [
+         0,
+         0,
+         1,
+         0
+        ],
+        "stroke": "#E2E8F0",
+        "strokeWeight": 1
+       },
+       "children": [
+        {
+         "type": "text",
+         "name": "Cell 1",
+         "text": "2026-12-02",
+         "props": {
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontStyle": "Regular",
+          "fill": "#0F172A",
+          "sizingH": "fill"
+         }
+        },
+        {
+         "type": "text",
+         "name": "Cell 2",
+         "text": "€ 860.50",
+         "props": {
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontStyle": "Regular",
+          "fill": "#0F172A",
+          "sizingH": "fill"
+         }
+        }
+       ]
+      },
+      {
+       "type": "frame",
+       "name": "Row",
+       "props": {
+        "layout": "horizontal",
+        "padding": [
+         12,
+         16,
+         12,
+         16
+        ],
+        "gap": 16,
+        "sizingH": "fill",
+        "sizingV": "hug",
+        "fill": "#FFFFFF",
+        "strokeSides": [
+         0,
+         0,
+         1,
+         0
+        ],
+        "stroke": "#E2E8F0",
+        "strokeWeight": 1
+       },
+       "children": [
+        {
+         "type": "text",
+         "name": "Cell 1",
+         "text": "2026-12-03",
+         "props": {
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontStyle": "Regular",
+          "fill": "#0F172A",
+          "sizingH": "fill"
+         }
+        },
+        {
+         "type": "text",
+         "name": "Cell 2",
+         "text": "€ 412.00",
+         "props": {
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontStyle": "Regular",
+          "fill": "#0F172A",
+          "sizingH": "fill"
+         }
+        }
+       ]
+      },
+      {
+       "type": "frame",
+       "name": "Row",
+       "props": {
+        "layout": "horizontal",
+        "padding": [
+         12,
+         16,
+         12,
+         16
+        ],
+        "gap": 16,
+        "sizingH": "fill",
+        "sizingV": "hug",
+        "fill": "#FFFFFF",
+        "strokeSides": [
+         0,
+         0,
+         1,
+         0
+        ],
+        "stroke": "#E2E8F0",
+        "strokeWeight": 1
+       },
+       "children": [
+        {
+         "type": "text",
+         "name": "Cell 1",
+         "text": "2026-12-04",
+         "props": {
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontStyle": "Regular",
+          "fill": "#0F172A",
+          "sizingH": "fill"
+         }
+        },
+        {
+         "type": "text",
+         "name": "Cell 2",
+         "text": "€ 2 015.75",
+         "props": {
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontStyle": "Regular",
+          "fill": "#0F172A",
+          "sizingH": "fill"
+         }
+        }
+       ]
+      },
+      {
+       "type": "frame",
+       "name": "Row",
+       "props": {
+        "layout": "horizontal",
+        "padding": [
+         12,
+         16,
+         12,
+         16
+        ],
+        "gap": 16,
+        "sizingH": "fill",
+        "sizingV": "hug",
+        "fill": "#FFFFFF",
+        "strokeSides": [
+         0,
+         0,
+         1,
+         0
+        ],
+        "stroke": "#E2E8F0",
+        "strokeWeight": 1
+       },
+       "children": [
+        {
+         "type": "text",
+         "name": "Cell 1",
+         "text": "2026-12-05",
+         "props": {
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontStyle": "Regular",
+          "fill": "#0F172A",
+          "sizingH": "fill"
+         }
+        },
+        {
+         "type": "text",
+         "name": "Cell 2",
+         "text": "€ 3 980.00",
+         "props": {
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontStyle": "Regular",
+          "fill": "#0F172A",
+          "sizingH": "fill"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "outline": true
+  }
+ },
+ {
+  "tool": "create_node",
+  "args": {
+   "type": "frame",
+   "name": "Report / too many rows / 320",
+   "x": 4480,
+   "y": 0,
+   "width": 320,
+   "height": 640,
+   "props": {
+    "layout": "vertical",
+    "padding": 16,
+    "gap": 16,
+    "fill": "#F8FAFC",
+    "sizingV": "fixed"
+   },
+   "children": [
+    {
+     "type": "text",
+     "name": "Title",
+     "text": "Sales report",
+     "props": {
+      "fontFamily": "Inter",
+      "fontSize": 20,
+      "fontStyle": "SemiBold",
+      "fill": "#0F172A"
+     }
+    },
+    {
+     "type": "frame",
+     "name": "Toolbar",
+     "props": {
+      "layout": "horizontal",
+      "gap": 12,
+      "crossAlign": "center",
+      "sizingH": "fill",
+      "sizingV": "hug",
+      "wrap": true,
+      "crossGap": 12,
+      "fill": "none"
+     },
+     "children": [
+      {
+       "type": "frame",
+       "name": "Button / Filters",
+       "props": {
+        "layout": "horizontal",
+        "padding": [
+         8,
+         16,
+         8,
+         16
+        ],
+        "cornerRadius": 8,
+        "sizingH": "hug",
+        "sizingV": "hug",
+        "fill": "#FFFFFF",
+        "stroke": "#E2E8F0",
+        "strokeWeight": 1
+       },
+       "children": [
+        {
+         "type": "text",
+         "name": "Label",
+         "text": "Filters",
+         "props": {
+          "fontFamily": "Inter",
+          "fontSize": 14,
+          "fontStyle": "SemiBold",
+          "fill": "#0F172A"
+         }
+        }
+       ]
+      },
+      {
+       "type": "frame",
+       "name": "Button / Export CSV",
+       "props": {
+        "layout": "horizontal",
+        "padding": [
+         8,
+         16,
+         8,
+         16
+        ],
+        "cornerRadius": 8,
+        "sizingH": "hug",
+        "sizingV": "hug",
+        "fill": "#2563EB",
+        "stroke": null,
+        "strokeWeight": 1
+       },
+       "children": [
+        {
+         "type": "text",
+         "name": "Label",
+         "text": "Export CSV",
+         "props": {
+          "fontFamily": "Inter",
+          "fontSize": 14,
+          "fontStyle": "SemiBold",
+          "fill": "#FFFFFF"
+         }
+        }
+       ]
+      },
+      {
+       "type": "text",
+       "name": "Row count",
+       "text": "50 001 rows",
+       "props": {
+        "fontFamily": "Inter",
+        "fontSize": 13,
+        "fontStyle": "Regular",
+        "fill": "#64748B"
+       }
+      }
+     ]
+    },
+    {
+     "type": "frame",
+     "name": "Message / row limit",
+     "props": {
+      "layout": "horizontal",
+      "padding": [
+       12,
+       16,
+       12,
+       16
+      ],
+      "sizingH": "fill",
+      "sizingV": "hug",
+      "cornerRadius": 8,
+      "fill": "#FEF3C7",
+      "stroke": "#F59E0B",
+      "strokeWeight": 1
+     },
+     "children": [
+      {
+       "type": "text",
+       "name": "Message",
+       "text": "Narrow the filters to export at most 50 000 rows.",
+       "props": {
+        "fontFamily": "Inter",
+        "fontSize": 14,
+        "fontStyle": "SemiBold",
+        "fill": "#78350F",
+        "sizingH": "fill"
+       }
+      }
+     ]
+    },
+    {
+     "type": "frame",
+     "name": "Table",
+     "props": {
+      "layout": "vertical",
+      "sizingH": "fill",
+      "sizingV": "hug",
+      "cornerRadius": 8,
+      "clip": true,
+      "stroke": "#E2E8F0",
+      "strokeWeight": 1,
+      "fill": "#FFFFFF"
+     },
+     "children": [
+      {
+       "type": "frame",
+       "name": "Header row",
+       "props": {
+        "layout": "horizontal",
+        "padding": [
+         12,
+         16,
+         12,
+         16
+        ],
+        "gap": 16,
+        "sizingH": "fill",
+        "sizingV": "hug",
+        "fill": "#F1F5F9",
+        "strokeSides": [
+         0,
+         0,
+         1,
+         0
+        ],
+        "stroke": "#E2E8F0",
+        "strokeWeight": 1
+       },
+       "children": [
+        {
+         "type": "text",
+         "name": "Cell 1",
+         "text": "Date",
+         "props": {
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontStyle": "SemiBold",
+          "fill": "#475569",
+          "sizingH": "fill"
+         }
+        },
+        {
+         "type": "text",
+         "name": "Cell 2",
+         "text": "Amount",
+         "props": {
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontStyle": "SemiBold",
+          "fill": "#475569",
+          "sizingH": "fill"
+         }
+        }
+       ]
+      },
+      {
+       "type": "frame",
+       "name": "Row",
+       "props": {
+        "layout": "horizontal",
+        "padding": [
+         12,
+         16,
+         12,
+         16
+        ],
+        "gap": 16,
+        "sizingH": "fill",
+        "sizingV": "hug",
+        "fill": "#FFFFFF",
+        "strokeSides": [
+         0,
+         0,
+         1,
+         0
+        ],
+        "stroke": "#E2E8F0",
+        "strokeWeight": 1
+       },
+       "children": [
+        {
+         "type": "text",
+         "name": "Cell 1",
+         "text": "2026-12-01",
+         "props": {
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontStyle": "Regular",
+          "fill": "#0F172A",
+          "sizingH": "fill"
+         }
+        },
+        {
+         "type": "text",
+         "name": "Cell 2",
+         "text": "€ 1 240.00",
+         "props": {
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontStyle": "Regular",
+          "fill": "#0F172A",
+          "sizingH": "fill"
+         }
+        }
+       ]
+      },
+      {
+       "type": "frame",
+       "name": "Row",
+       "props": {
+        "layout": "horizontal",
+        "padding": [
+         12,
+         16,
+         12,
+         16
+        ],
+        "gap": 16,
+        "sizingH": "fill",
+        "sizingV": "hug",
+        "fill": "#FFFFFF",
+        "strokeSides": [
+         0,
+         0,
+         1,
+         0
+        ],
+        "stroke": "#E2E8F0",
+        "strokeWeight": 1
+       },
+       "children": [
+        {
+         "type": "text",
+         "name": "Cell 1",
+         "text": "2026-12-02",
+         "props": {
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontStyle": "Regular",
+          "fill": "#0F172A",
+          "sizingH": "fill"
+         }
+        },
+        {
+         "type": "text",
+         "name": "Cell 2",
+         "text": "€ 860.50",
+         "props": {
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontStyle": "Regular",
+          "fill": "#0F172A",
+          "sizingH": "fill"
+         }
+        }
+       ]
+      },
+      {
+       "type": "frame",
+       "name": "Row",
+       "props": {
+        "layout": "horizontal",
+        "padding": [
+         12,
+         16,
+         12,
+         16
+        ],
+        "gap": 16,
+        "sizingH": "fill",
+        "sizingV": "hug",
+        "fill": "#FFFFFF",
+        "strokeSides": [
+         0,
+         0,
+         1,
+         0
+        ],
+        "stroke": "#E2E8F0",
+        "strokeWeight": 1
+       },
+       "children": [
+        {
+         "type": "text",
+         "name": "Cell 1",
+         "text": "2026-12-03",
+         "props": {
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontStyle": "Regular",
+          "fill": "#0F172A",
+          "sizingH": "fill"
+         }
+        },
+        {
+         "type": "text",
+         "name": "Cell 2",
+         "text": "€ 412.00",
+         "props": {
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontStyle": "Regular",
+          "fill": "#0F172A",
+          "sizingH": "fill"
+         }
+        }
+       ]
+      },
+      {
+       "type": "frame",
+       "name": "Row",
+       "props": {
+        "layout": "horizontal",
+        "padding": [
+         12,
+         16,
+         12,
+         16
+        ],
+        "gap": 16,
+        "sizingH": "fill",
+        "sizingV": "hug",
+        "fill": "#FFFFFF",
+        "strokeSides": [
+         0,
+         0,
+         1,
+         0
+        ],
+        "stroke": "#E2E8F0",
+        "strokeWeight": 1
+       },
+       "children": [
+        {
+         "type": "text",
+         "name": "Cell 1",
+         "text": "2026-12-04",
+         "props": {
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontStyle": "Regular",
+          "fill": "#0F172A",
+          "sizingH": "fill"
+         }
+        },
+        {
+         "type": "text",
+         "name": "Cell 2",
+         "text": "€ 2 015.75",
+         "props": {
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontStyle": "Regular",
+          "fill": "#0F172A",
+          "sizingH": "fill"
+         }
+        }
+       ]
+      },
+      {
+       "type": "frame",
+       "name": "Row",
+       "props": {
+        "layout": "horizontal",
+        "padding": [
+         12,
+         16,
+         12,
+         16
+        ],
+        "gap": 16,
+        "sizingH": "fill",
+        "sizingV": "hug",
+        "fill": "#FFFFFF",
+        "strokeSides": [
+         0,
+         0,
+         1,
+         0
+        ],
+        "stroke": "#E2E8F0",
+        "strokeWeight": 1
+       },
+       "children": [
+        {
+         "type": "text",
+         "name": "Cell 1",
+         "text": "2026-12-05",
+         "props": {
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontStyle": "Regular",
+          "fill": "#0F172A",
+          "sizingH": "fill"
+         }
+        },
+        {
+         "type": "text",
+         "name": "Cell 2",
+         "text": "€ 3 980.00",
+         "props": {
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontStyle": "Regular",
+          "fill": "#0F172A",
+          "sizingH": "fill"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "outline": true
+  }
+ },
+ {
+  "tool": "run_command",
+  "args": {
+   "command": "page.rename",
+   "params": {
+    "name": "csv-export"
+   }
+  }
+ },
+ {
+  "tool": "run_command",
+  "args": {
+   "command": "annotation.add",
+   "params": {
+    "id": 2,
+    "label": "S1"
+   }
+  }
+ },
+ {
+  "tool": "run_command",
+  "args": {
+   "command": "annotation.add",
+   "params": {
+    "id": 41,
+    "label": "S1"
+   }
+  }
+ },
+ {
+  "tool": "run_command",
+  "args": {
+   "command": "annotation.add",
+   "params": {
+    "id": 82,
+    "label": "S2, F1"
+   }
+  }
+ },
+ {
+  "tool": "run_command",
+  "args": {
+   "command": "annotation.add",
+   "params": {
+    "id": 123,
+    "label": "S1"
+   }
+  }
+ },
+ {
+  "tool": "run_command",
+  "args": {
+   "command": "annotation.add",
+   "params": {
+    "id": 150,
+    "label": "S2, F1"
+   }
+  }
+ },
+ {
+  "tool": "run_command",
+  "args": {
+   "command": "design.fix",
+   "params": {
+    "scope": "document"
+   }
+  }
+ },
+ {
+  "tool": "run_command",
+  "args": {
+   "command": "design.audit",
+   "params": {
+    "scope": "document"
+   }
+  }
+ },
+ {
+  "tool": "screenshot",
+  "args": {
+   "maxSize": 1600
+  },
+  "save": "overview.png"
+ },
+ {
+  "tool": "run_command",
+  "args": {
+   "command": "annotation.list",
+   "params": {
+    "page": "all"
+   }
+  }
+ },
+ {
+  "tool": "save_file",
+  "args": {
+   "path": "sdd/design/csv-export.figcraft"
+  }
+ }
+]

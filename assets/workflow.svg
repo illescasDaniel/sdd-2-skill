@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 300" role="img" aria-labelledby="t d" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif">
+  <title id="t">sdd-2 workflow</title>
+  <desc id="d">The agent writes one proposal: a design in FigCraft or Mermaid, a spec and an architecture that mirror each other. The user approves it once, with no open questions left. After that the agent works alone: tests first, then code, then two fresh reviewers in parallel (black-box QA and a code and spec reviewer), one fix round, and a handoff report. The only stops are destructive actions, a proposal that turns out wrong, and a spent budget.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker>
+  </defs>
+  <rect x="0" y="0" width="960" height="300" rx="16" fill="#f8fafc"/>
+  <text x="24" y="34" font-size="15" font-weight="600" fill="#92400e">With the user</text>
+  <text x="360" y="34" font-size="15" font-weight="600" fill="#166534">Unattended</text>
+  <rect x="24" y="52" width="230" height="150" rx="12" fill="#fef3c7" stroke="#f59e0b"/>
+  <text x="40" y="80" font-size="15" font-weight="600" fill="#0f172a">Proposal</text>
+  <text x="40" y="106" font-size="13" fill="#334155">Design: FigCraft frames</text>
+  <text x="40" y="126" font-size="13" fill="#334155">or Mermaid diagrams</text>
+  <text x="40" y="150" font-size="13" fill="#334155">Spec: scenarios, budgets,</text>
+  <text x="40" y="170" font-size="13" fill="#334155">failures, autonomy</text>
+  <text x="40" y="192" font-size="13" fill="#334155">Architecture: file plan</text>
+  <rect x="274" y="92" width="70" height="70" rx="10" fill="#fde68a" stroke="#f59e0b" transform="rotate(45 309 127)"/>
+  <text x="309" y="124" font-size="12" font-weight="600" text-anchor="middle" fill="#0f172a">One</text>
+  <text x="309" y="140" font-size="12" font-weight="600" text-anchor="middle" fill="#0f172a">approval</text>
+  <path d="M254 127H262" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <path d="M309 80C309 40 160 40 150 48" fill="none" stroke="#475569" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#a)"/>
+  <text x="196" y="40" font-size="12" fill="#475569">changes</text>
+  <path d="M357 127H378" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="380" y="92" width="130" height="70" rx="12" fill="#dcfce7" stroke="#22c55e"/>
+  <text x="445" y="122" font-size="14" font-weight="600" text-anchor="middle" fill="#0f172a">Tests first,</text>
+  <text x="445" y="142" font-size="14" font-weight="600" text-anchor="middle" fill="#0f172a">then code</text>
+  <path d="M510 127H530" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="532" y="52" width="170" height="70" rx="12" fill="#dcfce7" stroke="#22c55e"/>
+  <text x="617" y="82" font-size="14" font-weight="600" text-anchor="middle" fill="#0f172a">Black-box QA</text>
+  <text x="617" y="102" font-size="12" text-anchor="middle" fill="#334155">uses the app, reads no code</text>
+  <rect x="532" y="132" width="170" height="70" rx="12" fill="#dcfce7" stroke="#22c55e"/>
+  <text x="617" y="162" font-size="14" font-weight="600" text-anchor="middle" fill="#0f172a">Code and spec review</text>
+  <text x="617" y="182" font-size="12" text-anchor="middle" fill="#334155">reads, never runs the app</text>
+  <path d="M702 127H724" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="726" y="92" width="100" height="70" rx="12" fill="#dcfce7" stroke="#22c55e"/>
+  <text x="776" y="122" font-size="14" font-weight="600" text-anchor="middle" fill="#0f172a">One fix</text>
+  <text x="776" y="142" font-size="14" font-weight="600" text-anchor="middle" fill="#0f172a">round</text>
+  <path d="M826 127H846" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="848" y="92" width="92" height="70" rx="12" fill="#e2e8f0" stroke="#64748b"/>
+  <text x="894" y="132" font-size="14" font-weight="600" text-anchor="middle" fill="#0f172a">Handoff</text>
+  <rect x="360" y="226" width="580" height="50" rx="10" fill="#fff" stroke="#cbd5e1"/>
+  <text x="376" y="248" font-size="13" fill="#334155">Stops only for: destructive or out-of-sandbox actions, a proposal that</text>
+  <text x="376" y="266" font-size="13" fill="#334155">turns out wrong (reopens the approval), or a spent budget.</text>
+</svg>
