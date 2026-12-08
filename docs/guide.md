@@ -2,7 +2,7 @@
 
 ## Origin
 
-sdd-2 started as the experimental Markdown variant of [sdd-html-feature-skill](https://github.com/illescasDaniel/sdd-html-feature-skill) (`sdd-html-feature-beta-md`, branch `claude/sdd-single-phase-design-cffrt3`, commit `444434b`, version 0.3.0). That branch replaced the three approval gates of the HTML skill with one, and by then had little in common with the original, so it moved here under a new name. Version 0.4.0 adds the FigCraft tooling: the design procedure was rewritten after trying FigCraft 0.20.0, because the 0.3.0 draft described a different project of the same name (a Figma plugin).
+sdd-2 started as the experimental Markdown variant of [sdd-html-feature-skill](https://github.com/illescasDaniel/sdd-html-feature-skill) (`sdd-html-feature-beta-md`, branch `claude/sdd-single-phase-design-cffrt3`, commit `444434b`, version 0.3.0). That branch replaced the three approval gates of the HTML skill with one, and by then had little in common with the original, so it moved here under a new name. The first release here, 0.1.0 (version numbers restart because sdd-2 had never been released), adds the FigCraft tooling and the Claude Code plugin: the design procedure was rewritten after trying FigCraft 0.20.0, because the source branch described a different project of the same name (a Figma plugin).
 
 The rules on spec contents, failure handling, trust boundaries, human checkpoints and subagent cost come from a study guide for the Anthropic Partner Academy CCDV-F course (December 2026); the skill cites it where it is used.
 

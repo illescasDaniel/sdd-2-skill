@@ -3,10 +3,10 @@ name: sdd-2
 description: 'Use when SDD is adopted for a new or changed screen, API, schema or job: approve one FigCraft or Mermaid design, spec and architecture, then build test-first with fresh reviews. Not for tiny fixes.'
 license: MIT
 permissions: [shell, file_read, file_write, env]
-version: "0.5.0"
+version: "0.1.0"
 metadata:
   author: Daniel Illescas Romero <illescas.daniel@protonmail.com>
-  version: "0.5.0"
+  version: "0.1.0"
   tags: [spec-driven-development, markdown, figcraft, design-review, single-approval, experiment]
 ---
 
@@ -119,4 +119,4 @@ The worked example page is [assets/feature.md](assets/feature.md): a small UI fe
 - The design is a FigCraft file next to the page; FigCraft is an alpha app, so the PNG exports and their hashes, not the file, are the durable record of what was approved. Headed use and other platforms than Linux were tried only as far as `references/design-tool.md` says.
 - The unattended phase, the black-box QA and the read-only reviewer are enforced by instructions, not technically. How isolated QA's temporary copy is depends on the host's sandbox and permission settings.
 - No validator proves the feature meets the spec: the reviewers' results are a model's judgement, and a finding is a claim to verify, not a fact.
-- `scripts/mermaid_check.py` starts Mermaid CLI, which launches a headless browser, through Python's subprocess module. SkillEvaluator may flag this as a "dangerous code execution" finding (AST4). The command is a fixed argument list with no shell, the only program it starts is `mmdc` found on `PATH`, the input is a temporary file holding the diagram text, and each run has a 90-second timeout. Skip the script if your policy forbids starting a browser. `scripts/figcraft.py` starts the FigCraft CLI the same way (fixed argument lists, no shell, a 120-second timeout per CLI run); its headless MCP sessions are confined to the root folder given on its command line, and FigCraft refuses paths outside it.
+- `scripts/mermaid_check.py` starts Mermaid CLI, which launches a headless browser, through Python's subprocess module. SkillEvaluator may flag this as a "dangerous code execution" finding (AST4). The command is a fixed argument list with no shell, the only program it starts is `mmdc` found on `PATH`, the input is a temporary file holding the diagram text, and each run has a 90-second timeout. Skip the script if your policy forbids starting a browser. `scripts/figcraft.py` starts the FigCraft CLI the same way (fixed argument lists, no shell, a 120-second timeout per CLI run); `figcraft.py serve` (the plugin's MCP server) runs the same CLI as a child process with this process's input and output; its headless MCP sessions are confined to the root folder given on its command line, and FigCraft refuses paths outside it.

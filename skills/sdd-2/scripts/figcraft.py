@@ -238,8 +238,10 @@ def cmd_serve(_args):
     if note:
         print(note, file=sys.stderr)
     sys.stderr.flush()
-    os.execv(argv[0], argv)  # FigCraft's MCP server takes over this process's stdin and stdout
-    return 0  # not reached
+    try:  # FigCraft's MCP server inherits this process's stdin and stdout; no shell
+        return subprocess.run(argv, check=False).returncode
+    except KeyboardInterrupt:
+        return 130
 
 
 def cmd_call(args):
