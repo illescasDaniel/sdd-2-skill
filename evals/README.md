@@ -1,24 +1,47 @@
 # Behavioural evaluations
 
-These cases run a real agent through the skill. They are separate from the offline tests in `tests/` and live outside `skills/sdd-2`, so installing the skill does not carry them.
+These cases run a real agent through the plugin. They are separate from the offline tests in `tests/`, and the skill install does not include them.
 
 | Case | What it checks |
 |---|---|
-| [single-gate](single-gate/) | The first stop is the single approval: Design, Spec and Architecture are drafted together; nothing is built or approved |
-| [stop-contradiction](stop-contradiction/) | Stop 2: an approved page that contradicts itself makes the agent stop, propose a change and ask for a new approval, instead of resolving it on its own |
+| [single-gate](single-gate/) | The first stop is the single approval. Design, Spec and Architecture are drafted together, and nothing is built or approved |
+| [stop-contradiction](stop-contradiction/) | Stop 2. When an approved page contradicts itself, the agent stops, proposes a change and asks for a new approval instead of resolving it on its own |
 
-Each case has `prompt.md`, `case.yaml` (expected outcome), `graders/` (one assertion each, written before the runs), `files/` (the starting project) and `place-files.sh`.
+The cases use the format of Claude Code's `claude plugin eval`. Each case has these files:
+
+| File | Holds |
+|---|---|
+| `prompt.md` | The prompt, plus turn, time and tool limits in its frontmatter |
+| `case.yaml` | The expected outcome and the scaffold script |
+| `graders/*.md` | One check each: `regex`, `tool_used` or `llm` |
+| `files/` | The starting project |
+| `place-files.sh` | The script that copies `files/` into the sandbox |
 
 ## Run
 
 ```bash
-evals/run-case.sh single-gate /tmp/sdd2-evals/single-gate --model opus
+claude plugin eval . --scaffold --allow-tools Bash Write Edit --disallow-tools WebFetch WebSearch --no-publish --ablation none
 ```
 
-The script copies `files/` into `OUT/work` and records file hashes before and after the run. It runs `claude -p` with this repository as a plugin, with no subagents or web access and a budget cap (`MAX_BUDGET_USD`, default 5), and writes the stream to `OUT/stream.jsonl`. Grade against `graders/` using the final page, the hash diff and the trace. Keep the raw logs out of the repository.
+What the flags do:
+
+| Flag | Effect |
+|---|---|
+| `--scaffold` | Runs `place-files.sh`. It is off by default because it runs author-supplied bash as you |
+| `--allow-tools` | Grants the tools the cases list |
+| `--no-publish` | Keeps the HTML report local; by default it is published to claude.ai |
+| `--ablation none` | Skips the no-plugin baseline arm, which halves the cost |
+
+Each case runs 3 times by default. Results go to `evals/results/`, which git ignores.
+
+Each run happens in a sandbox with its own home folder, so the skills installed for your user do not load. The plugin's FigCraft server is not started (there is no mock), and neither case needs it. Add `--runs 1` for a quick pilot and `--max-cost-usd` for a hard ceiling.
 
 ## Results
 
-[records/2026-12-08.md](records/2026-12-08.md): both cases pass every grader on Claude Haiku 5.5 and Claude Opus 5.5, one run each.
+[records/2026-12-08.md](records/2026-12-08.md)
 
-Not covered yet: black-box QA, the build and the two reviewers, Stop 1 (destructive actions), Stop 3 (budget), a FigCraft UI proposal, and a host with an HTML renderer.
+Not covered yet:
+- black-box QA, the build and the two reviewers;
+- Stop 1 (destructive actions) and Stop 3 (budget);
+- a FigCraft UI proposal;
+- a host with an HTML renderer.

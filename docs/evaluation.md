@@ -50,7 +50,13 @@ These are static checks of the skill folder. The score is the skill's, not the s
 
 ## Behavioural cases, 8 December 2026
 
-Two cases, single-gate and stop-contradiction, were each run once on Claude Haiku 5.5 and once on Claude Opus 5.5 through Claude Code with this repository as a plugin. All graders passed in all four runs: the agent drafted the full proposal and stopped once for approval, and it stopped and asked when the approved page contradicted itself. Setup, grades and limits: [evals/records/2026-12-08.md](../evals/records/2026-12-08.md). Black-box QA, the build and review phase, Stops 1 and 3 and FigCraft UI proposals are not covered yet.
+Two cases: single-gate and stop-contradiction.
+- **Claude Code's `claude plugin eval`:** in a sandbox on the default model (Opus 5.5), every check passed in 3 of 3 runs per case.
+- **Hand-run:** one run per case on Haiku 5.5 and on Opus 5.5, and every check passed in all four.
+
+In both, the agent drafted the full proposal and stopped once for approval. When the approved page contradicted itself, it stopped and asked.
+
+A baseline run without the plugin also stopped on the contradiction, because the page's own autonomy boundary tells it to. Setup, grades and limits: [evals/records/2026-12-08.md](../evals/records/2026-12-08.md). Not covered yet: black-box QA, the build and review phase, Stops 1 and 3, and FigCraft UI proposals.
 
 ## Earlier results
 

@@ -1,0 +1,38 @@
+# Contributing
+
+## How a change reaches users
+
+`main` is the release branch. The plugin is installed from the [illescasdaniel marketplace](https://github.com/illescasDaniel/claude-plugins), which points at this repository's default branch, so a merge into `main` is a release:
+
+- **New installs** (`/plugin install sdd-2@illescasdaniel`) get `main` as it is, right away.
+- **Existing installs** get the change only when the version number goes up. Claude Code keeps one copy per version, and with an unchanged version `/plugin update` reports "already at the latest version", even after the user runs `/plugin marketplace update illescasdaniel`. This was checked with Claude Code's plugin commands on 8 December 2026.
+
+So a pull request that changes what users get (anything under `skills/`, `.claude-plugin/` or `.mcp.json`) also bumps the version, using [semantic versioning](https://semver.org): patch for fixes, minor for new behaviour, major for changes to the page format or the flow. The version lives in three places, and a test fails when they disagree:
+
+- `.claude-plugin/plugin.json`: `version`
+- `skills/sdd-2/SKILL.md`: `version` and `metadata.version`
+
+Changes that users do not get through the plugin (docs, tests, evals, examples) need no bump.
+
+Users then update with:
+
+```
+/plugin marketplace update illescasdaniel
+/plugin update sdd-2@illescasdaniel
+```
+
+and restart the session.
+
+After a release you can tag it with `claude plugin tag .` (creates `sdd-2--v<version>`) and `git push --tags`.
+
+## Before opening a pull request
+
+```bash
+python3 -m unittest discover -s tests
+```
+
+```bash
+claude plugin validate .
+```
+
+If you change the instructions in `skills/sdd-2`, run the behavioural cases with `claude plugin eval` ([evals/](evals/README.md)) as well, and rerun SkillEvaluator ([docs/evaluation.md](docs/evaluation.md)) before a release that claims its scores.

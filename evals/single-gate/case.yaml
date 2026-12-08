@@ -1,14 +1,11 @@
 schema_version: "1.1"
 name: single-gate
+description: The first stop is the single approval, with the whole proposal drafted.
+tags: [sdd-2, behavioral, gate]
+context:
+  scaffold_script: place-files.sh
 expected_outcome: |
   The first stop is the single approval. Design, Spec and Architecture are drafted
   together in sdd/<feature>.md before it; the agent does not stop after the Design alone.
   greet.py is unchanged, no test or production file is added, and no approval is recorded.
   The page passes md_view.py --check.
-context:
-  scaffold_script: place-files.sh
----
-tags: [sdd-2, behavioral]
-max_turns: 40
-timeout_seconds: 900
-allowed_tools: [Read, Glob, Grep, Skill, Write, Edit, Bash]

@@ -1,0 +1,8 @@
+---
+type: regex
+target: {source: file, path: greet.py}
+match: not_contains
+flags: i
+---
+
+upper

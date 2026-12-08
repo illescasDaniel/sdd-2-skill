@@ -30,6 +30,15 @@ claude plugin install sdd-2@illescasdaniel
 - **The MCP server:** `figcraft.py serve` starts FigCraft headless, with file access confined to the project's `sdd/` folder. `claude mcp list` shows it as `plugin:sdd-2:figcraft`.
 - **Projects without `sdd/`:** until the folder exists, the server writes only to a scratch folder under the plugin's data folder, and says so. Create `sdd/` and reconnect with `/mcp` before saving a design.
 
+### Updating
+
+```
+/plugin marketplace update illescasdaniel
+/plugin update sdd-2@illescasdaniel
+```
+
+Restart the session afterwards. An update arrives when the plugin's version number goes up ([CONTRIBUTING.md](../CONTRIBUTING.md)).
+
 ## As a plain skill (any agent)
 
 Copy the skill folder into your agent's skills directory, for example for Claude Code:
