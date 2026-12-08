@@ -5,7 +5,7 @@
 **Profile:** default
 **Policy digest:** `sha256:64a069b8853f7123049a675d6853ef8d8b424792bb9a2a5157a73ec312f38ed4`
 **Quality config:** packaged, `sha256:8cfcde6986c5657b9722d0faa3b1f7596cb1bda51c1d5412ce166611cb2808b6`, min score 70
-**Generated:** December 08, 2026 at 11:31 AM UTC
+**Generated:** December 08, 2026 at 11:58 AM UTC
 
 ## Summary
 
@@ -16,24 +16,24 @@
 | ✅ Passed | 13 |
 | ❌ Failed | 0 |
 | ⚠️ Incomplete | 0 |
-| Total Issues | 16 unique findings (7 medium) / 16 occurrences / 16 raw records; 1 warning without a finding |
+| Total Issues | 18 unique findings (8 medium) / 18 occurrences / 18 raw records; 1 warning without a finding |
 | Duplicate Occurrences Reconciled | 0 |
 
 ## Finding Reconciliation
 
 | Finding ID | Severity | Finding | Occurrences | Validators |
 |------------|----------|---------|-------------|------------|
-| `SEF-15f5c44b25105e5ea43b` | MEDIUM | Data Flow: subprocess.run(cli + args, capture&#95;output=True, text=True, timeout=TIMEOUT) | 1 | Security Scan |
 | `SEF-183f3a3b5f7971fb6d74` | MEDIUM | Dangerous Code Execution: subprocess.run(cmd, capture&#95;output=True, text=True, timeout=TIMEOUT&#95;SECONDS, check=False) | 1 | Security Scan |
 | `SEF-1aa40b07dca1fca1ed69` | MEDIUM | Excessive Agency: no approval | 1 | Security Scan |
+| `SEF-4b11bd87749441625c4e` | MEDIUM | Data Flow: subprocess.run(cli + args, capture&#95;output=True, text=True, timeout=TIMEOUT) | 1 | Security Scan |
+| `SEF-77d0404d860ffb41f996` | MEDIUM | Dangerous Code Execution: subprocess.Popen(argv, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, encoding="utf-8", env=env) | 1 | Security Scan |
 | `SEF-7a80666cb125c819a191` | MEDIUM | Dangerous Code Execution: subprocess.run(cli + args, capture&#95;output=True, text=True, timeout=TIMEOUT) | 1 | Security Scan |
+| `SEF-7beca94fdb9eca30a6a8` | MEDIUM | Dangerous Code Execution: subprocess.run(argv, check=False) | 1 | Security Scan |
 | `SEF-8eadca64e6aba0816f8c` | MEDIUM | Skill not in standard location (skills/ or team-skills/) | 1 | Schema &amp; Repository Governance |
 | `SEF-c49c1147df19e388a493` | MEDIUM | Excessive Agency: without verification | 1 | Security Scan |
-| `SEF-f46168fe9eddf91af761` | MEDIUM | Dangerous Code Execution: subprocess.Popen(argv, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, encoding="utf-8") | 1 | Security Scan |
 | `SEF-14cdc6553b6554d8e65f` | LOW | Frontmatter field(s) outside the agentskills.io spec: permissions, version; agent harnesses do not pass them to the model | 1 | Schema &amp; Repository Governance |
 | `SEF-3fce282e021a9a1c53ba` | LOW | md&#95;view.py contains magic numbers | 1 | SCRIPT&#95;LINT |
-| `SEF-65e07fd5f4964130a628` | LOW | md&#95;lint.py may lack input validation | 1 | SCRIPT&#95;LINT |
-| ... | | *6 more unique findings* | | |
+| ... | | *8 more unique findings* | | |
 
 ## Quality Score
 
@@ -71,14 +71,14 @@
 - File: `SKILL_PATH`
 - Check: `folder_hierarchy`
 - Finding ID: `SEF-8eadca64e6aba0816f8c`
-- Occurrence ID: `SEO-e0719284e61c0c0072e2`
+- Occurrence ID: `SEO-d9c2f9c5d14e58390168`
 - Fix: Move skill to skills/<skill-name>/ or team-skills/<team>/<skill-name>/
 
 **2. Frontmatter field(s) outside the agentskills.io spec: permissions, version; agent harnesses do not pass them to the model**
 - File: `SKILL_PATH/SKILL.md`
 - Check: `unknown_field`
 - Finding ID: `SEF-14cdc6553b6554d8e65f`
-- Occurrence ID: `SEO-444e444fed8f617bab8b`
+- Occurrence ID: `SEO-18234792fc117ad83d52`
 - Fix: Remove them or move them under 'metadata'
 
 </details>
@@ -87,22 +87,23 @@
 ### ✅ Semantic Version Validation
 *Validate optional metadata.version labels and require strict bumps*
 
-- [OK] **version_semver**: Valid semantic version: 0.4.0
+- [OK] **version_semver**: Valid semantic version: 0.1.0
 
 ### ✅ Security Scan
 *Detect security vulnerabilities and PII/secrets*
 
-- [OK] **skillspector**: Security scan completed - 6 advisory finding(s) (no critical/high issues)
+- [OK] **skillspector**: Security scan completed - 7 advisory finding(s) (no critical/high issues)
 
-**Non-blocking findings: 6**
+**Non-blocking findings: 7**
 
 | Severity | Issue | Location |
 |----------|-------|----------|
 | [MED] MEDIUM | Excessive Agency: no approval | <code>SKILL.md:23</code> |
 | [MED] MEDIUM | Excessive Agency: without verification | <code>agents/code-reviewer.md:52</code> |
-| [MED] MEDIUM | Dangerous Code Execution: subprocess.run(cli + args, capture_output=True, text=True, timeout=TIMEOUT) | <code>scripts/figcraft.py:91</code> |
-| [MED] MEDIUM | Data Flow: subprocess.run(cli + args, capture_output=True, text=True, timeout=TIMEOUT) | <code>scripts/figcraft.py:91</code> |
-| [MED] MEDIUM | Dangerous Code Execution: subprocess.Popen(argv, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE,<br>                                     text=True, encoding="utf-8") | <code>scripts/figcraft.py:124</code> |
+| [MED] MEDIUM | Dangerous Code Execution: subprocess.run(cli + args, capture_output=True, text=True, timeout=TIMEOUT) | <code>scripts/figcraft.py:97</code> |
+| [MED] MEDIUM | Data Flow: subprocess.run(cli + args, capture_output=True, text=True, timeout=TIMEOUT) | <code>scripts/figcraft.py:97</code> |
+| [MED] MEDIUM | Dangerous Code Execution: subprocess.Popen(argv, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE,<br>                                     text=True, encoding="utf-8", env=env) | <code>scripts/figcraft.py:130</code> |
+| [MED] MEDIUM | Dangerous Code Execution: subprocess.run(argv, check=False) | <code>scripts/figcraft.py:242</code> |
 | [MED] MEDIUM | Dangerous Code Execution: subprocess.run(cmd, capture_output=True, text=True, timeout=TIMEOUT_SECONDS, check=False) | <code>scripts/mermaid_check.py:51</code> |
 
 <details>
@@ -127,33 +128,43 @@
 - Fix: Skill enables autonomous high-impact decisions without human-in-the-loop verification. Critical operations (destructive commands, financial transactions, data deletion) should require explicit user confirmation. Add human-in-the-loop confirmation for destructive, irreversible, or high-impact operations. Never auto-execute commands that modify files, send data, or alter system state.
 
 **3. Dangerous Code Execution: subprocess.run(cli + args, capture_output=True, text=True, timeout=TIMEOUT)**
-- File: `scripts/figcraft.py:91`
+- File: `scripts/figcraft.py:97`
 - Check: `subprocess module call (AST4)`
 - Finding ID: `SEF-7a80666cb125c819a191`
-- Occurrence ID: `SEO-a75a041fe622941eae47`
+- Occurrence ID: `SEO-d902a48d15fc50ca163d`
 - Content: `def run_cli(cli, args, check=True):
     proc = subprocess...`
 - Fix: subprocess module calls execute external commands. Without careful input validation, this enables command injection. Use subprocess.run() with shell=False and an explicit argument list. Validate all inputs and avoid passing user-controlled data to commands.
 
 **4. Data Flow: subprocess.run(cli + args, capture_output=True, text=True, timeout=TIMEOUT)**
-- File: `scripts/figcraft.py:91`
-- Check: `Tainted flow: 'args' from pathlib.Path.read_text (line 99, file read) → subprocess.run (code execution) (TT2)`
-- Finding ID: `SEF-15f5c44b25105e5ea43b`
-- Occurrence ID: `SEO-969f040322d0aee3d0aa`
+- File: `scripts/figcraft.py:97`
+- Check: `Tainted flow: 'args' from pathlib.Path.read_text (line 105, file read) → subprocess.run (code execution) (TT2)`
+- Finding ID: `SEF-4b11bd87749441625c4e`
+- Occurrence ID: `SEO-03fa0dace2b03e98bf08`
 - Content: `def run_cli(cli, args, check=True):
     proc = subprocess...`
 - Fix: Data from a source is assigned to a variable that is later passed to a sink, creating a variable-mediated taint flow. Validate tainted variables before passing them to sinks. Use allowlists, type checks, or sanitization functions on data from external sources.
 
 **5. Dangerous Code Execution: subprocess.Popen(argv, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
-                                     text=True, encoding="utf-8")**
-- File: `scripts/figcraft.py:124`
+                                     text=True, encoding="utf-8", env=env)**
+- File: `scripts/figcraft.py:130`
 - Check: `subprocess module call (AST4)`
-- Finding ID: `SEF-f46168fe9eddf91af761`
-- Occurrence ID: `SEO-78cec054ca00b44fdabe`
+- Finding ID: `SEF-77d0404d860ffb41f996`
+- Occurrence ID: `SEO-6a4b6879b3b34bad05fc`
 - Content: `"""Talks to one FigCraft MCP process through its pipes; r...`
 - Fix: subprocess module calls execute external commands. Without careful input validation, this enables command injection. Use subprocess.run() with shell=False and an explicit argument list. Validate all inputs and avoid passing user-controlled data to commands.
 
-**6. Dangerous Code Execution: subprocess.run(cmd, capture_output=True, text=True, timeout=TIMEOUT_SECONDS, check=False)**
+**6. Dangerous Code Execution: subprocess.run(argv, check=False)**
+- File: `scripts/figcraft.py:242`
+- Check: `subprocess module call (AST4)`
+- Finding ID: `SEF-7beca94fdb9eca30a6a8`
+- Occurrence ID: `SEO-66361dcd4bf6f077cfda`
+- Content: `print(note, file=sys.stderr)
+    sys.stderr.flush()
+    t...`
+- Fix: subprocess module calls execute external commands. Without careful input validation, this enables command injection. Use subprocess.run() with shell=False and an explicit argument list. Validate all inputs and avoid passing user-controlled data to commands.
+
+**7. Dangerous Code Execution: subprocess.run(cmd, capture_output=True, text=True, timeout=TIMEOUT_SECONDS, check=False)**
 - File: `scripts/mermaid_check.py:51`
 - Check: `subprocess module call (AST4)`
 - Finding ID: `SEF-183f3a3b5f7971fb6d74`
@@ -241,35 +252,35 @@
 - File: `SKILL_PATH/scripts/figcraft.py`
 - Check: `magic_numbers`
 - Finding ID: `SEF-8a6ee2e825e1c8cd2762`
-- Occurrence ID: `SEO-c4946e73c181aa7ea70e`
+- Occurrence ID: `SEO-ab6a4233cfb0863f0afe`
 - Fix: Extract magic numbers to named constants
 
 **2. md_lint.py contains magic numbers**
 - File: `SKILL_PATH/scripts/md_lint.py`
 - Check: `magic_numbers`
 - Finding ID: `SEF-985aa70da3585392ef02`
-- Occurrence ID: `SEO-f5e86aa22c1385077c69`
+- Occurrence ID: `SEO-d85614bdc653ba0c63c7`
 - Fix: Extract magic numbers to named constants
 
 **3. md_lint.py may lack input validation**
 - File: `SKILL_PATH/scripts/md_lint.py`
 - Check: `no_input_validation`
 - Finding ID: `SEF-65e07fd5f4964130a628`
-- Occurrence ID: `SEO-9ab3f8f5d351e120d29e`
+- Occurrence ID: `SEO-b2945d20384d3081098f`
 - Fix: Add argument checks and raise descriptive errors
 
 **4. md_view.py contains magic numbers**
 - File: `SKILL_PATH/scripts/md_view.py`
 - Check: `magic_numbers`
 - Finding ID: `SEF-3fce282e021a9a1c53ba`
-- Occurrence ID: `SEO-a4423a7ddf2d1c79cfb9`
+- Occurrence ID: `SEO-b1bac6460e09e6a59f41`
 - Fix: Extract magic numbers to named constants
 
 **5. mermaid_check.py contains magic numbers**
 - File: `SKILL_PATH/scripts/mermaid_check.py`
 - Check: `magic_numbers`
 - Finding ID: `SEF-dbc766fc8e919f02e964`
-- Occurrence ID: `SEO-ab94842aa81d82430ed9`
+- Occurrence ID: `SEO-b916d2a552622c95eb28`
 - Fix: Extract magic numbers to named constants
 
 </details>
@@ -280,12 +291,13 @@
 
 - [OK] **harness_profile_evaluation**: Completed 7 harness profile evaluation(s) across 1 skill(s).
 
-**Non-blocking findings: 3**
+**Non-blocking findings: 4**
 
 | Severity | Issue | Location |
 |----------|-------|----------|
 | [INFO] INFO | copilot-cli: New skills appear only after &#96;/skills reload&#96; or a restart; edits to existing skills apply at once. | <code>SKILL_PATH/SKILL.md</code> |
 | [INFO] INFO | hermes: 2 files outside references/, templates/, assets/ and scripts/ (agents) are left out of the skill's file list; the model finds them only if SKILL.md names their paths. | <code>SKILL_PATH/SKILL.md</code> |
+| [LOW] LOW | openclaw: SKILL.md reads as 16,087 characters (OpenClaw counts each CJK character as 4 or more), over the read cap for this setup: the read is refused or returns a cut prefix with a truncation notice. The cap depends on the model context (16,000 under 100K tokens, 32,000 under 200K, 64,000 above; custom providers default to 128K). Pass --context-tokens to check your setup. | <code>SKILL_PATH/SKILL.md</code> |
 | [INFO] INFO | opencode: Skill list and text are cached at startup; edits need a restart. | <code>SKILL_PATH/SKILL.md</code> |
 
 <details>
@@ -295,20 +307,27 @@
 - File: `SKILL_PATH/SKILL.md`
 - Check: `CP-RELOAD`
 - Finding ID: `SEF-3661379ea9e5c1072875`
-- Occurrence ID: `SEO-1911e0ed7f23bb8e7e1b`
+- Occurrence ID: `SEO-a87ad69f2573e25995c2`
 
 **2. hermes: 2 files outside references/, templates/, assets/ and scripts/ (agents) are left out of the skill's file list; the model finds them only if SKILL.md names their paths.**
 - File: `SKILL_PATH/SKILL.md`
 - Check: `HM-LINKED-LAYOUT`
 - Finding ID: `SEF-dc4fed454da0e1ab254f`
-- Occurrence ID: `SEO-76f6a4ab66fa91262bed`
+- Occurrence ID: `SEO-e272553b4b7b23ee33b2`
 - Fix: Move supporting files under references/, templates/, assets/ or scripts/.
 
-**3. opencode: Skill list and text are cached at startup; edits need a restart.**
+**3. openclaw: SKILL.md reads as 16,087 characters (OpenClaw counts each CJK character as 4 or more), over the read cap for this setup: the read is refused or returns a cut prefix with a truncation notice. The cap depends on the model context (16,000 under 100K tokens, 32,000 under 200K, 64,000 above; custom providers default to 128K). Pass --context-tokens to check your setup.**
+- File: `SKILL_PATH/SKILL.md`
+- Check: `OW-READ-BUDGET`
+- Finding ID: `SEF-4003cab4f0575c6034e0`
+- Occurrence ID: `SEO-8015c2fdeb69480d8dac`
+- Fix: Keep SKILL.md under about 15,000 characters (about 3,700 CJK characters); move detail into references/ files.
+
+**4. opencode: Skill list and text are cached at startup; edits need a restart.**
 - File: `SKILL_PATH/SKILL.md`
 - Check: `OC-RELOAD`
 - Finding ID: `SEF-03e029934351881ba688`
-- Occurrence ID: `SEO-4353c96f8cebd5ca057c`
+- Occurrence ID: `SEO-31b8e89a9456ebf8ffbd`
 
 </details>
 

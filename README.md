@@ -1,6 +1,6 @@
 <p align="center"><img src="assets/icon.svg" alt="sdd-2 icon: a spec page with a check mark" width="96"></p>
 
-<p align="center"><a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-3a3a3a"></a> <a href="docs/evaluation.md"><img alt="SkillEvaluator 1.3.1: quality A, 100/100; Tier 1 passed" src="https://img.shields.io/badge/SkillEvaluator-A%20100%2F100-2e7d32"></a></p>
+<p align="center"><a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-3a3a3a"></a> <a href="docs/evaluation.md"><img alt="SkillEvaluator 1.3.1: quality A, 100/100; Tier 1 and Tier 2 passed" src="https://img.shields.io/badge/SkillEvaluator-A%20100%2F100-2e7d32"></a></p>
 
 # sdd-2
 
@@ -81,7 +81,9 @@ Either way, ask your agent to use `sdd-2` for a feature. It shows the proposal i
 
 ## Evaluation
 
-SkillEvaluator 1.3.1 on version 0.4.0 (8 December 2026, no LLM): **quality A, 100/100**, Tier 1 passed 12 of 12 (1 N/A), SkillSpector 2.13.7 risk 35/100 with six medium advisories (subprocess use, unattended build) and no high findings. Tier 2 and 3 were not run. These static checks do not show how well an agent follows the skill; no behavioural evaluation of the single-approval flow has been run yet. Details, file hashes and raw reports: [docs/evaluation.md](docs/evaluation.md).
+SkillEvaluator 1.3.1 on version 0.1.0 (8 December 2026): **quality A, 100/100**, Tier 1 passed 12 of 12 (1 N/A), Tier 2 duplicate detection passed. The security scan scored risk 35/100, with seven medium advisories (subprocess use, the unattended build) and no high findings. Tier 3 was not run.
+
+Two behavioural cases each ran once on Claude Haiku 5.5 and once on Opus 5.5, and all graders passed. In the first, the agent drafts the whole proposal and stops once for approval. In the second, an approved page that contradicts itself makes the agent stop and ask instead of building. Black-box QA and the build and review phase have no behavioural cases yet. Details: [docs/evaluation.md](docs/evaluation.md) and [evals/](evals/README.md).
 
 ## Tests
 

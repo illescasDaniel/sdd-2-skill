@@ -8,31 +8,31 @@
   "total_skipped": 0,
   "total_advisory_skipped": 0,
   "total_errors": 0,
-  "total_warnings": 18,
+  "total_warnings": 20,
   "severity_counts": {
     "critical": 0,
     "high": 0,
-    "medium": 7,
-    "low": 6
+    "medium": 8,
+    "low": 7
   },
   "finding_counts": {
-    "raw_occurrences": 16,
-    "distinct_occurrences": 16,
-    "unique_findings": 16,
+    "raw_occurrences": 18,
+    "distinct_occurrences": 18,
+    "unique_findings": 18,
     "duplicates_removed": 0,
     "occurrences_grouped": 0,
     "raw_by_severity": {
       "critical": 0,
       "high": 0,
-      "medium": 7,
-      "low": 6,
+      "medium": 8,
+      "low": 7,
       "info": 3
     },
     "unique_by_severity": {
       "critical": 0,
       "high": 0,
-      "medium": 7,
-      "low": 6,
+      "medium": 8,
+      "low": 7,
       "info": 3
     }
   },
@@ -55,7 +55,7 @@
       ],
       "occurrences": [
         {
-          "occurrence_id": "SEO-4353c96f8cebd5ca057c",
+          "occurrence_id": "SEO-31b8e89a9456ebf8ffbd",
           "validator": "Harness Compatibility",
           "file_path": "SKILL_PATH/SKILL.md",
           "line_number": null
@@ -81,36 +81,10 @@
       ],
       "occurrences": [
         {
-          "occurrence_id": "SEO-444e444fed8f617bab8b",
+          "occurrence_id": "SEO-18234792fc117ad83d52",
           "validator": "Schema & Repository Governance",
           "file_path": "SKILL_PATH/SKILL.md",
           "line_number": null
-        }
-      ],
-      "occurrence_count": 1
-    },
-    {
-      "finding_id": "SEF-15f5c44b25105e5ea43b",
-      "category": "SECURITY",
-      "severity": "medium",
-      "check_name": "Tainted flow: 'args' from pathlib.Path.read_text (line 99, file read) \u2192 subprocess.run (code execution) (TT2)",
-      "message": "Data Flow: subprocess.run(cli + args, capture_output=True, text=True, timeout=TIMEOUT)",
-      "suggestion": "Data from a source is assigned to a variable that is later passed to a sink, creating a variable-mediated taint flow. Validate tainted variables before passing them to sinks. Use allowlists, type checks, or sanitization functions on data from external sources.",
-      "metadata": {
-        "skillspector_confidence": 0.65,
-        "artifact_type": "skill",
-        "file_role": "agent_executable",
-        "applicability": "agent-control-path"
-      },
-      "validators": [
-        "Security Scan"
-      ],
-      "occurrences": [
-        {
-          "occurrence_id": "SEO-969f040322d0aee3d0aa",
-          "validator": "Security Scan",
-          "file_path": "scripts/figcraft.py",
-          "line_number": 91
         }
       ],
       "occurrence_count": 1
@@ -185,7 +159,7 @@
       ],
       "occurrences": [
         {
-          "occurrence_id": "SEO-1911e0ed7f23bb8e7e1b",
+          "occurrence_id": "SEO-a87ad69f2573e25995c2",
           "validator": "Harness Compatibility",
           "file_path": "SKILL_PATH/SKILL.md",
           "line_number": null
@@ -206,10 +180,62 @@
       ],
       "occurrences": [
         {
-          "occurrence_id": "SEO-a4423a7ddf2d1c79cfb9",
+          "occurrence_id": "SEO-b1bac6460e09e6a59f41",
           "validator": "SCRIPT_LINT",
           "file_path": "SKILL_PATH/scripts/md_view.py",
           "line_number": null
+        }
+      ],
+      "occurrence_count": 1
+    },
+    {
+      "finding_id": "SEF-4003cab4f0575c6034e0",
+      "category": "HARNESS",
+      "severity": "low",
+      "check_name": "OW-READ-BUDGET",
+      "message": "openclaw: SKILL.md reads as 16,087 characters (OpenClaw counts each CJK character as 4 or more), over the read cap for this setup: the read is refused or returns a cut prefix with a truncation notice. The cap depends on the model context (16,000 under 100K tokens, 32,000 under 200K, 64,000 above; custom providers default to 128K). Pass --context-tokens to check your setup.",
+      "suggestion": "Keep SKILL.md under about 15,000 characters (about 3,700 CJK characters); move detail into references/ files.",
+      "metadata": {
+        "harness": "openclaw",
+        "effect": "degraded",
+        "verified_version": "2026.10.9",
+        "verified_date": "2026-11-01"
+      },
+      "validators": [
+        "Harness Compatibility"
+      ],
+      "occurrences": [
+        {
+          "occurrence_id": "SEO-8015c2fdeb69480d8dac",
+          "validator": "Harness Compatibility",
+          "file_path": "SKILL_PATH/SKILL.md",
+          "line_number": null
+        }
+      ],
+      "occurrence_count": 1
+    },
+    {
+      "finding_id": "SEF-4b11bd87749441625c4e",
+      "category": "SECURITY",
+      "severity": "medium",
+      "check_name": "Tainted flow: 'args' from pathlib.Path.read_text (line 105, file read) \u2192 subprocess.run (code execution) (TT2)",
+      "message": "Data Flow: subprocess.run(cli + args, capture_output=True, text=True, timeout=TIMEOUT)",
+      "suggestion": "Data from a source is assigned to a variable that is later passed to a sink, creating a variable-mediated taint flow. Validate tainted variables before passing them to sinks. Use allowlists, type checks, or sanitization functions on data from external sources.",
+      "metadata": {
+        "skillspector_confidence": 0.65,
+        "artifact_type": "skill",
+        "file_role": "agent_executable",
+        "applicability": "agent-control-path"
+      },
+      "validators": [
+        "Security Scan"
+      ],
+      "occurrences": [
+        {
+          "occurrence_id": "SEO-03fa0dace2b03e98bf08",
+          "validator": "Security Scan",
+          "file_path": "scripts/figcraft.py",
+          "line_number": 97
         }
       ],
       "occurrence_count": 1
@@ -227,10 +253,36 @@
       ],
       "occurrences": [
         {
-          "occurrence_id": "SEO-9ab3f8f5d351e120d29e",
+          "occurrence_id": "SEO-b2945d20384d3081098f",
           "validator": "SCRIPT_LINT",
           "file_path": "SKILL_PATH/scripts/md_lint.py",
           "line_number": null
+        }
+      ],
+      "occurrence_count": 1
+    },
+    {
+      "finding_id": "SEF-77d0404d860ffb41f996",
+      "category": "SECURITY",
+      "severity": "medium",
+      "check_name": "subprocess module call (AST4)",
+      "message": "Dangerous Code Execution: subprocess.Popen(argv, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE,\n                                     text=True, encoding=\"utf-8\", env=env)",
+      "suggestion": "subprocess module calls execute external commands. Without careful input validation, this enables command injection. Use subprocess.run() with shell=False and an explicit argument list. Validate all inputs and avoid passing user-controlled data to commands.",
+      "metadata": {
+        "skillspector_confidence": 0.7,
+        "artifact_type": "skill",
+        "file_role": "agent_executable",
+        "applicability": "agent-control-path"
+      },
+      "validators": [
+        "Security Scan"
+      ],
+      "occurrences": [
+        {
+          "occurrence_id": "SEO-6a4b6879b3b34bad05fc",
+          "validator": "Security Scan",
+          "file_path": "scripts/figcraft.py",
+          "line_number": 130
         }
       ],
       "occurrence_count": 1
@@ -253,10 +305,36 @@
       ],
       "occurrences": [
         {
-          "occurrence_id": "SEO-a75a041fe622941eae47",
+          "occurrence_id": "SEO-d902a48d15fc50ca163d",
           "validator": "Security Scan",
           "file_path": "scripts/figcraft.py",
-          "line_number": 91
+          "line_number": 97
+        }
+      ],
+      "occurrence_count": 1
+    },
+    {
+      "finding_id": "SEF-7beca94fdb9eca30a6a8",
+      "category": "SECURITY",
+      "severity": "medium",
+      "check_name": "subprocess module call (AST4)",
+      "message": "Dangerous Code Execution: subprocess.run(argv, check=False)",
+      "suggestion": "subprocess module calls execute external commands. Without careful input validation, this enables command injection. Use subprocess.run() with shell=False and an explicit argument list. Validate all inputs and avoid passing user-controlled data to commands.",
+      "metadata": {
+        "skillspector_confidence": 0.7,
+        "artifact_type": "skill",
+        "file_role": "agent_executable",
+        "applicability": "agent-control-path"
+      },
+      "validators": [
+        "Security Scan"
+      ],
+      "occurrences": [
+        {
+          "occurrence_id": "SEO-66361dcd4bf6f077cfda",
+          "validator": "Security Scan",
+          "file_path": "scripts/figcraft.py",
+          "line_number": 242
         }
       ],
       "occurrence_count": 1
@@ -274,7 +352,7 @@
       ],
       "occurrences": [
         {
-          "occurrence_id": "SEO-c4946e73c181aa7ea70e",
+          "occurrence_id": "SEO-ab6a4233cfb0863f0afe",
           "validator": "SCRIPT_LINT",
           "file_path": "SKILL_PATH/scripts/figcraft.py",
           "line_number": null
@@ -295,7 +373,7 @@
       ],
       "occurrences": [
         {
-          "occurrence_id": "SEO-e0719284e61c0c0072e2",
+          "occurrence_id": "SEO-d9c2f9c5d14e58390168",
           "validator": "Schema & Repository Governance",
           "file_path": "SKILL_PATH",
           "line_number": null
@@ -316,7 +394,7 @@
       ],
       "occurrences": [
         {
-          "occurrence_id": "SEO-f5e86aa22c1385077c69",
+          "occurrence_id": "SEO-d85614bdc653ba0c63c7",
           "validator": "SCRIPT_LINT",
           "file_path": "SKILL_PATH/scripts/md_lint.py",
           "line_number": null
@@ -363,7 +441,7 @@
       ],
       "occurrences": [
         {
-          "occurrence_id": "SEO-ab94842aa81d82430ed9",
+          "occurrence_id": "SEO-b916d2a552622c95eb28",
           "validator": "SCRIPT_LINT",
           "file_path": "SKILL_PATH/scripts/mermaid_check.py",
           "line_number": null
@@ -389,36 +467,10 @@
       ],
       "occurrences": [
         {
-          "occurrence_id": "SEO-76f6a4ab66fa91262bed",
+          "occurrence_id": "SEO-e272553b4b7b23ee33b2",
           "validator": "Harness Compatibility",
           "file_path": "SKILL_PATH/SKILL.md",
           "line_number": null
-        }
-      ],
-      "occurrence_count": 1
-    },
-    {
-      "finding_id": "SEF-f46168fe9eddf91af761",
-      "category": "SECURITY",
-      "severity": "medium",
-      "check_name": "subprocess module call (AST4)",
-      "message": "Dangerous Code Execution: subprocess.Popen(argv, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE,\n                                     text=True, encoding=\"utf-8\")",
-      "suggestion": "subprocess module calls execute external commands. Without careful input validation, this enables command injection. Use subprocess.run() with shell=False and an explicit argument list. Validate all inputs and avoid passing user-controlled data to commands.",
-      "metadata": {
-        "skillspector_confidence": 0.7,
-        "artifact_type": "skill",
-        "file_role": "agent_executable",
-        "applicability": "agent-control-path"
-      },
-      "validators": [
-        "Security Scan"
-      ],
-      "occurrences": [
-        {
-          "occurrence_id": "SEO-78cec054ca00b44fdabe",
-          "validator": "Security Scan",
-          "file_path": "scripts/figcraft.py",
-          "line_number": 124
         }
       ],
       "occurrence_count": 1
@@ -433,7 +485,7 @@
     {
       "name": "sdd-2",
       "passed": true,
-      "issue_count": 16
+      "issue_count": 18
     }
   ],
   "contributors": [
@@ -443,20 +495,20 @@
         {
           "name": "sdd-2",
           "passed": true,
-          "issue_count": 16
+          "issue_count": 18
         }
       ],
       "total_items": 1,
       "passed_count": 1,
       "failed_count": 0,
-      "total_issues": 16
+      "total_issues": 18
     }
   ],
   "top_issues": [
     {
       "message": "Dangerous Code Execution",
       "severity": "medium",
-      "total_count": 3,
+      "total_count": 4,
       "skills_affected": [
         "sdd-2"
       ],
@@ -554,6 +606,16 @@
       "suggestion": "Extract magic numbers to named constants"
     },
     {
+      "message": "openclaw: SKILL.md reads as 16,087 characters (OpenClaw counts each CJK character as 4 or more), over the read cap for this setup: the read is refused or returns a cut prefix with a truncation notice. The cap depends on the model context (16,000 under 100K tokens, 32,000 under 200K, 64,000 above; custom providers default to 128K). Pass --context-tokens to check your setup.",
+      "severity": "low",
+      "total_count": 1,
+      "skills_affected": [
+        "sdd-2"
+      ],
+      "category": "HARNESS",
+      "suggestion": "Keep SKILL.md under about 15,000 characters (about 3,700 CJK characters); move detail into references/ files."
+    },
+    {
       "message": "copilot-cli: New skills appear only after `/skills reload` or a restart; edits to existing skills apply at once.",
       "severity": "info",
       "total_count": 1,
@@ -627,7 +689,7 @@
       "findings": [
         {
           "finding_id": "SEF-8eadca64e6aba0816f8c",
-          "occurrence_id": "SEO-e0719284e61c0c0072e2",
+          "occurrence_id": "SEO-d9c2f9c5d14e58390168",
           "category": "SCHEMA",
           "severity": "medium",
           "check_name": "folder_hierarchy",
@@ -640,7 +702,7 @@
         },
         {
           "finding_id": "SEF-14cdc6553b6554d8e65f",
-          "occurrence_id": "SEO-444e444fed8f617bab8b",
+          "occurrence_id": "SEO-18234792fc117ad83d52",
           "category": "SCHEMA",
           "severity": "low",
           "check_name": "unknown_field",
@@ -763,7 +825,7 @@
       },
       "publication_target": {
         "skill_name": "sdd-2",
-        "skill_digest": "sha256:750f88a0ad1e4b493c1dce2ffaa86439798b6200c54b19708df1ceac34df6732",
+        "skill_digest": "sha256:a886a92629ac6a5f3f44ceffa5692339877e779b5fe2314820e0c39e79deb698",
         "skill_digest_algorithm": "skill-evaluator-source-tree/2"
       },
       "publication_evidence": {
@@ -828,9 +890,9 @@
       "success_details": [
         {
           "check": "version_semver",
-          "message": "Valid semantic version: 0.4.0",
+          "message": "Valid semantic version: 0.1.0",
           "metadata": {
-            "version": "0.4.0",
+            "version": "0.1.0",
             "previous_version": null
           }
         }
@@ -839,7 +901,7 @@
         "errors": [],
         "warnings": [],
         "messages": [
-          "[OK] version_semver: Valid semantic version: 0.4.0"
+          "[OK] version_semver: Valid semantic version: 0.1.0"
         ]
       },
       "tier1_required_checks": [
@@ -860,7 +922,7 @@
       },
       "publication_target": {
         "skill_name": "sdd-2",
-        "skill_digest": "sha256:750f88a0ad1e4b493c1dce2ffaa86439798b6200c54b19708df1ceac34df6732",
+        "skill_digest": "sha256:a886a92629ac6a5f3f44ceffa5692339877e779b5fe2314820e0c39e79deb698",
         "skill_digest_algorithm": "skill-evaluator-source-tree/2"
       },
       "publication_evidence": {
@@ -897,29 +959,29 @@
         "files_scanned": 0,
         "checks_performed": 1,
         "errors": 0,
-        "warnings": 6,
+        "warnings": 7,
         "critical_count": 0,
         "high_count": 0,
-        "medium_count": 6,
+        "medium_count": 7,
         "low_count": 0
       },
       "finding_counts": {
-        "raw_occurrences": 6,
-        "distinct_occurrences": 6,
-        "unique_findings": 6,
+        "raw_occurrences": 7,
+        "distinct_occurrences": 7,
+        "unique_findings": 7,
         "duplicates_removed": 0,
         "occurrences_grouped": 0,
         "raw_by_severity": {
           "critical": 0,
           "high": 0,
-          "medium": 6,
+          "medium": 7,
           "low": 0,
           "info": 0
         },
         "unique_by_severity": {
           "critical": 0,
           "high": 0,
-          "medium": 6,
+          "medium": 7,
           "low": 0,
           "info": 0
         }
@@ -963,13 +1025,13 @@
         },
         {
           "finding_id": "SEF-7a80666cb125c819a191",
-          "occurrence_id": "SEO-a75a041fe622941eae47",
+          "occurrence_id": "SEO-d902a48d15fc50ca163d",
           "category": "SECURITY",
           "severity": "medium",
           "check_name": "subprocess module call (AST4)",
           "message": "Dangerous Code Execution: subprocess.run(cli + args, capture_output=True, text=True, timeout=TIMEOUT)",
           "file_path": "scripts/figcraft.py",
-          "line_number": 91,
+          "line_number": 97,
           "line_content": "\n\ndef run_cli(cli, args, check=True):\n    proc = subprocess.run(cli + args, capture_output=True, text=True, timeout=TIMEOUT)\n    if check and proc.returncode != 0:\n        detail = (proc.stderr or pro",
           "suggestion": "subprocess module calls execute external commands. Without careful input validation, this enables command injection. Use subprocess.run() with shell=False and an explicit argument list. Validate all inputs and avoid passing user-controlled data to commands.",
           "metadata": {
@@ -980,14 +1042,14 @@
           }
         },
         {
-          "finding_id": "SEF-15f5c44b25105e5ea43b",
-          "occurrence_id": "SEO-969f040322d0aee3d0aa",
+          "finding_id": "SEF-4b11bd87749441625c4e",
+          "occurrence_id": "SEO-03fa0dace2b03e98bf08",
           "category": "SECURITY",
           "severity": "medium",
-          "check_name": "Tainted flow: 'args' from pathlib.Path.read_text (line 99, file read) \u2192 subprocess.run (code execution) (TT2)",
+          "check_name": "Tainted flow: 'args' from pathlib.Path.read_text (line 105, file read) \u2192 subprocess.run (code execution) (TT2)",
           "message": "Data Flow: subprocess.run(cli + args, capture_output=True, text=True, timeout=TIMEOUT)",
           "file_path": "scripts/figcraft.py",
-          "line_number": 91,
+          "line_number": 97,
           "line_content": "\n\ndef run_cli(cli, args, check=True):\n    proc = subprocess.run(cli + args, capture_output=True, text=True, timeout=TIMEOUT)\n    if check and proc.returncode != 0:\n        detail = (proc.stderr or pro",
           "suggestion": "Data from a source is assigned to a variable that is later passed to a sink, creating a variable-mediated taint flow. Validate tainted variables before passing them to sinks. Use allowlists, type checks, or sanitization functions on data from external sources.",
           "metadata": {
@@ -998,15 +1060,33 @@
           }
         },
         {
-          "finding_id": "SEF-f46168fe9eddf91af761",
-          "occurrence_id": "SEO-78cec054ca00b44fdabe",
+          "finding_id": "SEF-77d0404d860ffb41f996",
+          "occurrence_id": "SEO-6a4b6879b3b34bad05fc",
           "category": "SECURITY",
           "severity": "medium",
           "check_name": "subprocess module call (AST4)",
-          "message": "Dangerous Code Execution: subprocess.Popen(argv, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE,\n                                     text=True, encoding=\"utf-8\")",
+          "message": "Dangerous Code Execution: subprocess.Popen(argv, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE,\n                                     text=True, encoding=\"utf-8\", env=env)",
           "file_path": "scripts/figcraft.py",
-          "line_number": 124,
-          "line_content": "    \"\"\"Talks to one FigCraft MCP process through its pipes; replies come back in order.\"\"\"\n\n    def __init__(self, argv):\n        self.proc = subprocess.Popen(argv, stdin=subprocess.PIPE, stdout=subpr",
+          "line_number": 130,
+          "line_content": "    \"\"\"Talks to one FigCraft MCP process through its pipes; replies come back in order.\"\"\"\n\n    def __init__(self, argv, env=None):\n        self.proc = subprocess.Popen(argv, stdin=subprocess.PIPE, st",
+          "suggestion": "subprocess module calls execute external commands. Without careful input validation, this enables command injection. Use subprocess.run() with shell=False and an explicit argument list. Validate all inputs and avoid passing user-controlled data to commands.",
+          "metadata": {
+            "skillspector_confidence": 0.7,
+            "artifact_type": "skill",
+            "file_role": "agent_executable",
+            "applicability": "agent-control-path"
+          }
+        },
+        {
+          "finding_id": "SEF-7beca94fdb9eca30a6a8",
+          "occurrence_id": "SEO-66361dcd4bf6f077cfda",
+          "category": "SECURITY",
+          "severity": "medium",
+          "check_name": "subprocess module call (AST4)",
+          "message": "Dangerous Code Execution: subprocess.run(argv, check=False)",
+          "file_path": "scripts/figcraft.py",
+          "line_number": 242,
+          "line_content": "        print(note, file=sys.stderr)\n    sys.stderr.flush()\n    try:  # FigCraft's MCP server inherits this process's stdin and stdout; no shell\n        return subprocess.run(argv, check=False).return",
           "suggestion": "subprocess module calls execute external commands. Without careful input validation, this enables command injection. Use subprocess.run() with shell=False and an explicit argument list. Validate all inputs and avoid passing user-controlled data to commands.",
           "metadata": {
             "skillspector_confidence": 0.7,
@@ -1037,9 +1117,9 @@
       "success_details": [
         {
           "check": "skillspector",
-          "message": "Security scan completed - 6 advisory finding(s) (no critical/high issues)",
+          "message": "Security scan completed - 7 advisory finding(s) (no critical/high issues)",
           "metadata": {
-            "issue_count": 6
+            "issue_count": 7
           }
         }
       ],
@@ -1048,13 +1128,14 @@
         "warnings": [
           "[SECURITY-MEDIUM] Excessive Agency: no approval in SKILL.md:23",
           "[SECURITY-MEDIUM] Excessive Agency: without verification in agents/code-reviewer.md:52",
-          "[SECURITY-MEDIUM] Dangerous Code Execution: subprocess.run(cli + args, capture_output=True, text=True, timeout=TIMEOUT) in scripts/figcraft.py:91",
-          "[SECURITY-MEDIUM] Data Flow: subprocess.run(cli + args, capture_output=True, text=True, timeout=TIMEOUT) in scripts/figcraft.py:91",
-          "[SECURITY-MEDIUM] Dangerous Code Execution: subprocess.Popen(argv, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE,\n                                     text=True, encoding=\"utf-8\") in scripts/figcraft.py:124",
+          "[SECURITY-MEDIUM] Dangerous Code Execution: subprocess.run(cli + args, capture_output=True, text=True, timeout=TIMEOUT) in scripts/figcraft.py:97",
+          "[SECURITY-MEDIUM] Data Flow: subprocess.run(cli + args, capture_output=True, text=True, timeout=TIMEOUT) in scripts/figcraft.py:97",
+          "[SECURITY-MEDIUM] Dangerous Code Execution: subprocess.Popen(argv, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE,\n                                     text=True, encoding=\"utf-8\", env=env) in scripts/figcraft.py:130",
+          "[SECURITY-MEDIUM] Dangerous Code Execution: subprocess.run(argv, check=False) in scripts/figcraft.py:242",
           "[SECURITY-MEDIUM] Dangerous Code Execution: subprocess.run(cmd, capture_output=True, text=True, timeout=TIMEOUT_SECONDS, check=False) in scripts/mermaid_check.py:51"
         ],
         "messages": [
-          "[OK] skillspector: Security scan completed - 6 advisory finding(s) (no critical/high issues)"
+          "[OK] skillspector: Security scan completed - 7 advisory finding(s) (no critical/high issues)"
         ]
       },
       "tier1_required_checks": [
@@ -1072,7 +1153,7 @@
       "skillspector_version": "2.13.7",
       "skillspector_applicability": {
         "artifact_type": "skill",
-        "kept_issues": 6,
+        "kept_issues": 7,
         "suppressed_inapplicable_issues": 0,
         "suppressed_by_file_role": {},
         "raw_risk_score": 35,
@@ -1084,7 +1165,7 @@
       },
       "publication_target": {
         "skill_name": "sdd-2",
-        "skill_digest": "sha256:750f88a0ad1e4b493c1dce2ffaa86439798b6200c54b19708df1ceac34df6732",
+        "skill_digest": "sha256:a886a92629ac6a5f3f44ceffa5692339877e779b5fe2314820e0c39e79deb698",
         "skill_digest_algorithm": "skill-evaluator-source-tree/2"
       },
       "publication_evidence": {
@@ -1188,7 +1269,7 @@
       },
       "publication_target": {
         "skill_name": "sdd-2",
-        "skill_digest": "sha256:750f88a0ad1e4b493c1dce2ffaa86439798b6200c54b19708df1ceac34df6732",
+        "skill_digest": "sha256:a886a92629ac6a5f3f44ceffa5692339877e779b5fe2314820e0c39e79deb698",
         "skill_digest_algorithm": "skill-evaluator-source-tree/2"
       },
       "publication_evidence": {
@@ -1286,7 +1367,7 @@
       },
       "publication_target": {
         "skill_name": "sdd-2",
-        "skill_digest": "sha256:750f88a0ad1e4b493c1dce2ffaa86439798b6200c54b19708df1ceac34df6732",
+        "skill_digest": "sha256:a886a92629ac6a5f3f44ceffa5692339877e779b5fe2314820e0c39e79deb698",
         "skill_digest_algorithm": "skill-evaluator-source-tree/2"
       },
       "publication_evidence": {
@@ -1385,7 +1466,7 @@
       },
       "publication_target": {
         "skill_name": "sdd-2",
-        "skill_digest": "sha256:750f88a0ad1e4b493c1dce2ffaa86439798b6200c54b19708df1ceac34df6732",
+        "skill_digest": "sha256:a886a92629ac6a5f3f44ceffa5692339877e779b5fe2314820e0c39e79deb698",
         "skill_digest_algorithm": "skill-evaluator-source-tree/2"
       },
       "publication_evidence": {
@@ -1482,7 +1563,7 @@
       },
       "publication_target": {
         "skill_name": "sdd-2",
-        "skill_digest": "sha256:750f88a0ad1e4b493c1dce2ffaa86439798b6200c54b19708df1ceac34df6732",
+        "skill_digest": "sha256:a886a92629ac6a5f3f44ceffa5692339877e779b5fe2314820e0c39e79deb698",
         "skill_digest_algorithm": "skill-evaluator-source-tree/2"
       },
       "publication_evidence": {
@@ -1614,7 +1695,7 @@
       },
       "publication_target": {
         "skill_name": "sdd-2",
-        "skill_digest": "sha256:750f88a0ad1e4b493c1dce2ffaa86439798b6200c54b19708df1ceac34df6732",
+        "skill_digest": "sha256:a886a92629ac6a5f3f44ceffa5692339877e779b5fe2314820e0c39e79deb698",
         "skill_digest_algorithm": "skill-evaluator-source-tree/2"
       },
       "publication_evidence": {
@@ -1708,7 +1789,7 @@
       },
       "publication_target": {
         "skill_name": "sdd-2",
-        "skill_digest": "sha256:750f88a0ad1e4b493c1dce2ffaa86439798b6200c54b19708df1ceac34df6732",
+        "skill_digest": "sha256:a886a92629ac6a5f3f44ceffa5692339877e779b5fe2314820e0c39e79deb698",
         "skill_digest_algorithm": "skill-evaluator-source-tree/2"
       },
       "publication_evidence": {
@@ -1804,7 +1885,7 @@
       },
       "publication_target": {
         "skill_name": "sdd-2",
-        "skill_digest": "sha256:750f88a0ad1e4b493c1dce2ffaa86439798b6200c54b19708df1ceac34df6732",
+        "skill_digest": "sha256:a886a92629ac6a5f3f44ceffa5692339877e779b5fe2314820e0c39e79deb698",
         "skill_digest_algorithm": "skill-evaluator-source-tree/2"
       },
       "publication_evidence": {
@@ -1928,12 +2009,12 @@
           }
         },
         "metrics": {
-          "total_tokens": 3964,
-          "estimated_tokens": 3964,
+          "total_tokens": 4003,
+          "estimated_tokens": 4003,
           "estimate_method": "characters/4",
           "recommended_max_tokens": 5000,
           "frontmatter_tokens": 124,
-          "instructions_tokens": 3837,
+          "instructions_tokens": 3877,
           "script_count": 5,
           "has_examples": true,
           "has_error_handling": true,
@@ -1949,7 +2030,7 @@
       },
       "publication_target": {
         "skill_name": "sdd-2",
-        "skill_digest": "sha256:750f88a0ad1e4b493c1dce2ffaa86439798b6200c54b19708df1ceac34df6732",
+        "skill_digest": "sha256:a886a92629ac6a5f3f44ceffa5692339877e779b5fe2314820e0c39e79deb698",
         "skill_digest_algorithm": "skill-evaluator-source-tree/2"
       },
       "publication_evidence": {
@@ -2013,7 +2094,7 @@
       "findings": [
         {
           "finding_id": "SEF-8a6ee2e825e1c8cd2762",
-          "occurrence_id": "SEO-c4946e73c181aa7ea70e",
+          "occurrence_id": "SEO-ab6a4233cfb0863f0afe",
           "category": "SCRIPT_LINT",
           "severity": "low",
           "check_name": "magic_numbers",
@@ -2026,7 +2107,7 @@
         },
         {
           "finding_id": "SEF-985aa70da3585392ef02",
-          "occurrence_id": "SEO-f5e86aa22c1385077c69",
+          "occurrence_id": "SEO-d85614bdc653ba0c63c7",
           "category": "SCRIPT_LINT",
           "severity": "low",
           "check_name": "magic_numbers",
@@ -2039,7 +2120,7 @@
         },
         {
           "finding_id": "SEF-65e07fd5f4964130a628",
-          "occurrence_id": "SEO-9ab3f8f5d351e120d29e",
+          "occurrence_id": "SEO-b2945d20384d3081098f",
           "category": "SCRIPT_LINT",
           "severity": "low",
           "check_name": "no_input_validation",
@@ -2052,7 +2133,7 @@
         },
         {
           "finding_id": "SEF-3fce282e021a9a1c53ba",
-          "occurrence_id": "SEO-a4423a7ddf2d1c79cfb9",
+          "occurrence_id": "SEO-b1bac6460e09e6a59f41",
           "category": "SCRIPT_LINT",
           "severity": "low",
           "check_name": "magic_numbers",
@@ -2065,7 +2146,7 @@
         },
         {
           "finding_id": "SEF-dbc766fc8e919f02e964",
-          "occurrence_id": "SEO-ab94842aa81d82430ed9",
+          "occurrence_id": "SEO-b916d2a552622c95eb28",
           "category": "SCRIPT_LINT",
           "severity": "low",
           "check_name": "magic_numbers",
@@ -2107,7 +2188,7 @@
       },
       "publication_target": {
         "skill_name": "sdd-2",
-        "skill_digest": "sha256:750f88a0ad1e4b493c1dce2ffaa86439798b6200c54b19708df1ceac34df6732",
+        "skill_digest": "sha256:a886a92629ac6a5f3f44ceffa5692339877e779b5fe2314820e0c39e79deb698",
         "skill_digest_algorithm": "skill-evaluator-source-tree/2"
       },
       "publication_evidence": {
@@ -2141,37 +2222,37 @@
         "files_scanned": 0,
         "checks_performed": 1,
         "errors": 0,
-        "warnings": 3,
+        "warnings": 4,
         "critical_count": 0,
         "high_count": 0,
         "medium_count": 0,
-        "low_count": 0
+        "low_count": 1
       },
       "finding_counts": {
-        "raw_occurrences": 3,
-        "distinct_occurrences": 3,
-        "unique_findings": 3,
+        "raw_occurrences": 4,
+        "distinct_occurrences": 4,
+        "unique_findings": 4,
         "duplicates_removed": 0,
         "occurrences_grouped": 0,
         "raw_by_severity": {
           "critical": 0,
           "high": 0,
           "medium": 0,
-          "low": 0,
+          "low": 1,
           "info": 3
         },
         "unique_by_severity": {
           "critical": 0,
           "high": 0,
           "medium": 0,
-          "low": 0,
+          "low": 1,
           "info": 3
         }
       },
       "findings": [
         {
           "finding_id": "SEF-3661379ea9e5c1072875",
-          "occurrence_id": "SEO-1911e0ed7f23bb8e7e1b",
+          "occurrence_id": "SEO-a87ad69f2573e25995c2",
           "category": "HARNESS",
           "severity": "info",
           "check_name": "CP-RELOAD",
@@ -2189,7 +2270,7 @@
         },
         {
           "finding_id": "SEF-dc4fed454da0e1ab254f",
-          "occurrence_id": "SEO-76f6a4ab66fa91262bed",
+          "occurrence_id": "SEO-e272553b4b7b23ee33b2",
           "category": "HARNESS",
           "severity": "info",
           "check_name": "HM-LINKED-LAYOUT",
@@ -2206,8 +2287,26 @@
           }
         },
         {
+          "finding_id": "SEF-4003cab4f0575c6034e0",
+          "occurrence_id": "SEO-8015c2fdeb69480d8dac",
+          "category": "HARNESS",
+          "severity": "low",
+          "check_name": "OW-READ-BUDGET",
+          "message": "openclaw: SKILL.md reads as 16,087 characters (OpenClaw counts each CJK character as 4 or more), over the read cap for this setup: the read is refused or returns a cut prefix with a truncation notice. The cap depends on the model context (16,000 under 100K tokens, 32,000 under 200K, 64,000 above; custom providers default to 128K). Pass --context-tokens to check your setup.",
+          "file_path": "SKILL_PATH/SKILL.md",
+          "line_number": null,
+          "line_content": null,
+          "suggestion": "Keep SKILL.md under about 15,000 characters (about 3,700 CJK characters); move detail into references/ files.",
+          "metadata": {
+            "harness": "openclaw",
+            "effect": "degraded",
+            "verified_version": "2026.10.9",
+            "verified_date": "2026-11-01"
+          }
+        },
+        {
           "finding_id": "SEF-03e029934351881ba688",
-          "occurrence_id": "SEO-4353c96f8cebd5ca057c",
+          "occurrence_id": "SEO-31b8e89a9456ebf8ffbd",
           "category": "HARNESS",
           "severity": "info",
           "check_name": "OC-RELOAD",
@@ -2249,6 +2348,7 @@
         "warnings": [
           "[HARNESS-INFO] copilot-cli: New skills appear only after `/skills reload` or a restart; edits to existing skills apply at once. in SKILL_PATH/SKILL.md",
           "[HARNESS-INFO] hermes: 2 files outside references/, templates/, assets/ and scripts/ (agents) are left out of the skill's file list; the model finds them only if SKILL.md names their paths. in SKILL_PATH/SKILL.md",
+          "[HARNESS-LOW] openclaw: SKILL.md reads as 16,087 characters (OpenClaw counts each CJK character as 4 or more), over the read cap for this setup: the read is refused or returns a cut prefix with a truncation notice. The cap depends on the model context (16,000 under 100K tokens, 32,000 under 200K, 64,000 above; custom providers default to 128K). Pass --context-tokens to check your setup. in SKILL_PATH/SKILL.md",
           "[HARNESS-INFO] opencode: Skill list and text are cached at startup; edits need a restart. in SKILL_PATH/SKILL.md"
         ],
         "messages": [
@@ -2273,7 +2373,7 @@
       },
       "publication_target": {
         "skill_name": "sdd-2",
-        "skill_digest": "sha256:750f88a0ad1e4b493c1dce2ffaa86439798b6200c54b19708df1ceac34df6732",
+        "skill_digest": "sha256:a886a92629ac6a5f3f44ceffa5692339877e779b5fe2314820e0c39e79deb698",
         "skill_digest_algorithm": "skill-evaluator-source-tree/2"
       },
       "publication_evidence": {
@@ -2329,7 +2429,7 @@
       "LICENSE.*": "critical"
     },
     "metadata_id_requirement": "ignore",
-    "source": "UV_CACHE"
+    "source": "UV_CACHE/archive-v0/6WIgBWFIiS5AjwRE/lib/python3.13/site-packages/skillevaluator/config/profiles/default.yaml"
   },
   "quality_config": {
     "source": "packaged",
@@ -2459,12 +2559,12 @@
         }
       },
       "metrics": {
-        "total_tokens": 3964,
-        "estimated_tokens": 3964,
+        "total_tokens": 4003,
+        "estimated_tokens": 4003,
         "estimate_method": "characters/4",
         "recommended_max_tokens": 5000,
         "frontmatter_tokens": 124,
-        "instructions_tokens": 3837,
+        "instructions_tokens": 3877,
         "script_count": 5,
         "has_examples": true,
         "has_error_handling": true,
@@ -2475,5 +2575,5 @@
       }
     }
   ],
-  "generated_at": "2026-12-08T11:31:18.601496+00:00"
+  "generated_at": "2026-12-08T11:58:18.467911+00:00"
 }

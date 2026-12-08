@@ -72,7 +72,7 @@ The report table renders rows from `src/report/table.py` (`render_rows`). There 
 
 #### Walkthrough
 
-Success: the user filters to 128 rows, clicks "Export CSV" and gets `report-2026-12-07.csv` plus a toast. F1: with 50 001 rows the message appears under the toolbar, the button stays enabled and no file is created.
+States each path reaches: `Report / default` to `Report / exporting` (file saved by the browser, toast for 4 s, focus back on the button), or `Report / default` to `Report / too many rows` (message announced to screen readers, focus stays on the button, the table is untouched). At 320 px the same states keep two columns and the message wraps under the toolbar. Exact inputs and outputs are in the Spec scenarios.
 
 #### Alternatives and reuse
 

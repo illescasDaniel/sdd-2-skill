@@ -292,18 +292,19 @@ class ProposalLintTests(unittest.TestCase):
         self.assertIn("no '**Design file:**' line", out)
 
     def test_ui_design_na_line_satisfies_the_lint(self):
-        text = TEMPLATE.read_text(encoding='utf-8').replace(
-            '**Design file:** `<design tool file URL>`', '**UI design:** N/A - no screens change; `<x>`')
+        text = re.sub(r'^\*\*Design file:\*\*.*$', '**UI design:** N/A - no screens change; `<x>`',
+                      TEMPLATE.read_text(encoding='utf-8'), count=1, flags=re.MULTILINE)
+        self.assertNotIn('**Design file:**', text)
         rc, out = self.check(text)
         self.assertNotIn('Design file', out)
 
     def test_failure_missing_from_spec_warns_before_approval_and_errors_after(self):
-        text = TEMPLATE.read_text(encoding='utf-8').replace('The walkthrough', 'The walkthrough')
-        text = text.replace('Success: the user filters', 'F7 is a new failure. Success: the user filters')
+        text = TEMPLATE.read_text(encoding='utf-8').replace('States each path reaches', 'F7 is a new failure. States each path reaches')
+        self.assertIn('F7 is a new failure', text)
         rc, out = self.check(text)
         self.assertEqual(rc, 0, out)
         self.assertIn('warning: mirror: failure F7 is in Design but not in Spec', out)
-        approved = approved_template().replace('Success: the user filters', 'F7 is a new failure. Success: the user filters')
+        approved = approved_template().replace('States each path reaches', 'F7 is a new failure. States each path reaches')
         rc, out = self.check(approved)
         self.assertEqual(rc, 1)
         self.assertIn('error: mirror: failure F7', out)

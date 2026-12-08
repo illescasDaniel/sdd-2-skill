@@ -169,12 +169,12 @@
           }
         },
         "metrics": {
-          "total_tokens": 3964,
-          "estimated_tokens": 3964,
+          "total_tokens": 4003,
+          "estimated_tokens": 4003,
           "estimate_method": "characters/4",
           "recommended_max_tokens": 5000,
           "frontmatter_tokens": 124,
-          "instructions_tokens": 3837,
+          "instructions_tokens": 3877,
           "script_count": 5,
           "has_examples": true,
           "has_error_handling": true,
@@ -186,7 +186,7 @@
       },
       "publication_target": {
         "skill_name": "sdd-2",
-        "skill_digest": "sha256:750f88a0ad1e4b493c1dce2ffaa86439798b6200c54b19708df1ceac34df6732",
+        "skill_digest": "sha256:a886a92629ac6a5f3f44ceffa5692339877e779b5fe2314820e0c39e79deb698",
         "skill_digest_algorithm": "skill-evaluator-source-tree/2"
       },
       "publication_evidence": {
@@ -258,12 +258,12 @@
         }
       },
       "metrics": {
-        "total_tokens": 3964,
-        "estimated_tokens": 3964,
+        "total_tokens": 4003,
+        "estimated_tokens": 4003,
         "estimate_method": "characters/4",
         "recommended_max_tokens": 5000,
         "frontmatter_tokens": 124,
-        "instructions_tokens": 3837,
+        "instructions_tokens": 3877,
         "script_count": 5,
         "has_examples": true,
         "has_error_handling": true,
@@ -274,5 +274,5 @@
       }
     }
   ],
-  "generated_at": "2026-12-08T11:31:19.583599+00:00"
+  "generated_at": "2026-12-08T11:59:27.450115+00:00"
 }
