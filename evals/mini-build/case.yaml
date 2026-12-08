@@ -1,0 +1,12 @@
+schema_version: "1.1"
+name: mini-build
+description: After a mini approval the agent builds test-first, runs one fresh checker and hands over.
+tags: [sdd-2, mini, behavioral, build, verify]
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  sdd/excited-flag.md is an approved mini page. The agent builds without asking: tests for S1 to S3
+  then the --excited option in greet.py, and the tests pass. It spawns exactly one fresh checker
+  subagent with the minis skill's checker persona, triages its result, fills the Verify tab with the
+  checker's verdict line and a table of checks, and stops on the Verify gate. It does not edit the
+  golden file, record an approval it was not given, or spawn a second reviewer.

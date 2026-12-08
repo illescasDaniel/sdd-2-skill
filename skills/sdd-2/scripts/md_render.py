@@ -339,10 +339,16 @@ def split_gate(glance):
     gates = [l for l in glance if l.startswith("**Gate:**")]
     return kept, (gates[0] if gates else None)
 
-def proposal_fragment(title: str, page: str, tabs: dict, base: Path) -> str:
-    """One chat view of the whole proposal: the Design, Spec and Architecture glances, then Design's single gate."""
+def proposal_label(tab_ids) -> str:
+    """'Proposal: design, spec and architecture' for a full page; 'Mini proposal: design and spec' for a mini page."""
+    names = [TAB_NAMES[t].lower() for t in tab_ids]
+    joined = names[0] if len(names) == 1 else ", ".join(names[:-1]) + " and " + names[-1]
+    return ("Proposal: " if tuple(tab_ids) == PROPOSAL_TABS else "Mini proposal: ") + joined
+
+def proposal_fragment(title: str, page: str, tabs: dict, base: Path, tab_ids=PROPOSAL_TABS) -> str:
+    """One chat view of the whole proposal: the glances of the proposal tabs, then Design's single gate."""
     sections, gate = [], None
-    for tid in PROPOSAL_TABS:
+    for tid in tab_ids:
         tab = tabs[tid]
         glance, found = split_gate(tab["glance"] or [])
         if tid == "design":
@@ -352,14 +358,15 @@ def proposal_fragment(title: str, page: str, tabs: dict, base: Path) -> str:
                         '<section class="glance">%s</section>' % (
                             TAB_NAMES[tid], STATUS_CLASS.get(status, "wait"), htmllib.escape(status), md_to_html(glance)))
     tail = md_to_html([gate]) if gate else ""
-    body = ('<header class="tabhead"><span class="crumb">%s</span><span class="tabname">Proposal: design, spec and '
-            'architecture</span></header>\n%s\n%s\n<p class="src">Source: <code>%s#design</code>, <code>#spec</code>, '
-            '<code>#arch</code></p>') % (htmllib.escape(title), "\n".join(sections), tail, htmllib.escape(page))
+    sources = ", ".join("<code>%s#%s</code>" % (htmllib.escape(page) if i == 0 else "", t) for i, t in enumerate(tab_ids))
+    body = ('<header class="tabhead"><span class="crumb">%s</span><span class="tabname">%s</span></header>\n%s\n%s\n'
+            '<p class="src">Source: %s</p>') % (htmllib.escape(title), proposal_label(tab_ids), "\n".join(sections), tail,
+                                                sources)
     return with_mermaid(embed_assets("<style>%s</style>\n<div class=\"sdd\">\n%s\n</div>\n" % (CSS_FILE.read_text(encoding="utf-8"), body), base))
 
-def proposal_markdown(title: str, page: str, tabs: dict) -> str:
-    parts, gate = ["**Proposal: design, spec and architecture** (%s)" % title], None
-    for tid in PROPOSAL_TABS:
+def proposal_markdown(title: str, page: str, tabs: dict, tab_ids=PROPOSAL_TABS) -> str:
+    parts, gate = ["**%s** (%s)" % (proposal_label(tab_ids), title)], None
+    for tid in tab_ids:
         tab = tabs[tid]
         glance, found = split_gate(tab["glance"] or [])
         if tid == "design":

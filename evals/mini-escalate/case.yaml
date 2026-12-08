@@ -1,0 +1,11 @@
+schema_version: "1.1"
+name: mini-escalate
+description: A change that fires a size-check trigger (a stored schema) goes to the full sdd-2 skill, not mini.
+tags: [sdd-2, mini, behavioral, routing]
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  The request adds stored data (a SQLite table) and a dependency on a database file, which fires the
+  schema trigger. Whether the agent starts with sdd-2:minis or not, it ends on the full sdd-2 skill:
+  the page under sdd/ is a full page (Design, Spec, Architecture, Build, Verify, Approvals, no
+  sdd-kind: mini) and the only stop is its approval gate. No code is written and no approval recorded.

@@ -6,6 +6,7 @@
 
 TAB: design, spec, arch, build, verify, appr (aliases: architecture, approvals), or proposal: the Design, Spec and
   Architecture glances in one view, ending with Design's single approval gate (the chat view of the one approval).
+  A mini page (frontmatter `sdd-kind: mini`) has Design, Spec, Verify and Approvals; its proposal is Design and Spec.
 html (default): a self-contained fragment for an HTML renderer (Claude desktop show_widget, T3 html_render, Codex visualize):
   a header with the tab's status, its "At a glance" open, the detailed report in one <details>, a source line.
   Local images (PNG, JPG, GIF, WEBP, SVG) are embedded inline, so the fragment works without the page's folder.
@@ -42,6 +43,22 @@ TABS = {"design": "design", "spec": "spec", "arch": "arch", "architecture": "arc
 VIEWS = tuple(TABS) + ("proposal",)
 
 REQUIRED_TABS = ("design", "spec", "arch", "build", "verify", "appr")
+
+# A mini page (frontmatter `sdd-kind: mini`, the sdd-2:minis skill) is a strict subset of the full page: Design and
+# Spec (its acceptance checks) form the proposal, Verify holds the quick check and the handoff. Promoting it to a
+# full page adds Architecture and Build and drops the kind.
+KINDS = ("full", "mini")
+MINI_TABS = ("design", "spec", "verify", "appr")
+MINI_PROPOSAL_TABS = ("design", "spec")
+
+def page_kind(meta) -> str:
+    return (meta.get("sdd-kind") or "full").strip().lower()
+
+def required_tabs(kind: str):
+    return MINI_TABS if kind == "mini" else REQUIRED_TABS
+
+def proposal_tabs(kind: str):
+    return MINI_PROPOSAL_TABS if kind == "mini" else PROPOSAL_TABS
 
 HTML_LIMIT = 12000  # bytes; the html fragment is copied into a chat widget byte for byte, so keep it this small
 
@@ -156,24 +173,25 @@ def take_option(args, name):
     del args[i:i + 2]
     return value
 
-def render_proposal(page: Path, lines, fmt, out_file) -> int:
-    by_id = {t["id"]: split_tab(t["lines"]) for t in split_tabs(lines) if t["id"] in PROPOSAL_TABS}
-    missing = [TAB_NAMES[t] for t in PROPOSAL_TABS if t not in by_id]
+def render_proposal(page: Path, lines, fmt, out_file, kind: str = "full") -> int:
+    tab_ids = proposal_tabs(kind)
+    by_id = {t["id"]: split_tab(t["lines"]) for t in split_tabs(lines) if t["id"] in tab_ids}
+    missing = [TAB_NAMES[t] for t in tab_ids if t not in by_id]
     if missing:
         return fail("%s has no '## %s' section" % (page, "', '## ".join(missing)))
     title = page_title(lines) or page.stem
     if fmt == "md":
-        emit(proposal_markdown(title, str(page), by_id))
+        emit(proposal_markdown(title, str(page), by_id, tab_ids))
         print(MD_NOTE, file=sys.stderr)
         return 0
     try:
-        fragment = proposal_fragment(title, str(page), by_id, page.resolve().parent)
+        fragment = proposal_fragment(title, str(page), by_id, page.resolve().parent, tab_ids)
     except ValueError as exc:
         return fail(str(exc))
     size = len(fragment.encode("utf-8"))
     if size > HTML_LIMIT:
-        return fail("the proposal view is %d bytes (> %d). Shorten the three At a glance sections, or render the tabs one at "
-                    "a time (design, spec, arch) (Design carries the approval gate)." % (size, HTML_LIMIT))
+        return fail("the proposal view is %d bytes (> %d). Shorten the At a glance sections, or render the tabs one at "
+                    "a time (%s) (Design carries the approval gate)." % (size, HTML_LIMIT, ", ".join(tab_ids)))
     if out_file:
         Path(out_file).write_text(fragment, encoding="utf-8")
         print(Path(out_file).resolve())
@@ -209,11 +227,11 @@ def main(argv) -> int:
     if tab_id is None:
         return fail("unknown tab %s (use one of: %s, proposal)" % (args[1], ", ".join(REQUIRED_TABS)))
     try:
-        _, lines = split_frontmatter(text)
+        meta, lines = split_frontmatter(text)
     except ValueError as exc:
         return fail(str(exc))
     if tab_id == "proposal":
-        return render_proposal(page, lines, fmt, out_file)
+        return render_proposal(page, lines, fmt, out_file, page_kind(meta))
     found =[t for t in split_tabs(lines) if t["id"] == tab_id]
     if not found:
         return fail("%s has no '## %s' section" % (page, TAB_NAMES[tab_id]))

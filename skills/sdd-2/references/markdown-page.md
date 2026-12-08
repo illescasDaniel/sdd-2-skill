@@ -26,6 +26,10 @@ The page is Markdown; the chat view is not. **Host rule:** a host with an HTML r
 - Open questions Q1, Q2 in the report but not in the glance.
 - An SVG without a "Text equivalent" paragraph.
 
+## Mini pages
+
+A page with `sdd-kind: mini` in its frontmatter (the `minis` skill) needs only Design, Spec, Verify and Approvals, and its proposal view shows Design and Spec. The lint also wants a `**Size check:** ...` line in Design's glance and 1 to 7 scenarios (acceptance checks) in Spec: a warning before approval, an error after it. More than 7 is a warning to promote the page. On approval Design and Spec must be approved, and Architecture too if the page has one. `sdd-kind` is `full` (the default) or `mini`.
+
 ## Open questions
 
 The glance of Design lists open questions under `#### Open questions`, each as `**Q1.** question. Options: ... Recommended: ...`. When the user answers one, move it into the Design or Spec text as a decision and remove it from the list. The section says `None.` when nothing is open. The lint treats any other item under that heading as open.

@@ -396,6 +396,111 @@ class ProposalLintTests(unittest.TestCase):
         self.assertIn('error: Spec: unknown value {{max rows}} in an approved tab', out)
 
 
+MINI_TEMPLATE = ROOT / 'skills' / 'minis' / 'assets' / 'change.md'
+
+
+def approved_mini() -> str:
+    """The mini template after its one approval: Design and Spec approved, nothing open, a frame embedded, one row."""
+    text = MINI_TEMPLATE.read_text(encoding='utf-8').replace('> status: awaiting approval', '> status: approved')
+    text = re.sub(r'\*\*Q1\.\*\*[^\n]*', 'None.', text)
+    text = text.replace('Current system:', '![Report / default](assets/csv-export/design/report-default.png)\n\nCurrent system:')
+    return text.replace('| (none yet) | | | |', '| Proposal | 2026-12-08 | Design, Spec | "approved" |')
+
+
+class MiniPageTests(unittest.TestCase):
+    """`sdd-kind: mini` pages (the sdd-2:minis skill): Design, Spec, Verify and Approvals, 1 to 7 checks."""
+
+    def setUp(self):
+        self.tmp = Path(tempfile.mkdtemp(prefix='md-mini-test-'))
+
+    def tearDown(self):
+        shutil.rmtree(self.tmp, ignore_errors=True)
+
+    def check(self, text=None):
+        page = make_project(self.tmp, MINI_TEMPLATE.read_text(encoding='utf-8') if text is None else text)
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            rc = md.check(page, page.read_text(encoding='utf-8'))
+        return rc, out.getvalue()
+
+    def test_template_is_clean_without_architecture_or_build(self):
+        rc, out = self.check()
+        self.assertEqual(rc, 0, out)
+        self.assertIn('0 error(s), 0 warning(s)', out)
+
+    def test_approved_template_is_clean(self):
+        rc, out = self.check(approved_mini())
+        self.assertEqual(rc, 0, out)
+
+    def test_the_same_page_as_full_kind_misses_architecture_and_build(self):
+        rc, out = self.check(MINI_TEMPLATE.read_text(encoding='utf-8').replace('sdd-kind: mini\n', ''))
+        self.assertEqual(rc, 1)
+        self.assertIn('required tab Architecture is missing', out)
+        self.assertIn('required tab Build is missing', out)
+
+    def test_mini_still_needs_verify_and_approvals(self):
+        text = MINI_TEMPLATE.read_text(encoding='utf-8')
+        rc, out = self.check(text[:text.index('## Verify')])
+        self.assertEqual(rc, 1)
+        self.assertIn('required tab Verify is missing', out)
+        self.assertIn('required tab Approvals is missing', out)
+
+    def test_unknown_kind_is_an_error(self):
+        rc, out = self.check(MINI_TEMPLATE.read_text(encoding='utf-8').replace('sdd-kind: mini', 'sdd-kind: tiny'))
+        self.assertEqual(rc, 1)
+        self.assertIn("sdd-kind 'tiny' is not one of full, mini", out)
+
+    def test_size_check_line_warns_before_approval_and_errors_after(self):
+        drop = lambda t: re.sub(r'\*\*Size check:\*\*[^\n]*\n', '', t)
+        rc, out = self.check(drop(MINI_TEMPLATE.read_text(encoding='utf-8')))
+        self.assertEqual(rc, 0, out)
+        self.assertIn("warning: mini: the Design At a glance has no '**Size check:** ...' line", out)
+        rc, out = self.check(drop(approved_mini()))
+        self.assertEqual(rc, 1)
+        self.assertIn("error: mini: the Design At a glance has no '**Size check:** ...' line", out)
+
+    def test_more_than_seven_checks_suggests_sdd_2(self):
+        extra = ''.join('| S%d | Given x, when y, then z |\n' % i for i in range(4, 10))
+        text = MINI_TEMPLATE.read_text(encoding='utf-8').replace('focus stays on the button |\n', 'focus stays on the button |\n' + extra, 1)
+        rc, out = self.check(text)
+        self.assertEqual(rc, 0, out)
+        self.assertIn('Spec defines 9 acceptance checks (more than 7)', out)
+
+    def test_no_checks_is_an_error_once_approved(self):
+        text = re.sub(r'^\| S\d[^\n]*\n', '', approved_mini(), flags=re.M)
+        text = re.sub(r'\bS\d\b(?: \(F1\))?', '-', text)
+        rc, out = self.check(text)
+        self.assertEqual(rc, 1)
+        self.assertIn('Spec defines no acceptance check', out)
+
+    def test_approval_covers_design_and_spec(self):
+        text = approved_mini().replace('## Spec\n\n> status: approved', '## Spec\n\n> status: awaiting approval')
+        rc, out = self.check(text)
+        self.assertEqual(rc, 1)
+        self.assertIn("Spec is 'awaiting approval': the one approval covers Design and Spec", out)
+
+    def test_promoted_page_with_architecture_needs_it_approved(self):
+        arch = '## Architecture\n\n> status: awaiting approval\n\n### At a glance\n\nPlan.\n\n### Detailed report\n\nNone.\n\n'
+        text = approved_mini().replace('## Verify', arch + '## Verify')
+        rc, out = self.check(text)
+        self.assertEqual(rc, 1)
+        self.assertIn("Architecture is 'awaiting approval'", out)
+
+    def test_proposal_view_has_two_glances_and_one_gate(self):
+        page = make_project(self.tmp, MINI_TEMPLATE.read_text(encoding='utf-8'))
+        rc, out, _ = run_cli([str(page), 'proposal'])
+        self.assertEqual(rc, 0)
+        self.assertEqual(out.count('<section class="glance">'), 2)
+        self.assertIn('Mini proposal: design and spec', out)
+        self.assertNotIn('<span class="tabname">Architecture</span>', out)
+        self.assertEqual(out.count('class="note gate"'), 1)
+        self.assertLessEqual(len(out.encode('utf-8')), 12000)
+        rc, out, _ = run_cli([str(page), 'proposal', '--format', 'md'])
+        self.assertEqual(rc, 0)
+        self.assertIn('**Mini proposal: design and spec**', out)
+        self.assertEqual(out.count('**Gate:**'), 1)
+
+
 class ProposalViewTests(unittest.TestCase):
     def setUp(self):
         self.tmp = Path(tempfile.mkdtemp(prefix='md-proposal-view-test-'))
@@ -541,6 +646,19 @@ class HostRuleTests(unittest.TestCase):
         self.assertIn('a gate that ends with only a generated file and no render call', text)
         for renderer in ('mcp__visualize__show_widget', 'html_render', 'visualize{"path":"ABSOLUTE_PATH"}'):
             self.assertIn(renderer, text)
+
+    def test_mini_skill_keeps_the_rule_and_its_paths_resolve(self):
+        mini = ROOT / 'skills' / 'minis'
+        text = self.flat(mini / 'SKILL.md')
+        self.assertIn(self.RULE, text)
+        self.assertIn('Writing the `--out` file is not rendering'.lower(), text.lower())
+        for doc in (mini / 'SKILL.md', mini / 'agents' / 'checker.md'):
+            for rel in re.findall(r'<sdd-2>/([\w./-]+\.(?:py|md))', doc.read_text(encoding='utf-8')):
+                with self.subTest(doc=doc.name, path=rel):
+                    self.assertTrue((SKILL / rel).is_file(), rel)
+            for rel in re.findall(r'\]\(([^)#\s]+\.md)\)', doc.read_text(encoding='utf-8')):
+                with self.subTest(doc=doc.name, link=rel):
+                    self.assertTrue((doc.parent / rel).is_file(), rel)
 
     def test_markdown_is_never_called_a_fallback(self):
         for path in [*SKILL.rglob('*.md'), *SKILL.rglob('*.py'), ROOT / 'README.md', ROOT / 'docs' / 'guide.md']:

@@ -342,8 +342,12 @@ class PluginTests(unittest.TestCase):
         market = json.loads((ROOT / '.claude-plugin' / 'marketplace.json').read_text())
         self.assertEqual(plugin['name'], 'sdd-2')
         self.assertEqual(market['plugins'][0], {**market['plugins'][0], 'name': 'sdd-2', 'source': './'})
-        version = re.search(r'^version: "([^"]+)"', (SKILL / 'SKILL.md').read_text(), re.M).group(1)
-        self.assertEqual(plugin['version'], version)
+        for skill in (SKILL, SKILL.parent / 'minis'):
+            text = (skill / 'SKILL.md').read_text()
+            with self.subTest(skill=skill.name):
+                self.assertEqual(re.findall(r'^\s*version: "([^"]+)"', text, re.M), [plugin['version']])
+                description = re.search(r"^description: '([^']+)'", text, re.M).group(1)
+                self.assertLessEqual(len(description), 200)
 
     def test_mcp_server_runs_the_bundled_script(self):
         server = json.loads((ROOT / '.mcp.json').read_text())['mcpServers']['figcraft']
@@ -451,6 +455,38 @@ class FakeCliTests(unittest.TestCase):
         rc, _, err = run(['export', str(self.sdd / 'design' / 'csv-export.figcraft'), '--out', str(self.tmp / 'x')])
         self.assertEqual(rc, 1)
         self.assertIn('both export as a-b.png', err)
+
+    def test_mini_page_gets_the_same_design_checks(self):
+        """A sdd-kind: mini page (skills/minis) names its proposal and frame table like a full page, so the design
+        checks that keep sdd/design.figcraft current apply to it unchanged, before and after approval."""
+        self.state['frames'] = [('Share / default', 2), ('Share / copied', 41), ('Share / copy failed', 82)]
+        self.state['labels'] = {'Share / default': 'S1', 'Share / copied': 'S1', 'Share / copy failed': 'S2, F1'}
+        self.save_state()
+        design = self.sdd / 'design' / 'copy-share-link.figcraft'
+        design.write_bytes(b'mini design v1')
+        page = self.sdd / 'copy-share-link.md'
+        page.write_text((SKILL.parent / 'minis' / 'assets' / 'change.md').read_text(encoding='utf-8'), encoding='utf-8')
+        rc, out, _ = run(['check', str(page)])
+        self.assertEqual(rc, 0, out)
+        self.assertIn('0 error(s), 0 warning(s)', out)
+        self.state['labels']['Share / copied'] = 'S9'
+        self.save_state()
+        rc, out, _ = run(['check', str(page)])
+        self.assertNotEqual(out.count('S9'), 0, out)
+        self.state['labels']['Share / copied'] = 'S1'
+        self.save_state()
+        page.write_text(page.read_text(encoding='utf-8').replace('> status: awaiting approval', '> status: approved'),
+                        encoding='utf-8')
+        rc, out, _ = run(['check', str(page)])
+        self.assertEqual(rc, 1)
+        self.assertIn('manifest.json is missing', out)
+        run(['export', str(design), '--out', str(self.sdd / 'assets' / 'copy-share-link' / 'design')])
+        rc, out, _ = run(['check', str(page)])
+        self.assertEqual(rc, 0, out)
+        design.write_bytes(b'mini design v2, edited during the build')
+        rc, out, _ = run(['check', str(page)])
+        self.assertEqual(rc, 1)
+        self.assertIn('the design file changed after the approved export', out)
 
     def test_approved_check_needs_exports_and_an_unchanged_design(self):
         self.approve()

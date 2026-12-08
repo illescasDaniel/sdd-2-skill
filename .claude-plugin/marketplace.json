@@ -8,7 +8,7 @@
     {
       "name": "sdd-2",
       "source": "./",
-      "description": "Single-approval spec-driven development with FigCraft designs and its headless MCP server."
+      "description": "Single-approval spec-driven development with FigCraft designs, a mini mode for small changes and FigCraft's headless MCP server."
     }
   ]
 }

@@ -1,12 +1,11 @@
 ---
 name: sdd-2
-description: 'Use when SDD is adopted for a new or changed screen, API, schema or job: approve one FigCraft or Mermaid design, spec and architecture, then build test-first with fresh reviews. Not for tiny fixes.'
+description: 'Use when SDD is adopted for a new or breaking API, command, schema, job, auth or 3+ screens: approve one FigCraft or Mermaid design, spec and architecture, then build test-first. Smaller: sdd-2:minis.'
 license: MIT
 permissions: [shell, file_read, file_write, env]
-version: "0.3.1"
 metadata:
   author: Daniel Illescas Romero <illescas.daniel@protonmail.com>
-  version: "0.3.1"
+  version: "0.4.0"
   tags: [spec-driven-development, markdown, figcraft, design-review, single-approval, experiment]
 ---
 
@@ -15,6 +14,8 @@ metadata:
 ## Purpose
 
 Put every decision the user has to make into one approval, then run the rest without them. The user approves one **proposal**: the full design, the full spec and the architecture, which always say the same thing. After that the agent builds test-first and two fresh reviewers check the result against the approved spec. Because nobody is watching the build, the proposal is where the effort goes: the design must be exactly the result the user expects, and the spec must be complete enough that every later check has something to compare against.
+
+**Full or mini.** A change that adds no API, route, command, event or public interface, breaks none, and changes no schema, migration, auth, dependency, job or service and at most 2 screens uses the sibling skill `minis` (`../minis/SKILL.md`, `sdd-2:minis`), unless the user asks for this one. A mini page that outgrows those limits is promoted to this skill.
 
 One Markdown page per feature, `sdd/<feature>.md`, is the source of truth, with tabs **Design, Spec, Architecture, Build, Verify, Approvals**, all present from the start (a tab that does not apply is `n/a` with the reason). Design, Spec and Architecture form the proposal. Approval happens in chat; nothing on the page, such as a checkbox or a status line, counts as approval.
 

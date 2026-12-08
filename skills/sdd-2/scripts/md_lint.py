@@ -2,7 +2,8 @@
 """Structural lint of a Markdown feature page, run as `md_view.py --check PAGE` (standard library only).
 
 Checks frontmatter, tabs, statuses, gates, the mirror between Design, Spec and Architecture, the state required at
-approval, Mermaid block headers, and assets (no scripts, no remote resources, no missing local images).
+approval, Mermaid block headers, and assets (no scripts, no remote resources, no missing local images). A mini page
+(`sdd-kind: mini`) needs Design, Spec, Verify and Approvals only, 1 to 7 acceptance checks and a size check line.
 Prints warnings and errors; returns 1 when there are errors.
 """
 
@@ -11,7 +12,7 @@ import re
 from pathlib import Path
 
 from md_render import STATUS_CLASS, TAB_NAMES, mermaid_blocks, mermaid_type
-from md_view import REQUIRED_TABS, page_title, split_frontmatter, split_tab, split_tabs, unfenced
+from md_view import KINDS, page_kind, page_title, required_tabs, split_frontmatter, split_tab, split_tabs, unfenced
 
 FEATURE_STATUS = ("in-progress", "paused", "done", "dropped", "superseded")
 
@@ -31,6 +32,10 @@ FAILURE_ID = re.compile(r"\bF\d+\b")
 SCENARIO_ID = re.compile(r"\bS\d+\b")
 
 DESIGN_LINE = re.compile(r"^\*\*(Design file|UI design):\*\*", re.M)
+
+SIZE_CHECK = re.compile(r"^\*\*Size check:\*\*", re.M)
+
+MINI_MAX_CHECKS = 7  # more acceptance checks than this is a full feature (sdd-2), not a mini change
 
 NO_QUESTIONS = re.compile(r"^\W*(none|no open questions)\b", re.I)
 
@@ -106,8 +111,9 @@ def defined_scenarios(spec_text):
             ids.update(FAILURE_ID.findall(m.group(2) or ""))
     return ids
 
-def check_proposal(seen, errs, warns):
-    """The proposal is one approval over Design, Spec and Architecture, so the three must mirror each other."""
+def check_proposal(seen, errs, warns, kind="full"):
+    """The proposal is one approval over Design, Spec and Architecture (Design and Spec on a mini page), so they must
+    mirror each other."""
     design = seen.get("design")
     if design is None:
         return
@@ -129,11 +135,13 @@ def check_proposal(seen, errs, warns):
         glance = split_tab(design["lines"])["glance"] or []
         for item in open_questions(glance):
             errs.append("Design is approved but an open question remains: %s" % item[:80])
-        for tid in ("spec", "arch"):
+        covered = ("spec", "arch") if kind != "mini" else tuple(t for t in ("spec", "arch") if t in seen)
+        for tid in covered:
             other = (split_tab(seen[tid]["lines"])["status"] or "").lower() if tid in seen else ""
             if other not in ("approved", "n/a", "done", "pass"):
-                errs.append("Design is approved but %s is '%s': the one approval covers Design, Spec and Architecture"
-                            % (TAB_NAMES[tid], other or "missing"))
+                errs.append("Design is approved but %s is '%s': the one approval covers %s"
+                            % (TAB_NAMES[tid], other or "missing",
+                               "Design and Spec" if kind == "mini" else "Design, Spec and Architecture"))
         rows = [l for l in tab_text(seen, "appr").split("\n") if l.startswith("|") and "(none yet)" not in l
                 and not re.match(r"^\|\s*:?-{3,}", l) and not l.lower().startswith("| gate")]
         if not rows:
@@ -142,6 +150,23 @@ def check_proposal(seen, errs, warns):
         if re.search(r"^\*\*Design file:\*\*", design_text, re.M) and not re.search(r"!\[[^\]]*\]\(", design_text):
             errs.append("Design is approved but embeds no exported frame; export the approved frames "
                         "(figcraft.py export) and embed them with ![frame](assets/<feature>/design/<frame>.png)")
+    if kind == "mini":
+        check_mini(design, spec_ids, approved, errs, warns)
+
+def check_mini(design, spec_ids, approved, errs, warns):
+    """A mini change is small by definition: a size check in the Design glance and 1 to 7 acceptance checks."""
+    problems = errs if approved else warns
+    glance = "\n".join(split_tab(design["lines"])["glance"] or [])
+    if not SIZE_CHECK.search(glance):
+        problems.append("mini: the Design At a glance has no '**Size check:** ...' line (the escalation triggers "
+                        "answered; any 'yes' means the change belongs in sdd-2)")
+    checks = sorted(i for i in spec_ids if i.startswith("S"))
+    if not checks:
+        problems.append("mini: Spec defines no acceptance check (S1, S2, ...); a mini change needs 1 to %d"
+                        % MINI_MAX_CHECKS)
+    elif len(checks) > MINI_MAX_CHECKS:
+        warns.append("mini: Spec defines %d acceptance checks (more than %d); this is likely a full feature, so "
+                     "promote the page to sdd-2" % (len(checks), MINI_MAX_CHECKS))
 
 def check(path: Path, text: str) -> int:
     errs, warns = [], []
@@ -157,17 +182,21 @@ def check(path: Path, text: str) -> int:
         errs.append("sdd-updated %r is not a YYYY-MM-DD date" % meta["sdd-updated"])
     if not page_title(lines):
         errs.append("no '# Title' heading")
+    kind = page_kind(meta)
+    if kind not in KINDS:
+        errs.append("sdd-kind %r is not one of %s" % (kind, ", ".join(KINDS)))
+    wanted = required_tabs(kind)
 
     tabs = split_tabs(lines)
     seen = {}
     for t in tabs:
         if t["id"] is None:
-            warns.append("unknown section '## %s' is ignored (use Design, Spec, Architecture, Build, Verify, Approvals)" % t["name"])
+            warns.append("unknown section '## %s' is ignored (use %s)" % (t["name"], ", ".join(TAB_NAMES[x] for x in wanted)))
             continue
         if t["id"] in seen:
             errs.append("tab %s appears twice" % t["id"])
         seen[t["id"]] = t
-    for tid in REQUIRED_TABS:
+    for tid in wanted:
         if tid not in seen:
             errs.append("required tab %s is missing (add it with status n/a and a reason; never remove tabs)" % TAB_NAMES[tid])
 
@@ -210,7 +239,7 @@ def check(path: Path, text: str) -> int:
             warns.append("%s: a diagram has no 'Text equivalent' paragraph" % label)
 
     check_diagrams(lines, errs)
-    check_proposal(seen, errs, warns)
+    check_proposal(seen, errs, warns, kind)
 
     raw = unfenced(lines)
     for m in re.finditer(r"<script\b", raw, re.I):

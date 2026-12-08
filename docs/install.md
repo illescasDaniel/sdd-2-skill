@@ -25,7 +25,7 @@ claude plugin install sdd-2@illescasdaniel
 
 `illescasDaniel/claude-plugins` is the author's marketplace, a list of plugins. This repository is also a marketplace on its own (`claude plugin marketplace add illescasDaniel/sdd-2-skill`, then `sdd-2@sdd-2`), which is handy for trying a local checkout: pass its path instead of the GitHub name.
 
-- **Skill name:** plugin skills are namespaced, so the skill is `sdd-2:sdd-2`. Asking for "sdd-2" is enough.
+- **Skill names:** plugin skills are namespaced: `sdd-2:sdd-2` for features and `sdd-2:minis` for small changes. Asking for "sdd-2" or "sdd-2 mini" is enough.
 - **FigCraft somewhere else:** set the plugin option **FigCraft CLI** (`/plugin configure sdd-2@illescasdaniel`) to the path of `figcraft-cli` or the AppImage. Leave it empty to use the search above.
 - **The MCP server:** `figcraft.py serve` starts FigCraft headless, with file access confined to the project's `sdd/` folder. `claude mcp list` shows it as `plugin:sdd-2:figcraft`.
 - **Projects without `sdd/`:** until the folder exists, the server writes only to a scratch folder under the plugin's data folder, and says so. Create `sdd/` and reconnect with `/mcp` before saving a design.
@@ -40,11 +40,13 @@ This refreshes the marketplace and updates sdd-2 when its version went up; it th
 
 ## As a plain skill (any agent)
 
-Copy the skill folder into your agent's skills directory, for example for Claude Code:
+Copy the skill folders into your agent's skills directory, for example for Claude Code:
 
 ```bash
-cp -r skills/sdd-2 ~/.claude/skills/
+cp -r skills/sdd-2 skills/minis ~/.claude/skills/
 ```
+
+`minis` runs the scripts in `sdd-2`, so keep the two folders side by side.
 
 The skill then drives FigCraft through `figcraft.py call`, with nothing to register. `figcraft.py mcp-config --root sdd` prints the command that registers the headless server with Claude Code or Codex if you want the tools in the agent directly.
 
@@ -53,7 +55,7 @@ The skill then drives FigCraft through `figcraft.py call`, with nothing to regis
 - Python 3 (standard library only) for the scripts.
 - FigCraft 0.20.0 or later for UI features. Only the Linux AppImage has been tried; on macOS and Windows, set `FIGCRAFT_CLI`. Without FigCraft the agent says so at the start, and a UI proposal then needs your explicit waiver.
 - Mermaid CLI (`mmdc`), only for `mermaid_check.py`, which parses the diagrams.
-- A host that can spawn fresh subagents for the two reviewers. Otherwise their checks are labelled "not independent".
+- A host that can spawn fresh subagents for the two reviewers (one checker in mini). Otherwise their checks are labelled "not independent".
 
 ## Limits
 

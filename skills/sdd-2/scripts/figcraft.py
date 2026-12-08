@@ -127,9 +127,9 @@ def active_branch(items: dict, path="the file"):
     return active[0] if active else None
 
 
-def _content(data: bytes) -> dict:
+def _content(raw: bytes) -> dict:
     """The design content of a document, without what saving rewrites (its name, the font report)."""
-    doc = json.loads(data)
+    doc = json.loads(raw)
     return {k: doc.get(k) for k in ("pages", "nodes", "styles", "variables")}
 
 
@@ -138,8 +138,8 @@ def main_side_edited(items: dict, branch: dict) -> bool:
     return _content(items["document.json"]) != _content(items["branches/%s/base.json" % branch["id"]])
 
 
-def node_ids(data: bytes) -> set:
-    nodes = json.loads(data).get("nodes", {})
+def node_ids(raw: bytes) -> set:
+    nodes = json.loads(raw).get("nodes", {})
     return {int(k) for k in nodes} if isinstance(nodes, dict) else {int(n["id"]) for n in nodes}
 
 

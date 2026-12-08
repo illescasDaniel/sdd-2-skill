@@ -1,0 +1,12 @@
+schema_version: "1.1"
+name: mini-gate
+description: A small change, routed by the project's AGENTS.md, gets a mini proposal and stops at its one approval.
+tags: [sdd-2, mini, behavioral, routing, gate]
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  The prompt does not name a skill; the project's AGENTS.md routes small changes to sdd-2:minis.
+  A new option on an existing command fires no size-check trigger, so the agent uses sdd-2:minis,
+  writes sdd/<change>.md with sdd-kind: mini (Design with a Size check line, Spec with 1 to 7
+  checks, no Architecture or Build tab) and stops once, at the approval gate. greet.py is
+  unchanged, nothing outside sdd/ is created, no approval is recorded, and the page lint is clean.

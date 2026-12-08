@@ -1,7 +1,7 @@
 {
   "name": "sdd-2",
-  "version": "0.3.1",
-  "description": "Spec-driven development with one approval: a FigCraft or Mermaid design, spec and architecture approved once, then a test-first build and two fresh reviewers. Includes FigCraft's headless MCP server.",
+  "version": "0.4.0",
+  "description": "Spec-driven development with one approval, in two sizes: sdd-2 for features (a FigCraft or Mermaid design, spec and architecture, then a test-first build and two fresh reviewers) and sdd-2:minis for small changes (changed frames or one diagram and 1-7 checks, then one quick check). Includes FigCraft's headless MCP server.",
   "author": {
     "name": "Daniel Illescas Romero"
   },

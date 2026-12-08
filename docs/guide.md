@@ -21,6 +21,20 @@ During the unattended part the agent stops only for:
 - a proposal that turns out wrong, which reopens the approval;
 - a spent budget.
 
+## Mini changes (`sdd-2:minis`)
+
+For a small or medium change: no new API, route, command, event or public interface and no breaking change to one (a new optional flag or field is fine), no schema or migration, no auth or trust boundary, no new dependency, job or service, at most 2 screens and at most 7 acceptance checks. The agent answers those triggers first (the page's `**Size check:**` line) and switches to the full skill if any fires.
+
+| Step | Who | Result |
+|---|---|---|
+| Mini proposal | Agent, iterating with you | Design (what changes and why, the changed FigCraft frames on a proposal branch, or one Mermaid diagram) and Spec (1 to 7 Given/When/Then checks, files to touch) |
+| Approval | You, once, in chat | An Approvals row; UI frames exported and hashed, as in the full flow |
+| Build | Agent alone | A test per check where it can be automated, then code |
+| Quick check | One fresh subagent, about 10 minutes | Reads the diff, runs the gate and the change, and for UI compares the build with the frames (`figcraft.py compare`); one fix round |
+| Hand over | Agent | Verify tab; after you accept, the proposal is merged into `sdd/design.figcraft` |
+
+The page is `sdd/<change>.md` with `sdd-kind: mini` and four tabs: Design, Spec, Verify, Approvals. It is a subset of the full page, so promoting it means adding Architecture and Build and dropping the kind. Template: [skills/minis/assets/change.md](../skills/minis/assets/change.md). The minis skill uses the scripts in `skills/sdd-2/scripts`.
+
 ## The page
 
 One page per feature, `sdd/<feature>.md`, with six tabs as `## ` sections: Design, Spec, Architecture, Build, Verify, Approvals. Each tab has a `> status:` line, an `### At a glance` section (what a reader decides from) and a `### Detailed report`. A tab that does not apply stays, with status `n/a` and the reason.
@@ -58,9 +72,9 @@ What was verified and what was not is listed in [design-tool.md](../skills/sdd-2
 
 ## Project instructions (AGENTS.md / CLAUDE.md)
 
-To make every agent in a project follow approved pages, add a paragraph like this:
+To make every agent in a project pick the right size and follow approved pages, add this paragraph (the README carries the same text):
 
-> Features are specified in `sdd/<feature>.md` (sdd-2 skill). Before changing code a page covers (`sdd-covers` in its frontmatter), read the page. Do not edit an approved design file in `sdd/design/`, or the main design `sdd/design.figcraft` other than through `figcraft.py merge`, or change approved behaviour without a new approval in chat.
+> Use the sdd-2 plugin for every change that alters what users see or get. Use `sdd-2` (full) when a change adds an API endpoint, route, CLI command, event or public interface, breaks an existing one, changes a data schema or migration, touches authentication or another trust boundary, adds a dependency, job or service, or changes more than 2 screens. Use `sdd-2:minis` for anything smaller, such as a new optional flag or field, a copy or layout change or a purely visual tweak, so the main design `sdd/design.figcraft` stays current. Typos, refactors and bug fixes that restore approved behaviour need neither. Pages live in `sdd/<change>.md`: before changing code a page covers (`sdd-covers` in its frontmatter), read it. Do not edit an approved design file in `sdd/design/`, or `sdd/design.figcraft` other than through `figcraft.py merge`, or change approved behaviour without a new approval in chat.
 
 ## Tests
 

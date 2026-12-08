@@ -10,7 +10,8 @@
 So a pull request that changes what users get (anything under `skills/`, `.claude-plugin/` or `.mcp.json`) also bumps the version, using [semantic versioning](https://semver.org): patch for fixes, minor for new behaviour, major for changes to the page format or the flow. The version lives in three places, and a test fails when they disagree:
 
 - `.claude-plugin/plugin.json`: `version`
-- `skills/sdd-2/SKILL.md`: `version` and `metadata.version`
+- `skills/sdd-2/SKILL.md`: `metadata.version`
+- `skills/minis/SKILL.md`: `metadata.version`
 
 Changes that users do not get through the plugin (docs, tests, evals, examples) need no bump.
 
@@ -34,4 +35,6 @@ python3 -m unittest discover -s tests
 claude plugin validate .
 ```
 
-If you change the instructions in `skills/sdd-2`, run the behavioural cases with `claude plugin eval` ([evals/](evals/README.md)) as well, and rerun SkillEvaluator ([docs/evaluation.md](docs/evaluation.md)) before a release that claims its scores.
+If you change the instructions in `skills/sdd-2` or `skills/minis`, run the behavioural cases with `claude plugin eval` ([evals/](evals/README.md)) as well, and rerun SkillEvaluator ([docs/evaluation.md](docs/evaluation.md)) before a release that claims its scores.
+
+Don't annotate a parameter as `data: <type>` under `skills/` (use `raw`): NVIDIA's embedding API, which SkillEvaluator's Tier 2 uses, rejected such a chunk with HTTP 422 (content safety). See [docs/evaluation.md](docs/evaluation.md).
