@@ -6,6 +6,21 @@ sdd-2 started as the experimental Markdown variant of [sdd-html-feature-skill](h
 
 The rules on spec contents, failure handling, trust boundaries, human checkpoints and subagent cost come from a study guide for the Anthropic Partner Academy CCDV-F course (December 2026); the skill cites it where it is used.
 
+## The flow
+
+| Step | Who | Result |
+|---|---|---|
+| Proposal | Agent, iterating with you | Design, Spec and Architecture tabs that mirror each other: every frame or flow state and every failure ID maps to a scenario and to the code that builds it |
+| Approval | You, once, in chat | An Approvals row; refused by the page lint while an open question remains. UI frames are exported to PNG and the design file's hash is recorded |
+| Build | Agent alone | Tests from the scenarios first, then code, until the project's quality gate passes |
+| Verify | Two fresh subagents in parallel | A black-box QA tester that uses the running feature and reads no code, and a code and spec reviewer that reads and never runs the app |
+| Fix and hand over | Agent | One fix round, test-first; a Verify tab with the reviewers' verdicts verbatim. A second round only if you ask |
+
+During the unattended part the agent stops only for:
+- destructive or out-of-sandbox actions;
+- a proposal that turns out wrong, which reopens the approval;
+- a spent budget.
+
 ## The page
 
 One page per feature, `sdd/<feature>.md`, with six tabs as `## ` sections: Design, Spec, Architecture, Build, Verify, Approvals. Each tab has a `> status:` line, an `### At a glance` section (what a reader decides from) and a `### Detailed report`. A tab that does not apply stays, with status `n/a` and the reason.
@@ -46,3 +61,21 @@ What was verified and what was not is listed in [design-tool.md](../skills/sdd-2
 To make every agent in a project follow approved pages, add a paragraph like this:
 
 > Features are specified in `sdd/<feature>.md` (sdd-2 skill). Before changing code a page covers (`sdd-covers` in its frontmatter), read the page. Do not edit an approved design file in `sdd/design/` or change approved behaviour without a new approval in chat.
+
+## Tests
+
+```bash
+python3 -m unittest discover -s tests -v
+```
+
+The offline tests cover:
+- the page lint and views (`md_view.py`);
+- the Mermaid helper;
+- `figcraft.py`, run against a fake FigCraft CLI;
+- the plugin manifests.
+
+When FigCraft is installed, more tests run against it:
+- They build the example design headless, then audit, export, check and compare it.
+- They start the plugin's MCP server and confirm that writes outside the root are refused.
+
+CI does not install FigCraft, so it skips those tests. Behavioural cases that run a real agent are in [evals/](../evals/README.md).
