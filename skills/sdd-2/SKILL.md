@@ -3,10 +3,10 @@ name: sdd-2
 description: 'Use when SDD is adopted for a new or changed screen, API, schema or job: approve one FigCraft or Mermaid design, spec and architecture, then build test-first with fresh reviews. Not for tiny fixes.'
 license: MIT
 permissions: [shell, file_read, file_write, env]
-version: "0.4.0"
+version: "0.5.0"
 metadata:
   author: Daniel Illescas Romero <illescas.daniel@protonmail.com>
-  version: "0.4.0"
+  version: "0.5.0"
   tags: [spec-driven-development, markdown, figcraft, design-review, single-approval, experiment]
 ---
 
@@ -84,7 +84,7 @@ The phase rules, the stops, the verification budget and the Verify and Approvals
 | Script | Purpose | Arguments | Exit codes |
 |---|---|---|---|
 | `scripts/md_view.py` | Renders a tab or the proposal for chat, or lints the page | `PAGE TAB [--format html\|md] [--out FILE]`; `--check PAGE` | 0 ok (warnings only); 1 errors; 2 wrong usage |
-| `scripts/figcraft.py` | Drives FigCraft headless: finds its CLI, runs MCP tool calls, audits, exports frames, compares a capture with a frame, checks the page's frame table against the design file | `locate`; `mcp-config --root DIR`; `call STEPS.json --root DIR [--attach PORT]`; `audit FILE`; `export FILE --out DIR`; `compare FILE --frame NAME --image PNG`; `check PAGE` | 0 ok; 1 a step, finding or check failed; 2 wrong usage; 3 FigCraft not found |
+| `scripts/figcraft.py` | Drives FigCraft headless: finds its CLI, runs MCP tool calls, audits, exports frames, compares a capture with a frame, checks the page's frame table against the design file | `locate`; `serve` (the plugin's MCP server); `mcp-config --root DIR`; `call STEPS.json --root DIR [--attach PORT]`; `audit FILE`; `export FILE --out DIR`; `compare FILE --frame NAME [--image PNG]`; `check PAGE` | 0 ok; 1 a step, finding or check failed; 2 wrong usage; 3 FigCraft not found |
 | `scripts/mermaid_check.py` | Parses each Mermaid block with `mmdc`; optionally writes SVGs | `PAGE [--out-dir DIR] [--puppeteer-config FILE]` | 0 ok; 1 a block failed; 2 wrong usage; 3 `mmdc` not installed |
 | `scripts/md_lint.py` | The page lint behind `md_view.py --check`. Not run directly | none | none |
 | `scripts/md_render.py` | The Markdown-to-HTML renderer that `md_view.py` imports; its look is in `scripts/md_render.css`. Not run directly | none | none |

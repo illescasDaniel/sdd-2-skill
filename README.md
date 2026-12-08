@@ -34,7 +34,7 @@ python3 skills/sdd-2/scripts/figcraft.py export sdd/design/<feature>.figcraft --
 python3 skills/sdd-2/scripts/figcraft.py check sdd/<feature>.md                    # page frame table vs design file and exports
 ```
 
-`figcraft.py mcp-config --root sdd` prints the command that registers the headless server with Claude Code or Codex instead. If you would rather watch the canvas, start FigCraft with `--control PORT` and let the agent attach to it (`call --attach PORT`). Details, the tool map and what was verified: [design-tool.md](skills/sdd-2/references/design-tool.md).
+Installed as a plugin, the same headless server is registered for you (see Quick start); otherwise `figcraft.py mcp-config --root sdd` prints the command that registers it with Claude Code or Codex. If you would rather watch the canvas, start FigCraft with `--control PORT` and let the agent attach to it (`call --attach PORT`). Details, the tool map and what was verified: [design-tool.md](skills/sdd-2/references/design-tool.md).
 
 The [csv-export example](examples/README.md) was built this way: five frames, annotated with their scenarios, audit score 100, exported and checked.
 
@@ -42,13 +42,33 @@ The [csv-export example](examples/README.md) was built this way: five frames, an
 
 ## Quick start
 
+### As a Claude Code plugin (skill and FigCraft MCP server)
+
+The plugin bundles the skill and registers FigCraft's headless MCP server; it ships no binary. Install FigCraft yourself (the Linux AppImage in `~/Applications`, `~/.local/bin`, `/opt` or `/usr/local/bin`, or `figcraft-cli` on `PATH`), then add this repository as a marketplace and install the plugin:
+
+```bash
+claude plugin marketplace add /path/to/sdd-2-skill
+```
+
+```bash
+claude plugin install sdd-2@sdd-2
+```
+
+Inside Claude Code the same is `/plugin marketplace add /path/to/sdd-2-skill` and `/plugin install sdd-2@sdd-2`. If FigCraft lives elsewhere, set the plugin option **FigCraft CLI** to the path of `figcraft-cli` or the AppImage.
+
+The server is `figcraft.py serve`. It finds FigCraft and starts it headless with file access confined to the project's `sdd/` folder. In a project with no `sdd/` folder yet it starts with a scratch folder (under the plugin's data folder) as its only write root and says so; create `sdd/` and reconnect with `/mcp` before saving a design. `claude mcp list` shows it as `plugin:sdd-2:figcraft`.
+
+### As a plain skill (any agent)
+
 Copy the skill folder into your agent's skills directory, for example for Claude Code:
 
 ```bash
 cp -r skills/sdd-2 ~/.claude/skills/
 ```
 
-Then ask your agent to use `sdd-2` for a feature. It shows the proposal in chat (an HTML view on hosts that can render one), you answer its open questions, and you reply **approved** when it is right.
+The skill then drives FigCraft through `figcraft.py call` with nothing to register.
+
+Either way, ask your agent to use `sdd-2` for a feature. It shows the proposal in chat (an HTML view on hosts that can render one), you answer its open questions, and you reply **approved** when it is right.
 
 ## Requirements and limits
 

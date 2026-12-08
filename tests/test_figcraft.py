@@ -8,6 +8,7 @@ import importlib.util
 import io
 import json
 import os
+import re
 import shutil
 import stat
 import sys
@@ -137,6 +138,60 @@ class LocateTests(unittest.TestCase):
     def test_nothing_found(self):
         with self.assertRaises(fc.NotFound):
             fc.cli_command(self.env())
+
+
+class ServeTests(unittest.TestCase):
+    """The plugin's MCP command: confined to <project>/sdd, or read-only on the project before sdd/ exists."""
+
+    def setUp(self):
+        self.tmp = Path(tempfile.mkdtemp(prefix='figcraft-serve-'))
+
+    def tearDown(self):
+        shutil.rmtree(self.tmp, ignore_errors=True)
+
+    def test_project_with_sdd_is_the_only_root(self):
+        (self.tmp / 'sdd').mkdir()
+        argv, note = fc.serve_argv(['figcraft-cli'], {'CLAUDE_PROJECT_DIR': str(self.tmp), 'HOME': str(self.tmp)})
+        root = str((self.tmp / 'sdd').resolve())
+        self.assertIsNone(note)
+        self.assertEqual(argv, ['figcraft-cli', 'mcp', '--headless', '--no-system-fonts',
+                                '--automation-read-root', root, '--automation-write-root', root])
+
+    def test_project_without_sdd_writes_only_to_scratch(self):
+        data = self.tmp / 'data'
+        argv, note = fc.serve_argv(['figcraft-cli'], {'CLAUDE_PROJECT_DIR': str(self.tmp / 'proj'),
+                                                      'CLAUDE_PLUGIN_DATA': str(data)})
+        scratch = str(data / 'figcraft-scratch')
+        self.assertTrue(Path(scratch).is_dir())
+        self.assertEqual(argv[argv.index('--automation-write-root') + 1], scratch)
+        self.assertIn(str((self.tmp / 'proj').resolve()), argv)
+        self.assertFalse((self.tmp / 'proj' / 'sdd').exists())
+        self.assertIn('reconnect this MCP server', note)
+
+    def test_unset_plugin_option_is_ignored(self):
+        env = {'FIGCRAFT_CLI': '${user_config.figcraft_cli}', 'PATH': str(self.tmp), 'HOME': str(self.tmp)}
+        with self.assertRaises(fc.NotFound) as caught:
+            fc.cli_command(env)
+        self.assertNotIn('user_config', str(caught.exception))
+
+
+class PluginTests(unittest.TestCase):
+    """The repository is a Claude Code plugin and a one-plugin marketplace."""
+
+    def test_manifests(self):
+        plugin = json.loads((ROOT / '.claude-plugin' / 'plugin.json').read_text())
+        market = json.loads((ROOT / '.claude-plugin' / 'marketplace.json').read_text())
+        self.assertEqual(plugin['name'], 'sdd-2')
+        self.assertEqual(market['plugins'][0], {**market['plugins'][0], 'name': 'sdd-2', 'source': './'})
+        version = re.search(r'^version: "([^"]+)"', (SKILL / 'SKILL.md').read_text(), re.M).group(1)
+        self.assertEqual(plugin['version'], version)
+
+    def test_mcp_server_runs_the_bundled_script(self):
+        server = json.loads((ROOT / '.mcp.json').read_text())['mcpServers']['figcraft']
+        script = server['args'][0].replace('${CLAUDE_PLUGIN_ROOT}', str(ROOT))
+        self.assertTrue(Path(script).is_file())
+        self.assertEqual(server['args'][1:], ['serve'])
+        self.assertEqual(server['env']['FIGCRAFT_CLI'], '${user_config.figcraft_cli}')
 
 
 class FakeCliTests(unittest.TestCase):
@@ -292,6 +347,14 @@ class FakeCliTests(unittest.TestCase):
         self.assertEqual(run(['call', str(steps)])[0], 2)
         self.assertEqual(run(['call', str(steps), '--root', str(self.tmp / 'missing')])[0], 2)
 
+    def test_compare_without_image_prints_the_viewport(self):
+        rc, out, _ = run(['compare', str(self.sdd / 'design' / 'csv-export.figcraft'), '--frame', 'Report / default'])
+        self.assertEqual(rc, 0)
+        self.assertTrue(out.startswith('viewport: 100x50'))
+        rc, _, err = run(['compare', str(self.sdd / 'design' / 'csv-export.figcraft'), '--frame', 'Nope'])
+        self.assertEqual(rc, 1)
+        self.assertIn("no top-level frame named 'Nope'", err)
+
     def test_mcp_config_prints_a_confined_headless_server(self):
         rc, out, _ = run(['mcp-config', '--root', str(self.sdd)])
         self.assertEqual(rc, 0)
@@ -358,6 +421,18 @@ class RealFigCraftTests(unittest.TestCase):
                           '--image', str(exports / 'report-default.png')])
         self.assertEqual(rc, 1, out)
         self.assertIn('Message / row limit', out)
+
+    def test_plugin_serve_speaks_mcp(self):
+        env = {**os.environ, 'CLAUDE_PROJECT_DIR': str(self.tmp)}
+        session = fc.Session([sys.executable, str(SKILL / 'scripts' / 'figcraft.py'), 'serve'], env=env)
+        try:
+            tools = [t['name'] for t in session.request('tools/list', {})['tools']]
+            saved = session.call('save_file', {'path': str(self.tmp / 'escape.figcraft')})
+        finally:
+            session.close()
+        self.assertIn('create_node', tools)
+        self.assertTrue(saved.get('isError'))
+        self.assertIn('outside the folders that may be written', fc.split_result(saved)[0])
 
     def test_sandbox_refuses_writes_outside_the_root(self):
         steps = self.tmp / 'escape.json'

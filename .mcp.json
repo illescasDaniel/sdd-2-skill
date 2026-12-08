@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "figcraft": {
+      "command": "python3",
+      "args": ["${CLAUDE_PLUGIN_ROOT}/skills/sdd-2/scripts/figcraft.py", "serve"],
+      "env": {
+        "FIGCRAFT_CLI": "${user_config.figcraft_cli}"
+      }
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "name": "sdd-2",
+  "version": "0.5.0",
+  "description": "Spec-driven development with one approval: a FigCraft or Mermaid design, spec and architecture approved once, then a test-first build and two fresh reviewers. Includes FigCraft's headless MCP server.",
+  "author": {
+    "name": "Daniel Illescas Romero"
+  },
+  "license": "MIT",
+  "keywords": ["spec-driven-development", "figcraft", "design", "mcp", "skill"],
+  "userConfig": {
+    "figcraft_cli": {
+      "type": "file",
+      "title": "FigCraft CLI",
+      "description": "Path to figcraft-cli or the FigCraft AppImage. Leave empty to use figcraft-cli on PATH or a FigCraft AppImage in ~/Applications, ~/.local/bin, /opt or /usr/local/bin.",
+      "required": false,
+      "default": ""
+    }
+  }
+}

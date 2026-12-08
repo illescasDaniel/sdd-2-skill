@@ -1,0 +1,14 @@
+{
+  "name": "sdd-2",
+  "owner": {
+    "name": "Daniel Illescas Romero"
+  },
+  "description": "The sdd-2 plugin: single-approval spec-driven development with FigCraft.",
+  "plugins": [
+    {
+      "name": "sdd-2",
+      "source": "./",
+      "description": "Single-approval spec-driven development with FigCraft designs and its headless MCP server."
+    }
+  ]
+}

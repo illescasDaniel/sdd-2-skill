@@ -36,7 +36,7 @@ The template is [skills/sdd-2/assets/feature.md](../skills/sdd-2/assets/feature.
 
 ## FigCraft modes
 
-- **Headless** (default): `figcraft-cli mcp --headless` with read and write roots. Use it through `figcraft.py call` (nothing to register) or register it in the host with the command `figcraft.py mcp-config` prints.
+- **Headless** (default): `figcraft-cli mcp --headless` with read and write roots. Three ways to use it: the Claude Code plugin, whose `.mcp.json` runs `figcraft.py serve` (root `sdd/` in the project, or a scratch folder until `sdd/` exists); `figcraft.py call` (nothing to register); or registering it in the host with the command `figcraft.py mcp-config` prints.
 - **Headed**: start the app with `figcraft --control PORT` and the same roots, then `figcraft.py call ... --attach PORT`. Edits appear live on the canvas; comments can be read with `comment.list`. `--attach` is deprecated in FigCraft 0.20.0 in favour of an ArtCraft Launcher switch that was not tried.
 
 What was verified and what was not is listed in [design-tool.md](../skills/sdd-2/references/design-tool.md).

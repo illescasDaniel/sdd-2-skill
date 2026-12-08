@@ -2,16 +2,19 @@
 """Drive FigCraft (the open-source native design app) from the shell, headless (standard library only).
 
   figcraft.py locate
+  figcraft.py serve
   figcraft.py mcp-config --root DIR [--host claude|codex|json]
   figcraft.py call STEPS.json --root DIR [--read-root DIR]... [--attach PORT] [--keep-going]
   figcraft.py audit DESIGN.figcraft [--fail-on high|medium|low]
   figcraft.py export DESIGN.figcraft --out DIR [--scale N]
-  figcraft.py compare DESIGN.figcraft --frame NAME --image CAPTURE.png
+  figcraft.py compare DESIGN.figcraft --frame NAME [--image CAPTURE.png]
   figcraft.py check PAGE.md
 
 locate      Print the FigCraft CLI this script uses and its version. Order: $FIGCRAFT_CLI (a figcraft-cli binary or
             a FigCraft AppImage), figcraft-cli on PATH, then ~/Applications, ~/.local/bin, /opt and /usr/local/bin
             for figcraft*.AppImage (the AppImage runs its bundled CLI with its first argument `cli`).
+serve       Run FigCraft's headless MCP server on this process's stdin and stdout, confined to <project>/sdd (the
+            project is $CLAUDE_PROJECT_DIR, else the current folder). The Claude Code plugin starts it this way.
 mcp-config  Print (never write) the commands that register FigCraft's headless MCP server with an agent host,
             confined to DIR for reading and writing.
 call        Start one headless MCP session (`figcraft-cli mcp --headless`) confined to --root, run the tool calls in
@@ -24,7 +27,8 @@ export      Export every top-level frame of every page to DIR/<frame-slug>.png a
             page, node id, size, PNG sha256, design file sha256, FigCraft version). Uses the built-in fonts only,
             so exports match on every machine.
 compare     Compare a capture of the built screen with a design frame (FigCraft's compare_design) and print the
-            differences. Exit 1 when any layer differs.
+            differences. Exit 1 when any layer differs. Without --image, print the frame's size: the viewport to
+            capture at.
 check       Read the Design tab of PAGE.md: its `**Design file:**` line (the .figcraft path, relative to the page)
             and its frame table (a `Frame` column with names in backticks, an optional `Node` column, a `Scenario`
             column). Report frames missing from the design file, frames the table does not list, rows without a
@@ -69,7 +73,9 @@ def sha256(path: Path) -> str:
 def cli_command(env=None) -> list:
     """The argv prefix that runs figcraft-cli."""
     env = os.environ if env is None else env
-    explicit = env.get("FIGCRAFT_CLI")
+    explicit = (env.get("FIGCRAFT_CLI") or "").strip()
+    if explicit.startswith("${"):  # an unset plugin option arrives unexpanded
+        explicit = ""
     if explicit:
         path = Path(explicit).expanduser()
         if not path.is_file():
@@ -120,9 +126,9 @@ def run_script(cli, design: Path, commands: list) -> list:
 class Session:
     """Talks to one FigCraft MCP process through its pipes; replies come back in order."""
 
-    def __init__(self, argv):
+    def __init__(self, argv, env=None):
         self.proc = subprocess.Popen(argv, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
-                                     text=True, encoding="utf-8")
+                                     text=True, encoding="utf-8", env=env)
         assert self.proc.stdin and self.proc.stdout and self.proc.stderr
         self.stdin, self.stdout, self.stderr = self.proc.stdin, self.proc.stdout, self.proc.stderr
         self.next_id = 0
@@ -171,6 +177,24 @@ def mcp_argv(cli, roots, read_roots=(), attach=None):
     return argv
 
 
+def serve_argv(cli, env=None):
+    """The headless MCP command for the plugin: confined to <project>/sdd, or, before that folder exists, reading the
+    project and writing only to a scratch folder (the agent then creates sdd/ and reconnects the server)."""
+    env = os.environ if env is None else env
+    project = Path(env.get("CLAUDE_PROJECT_DIR") or os.getcwd()).resolve()
+    sdd = project / "sdd"
+    if sdd.is_dir():
+        return mcp_argv(cli, [str(sdd)]), None
+    data = env.get("CLAUDE_PLUGIN_DATA") or os.path.join(env.get("HOME", tempfile.gettempdir()), ".cache", "sdd-2")
+    scratch = Path(data) / "figcraft-scratch"
+    scratch.mkdir(parents=True, exist_ok=True)
+    argv = cli + ["mcp", "--headless", "--no-system-fonts", "--automation-read-root", str(project),
+                  "--automation-read-root", str(scratch), "--automation-write-root", str(scratch)]
+    note = ("figcraft: %s does not exist, so FigCraft may read the project but write only to %s. Create sdd/ and "
+            "reconnect this MCP server (/mcp) to design there." % (sdd, scratch))
+    return argv, note
+
+
 def split_result(result, save=None):
     """(text, saved image path or None) from a tools/call result."""
     texts, image = [], None
@@ -207,6 +231,15 @@ def cmd_mcp_config(args):
 
 def _quote(arg):
     return arg if re.fullmatch(r"[\w@%+=:,./-]+", arg) else "'" + arg.replace("'", "'\\''") + "'"
+
+
+def cmd_serve(_args):
+    argv, note = serve_argv(cli_command())
+    if note:
+        print(note, file=sys.stderr)
+    sys.stderr.flush()
+    os.execv(argv[0], argv)  # FigCraft's MCP server takes over this process's stdin and stdout
+    return 0  # not reached
 
 
 def cmd_call(args):
@@ -298,12 +331,18 @@ def cmd_export(args):
 
 def cmd_compare(args):
     cli = cli_command()
-    design, image = Path(args.design).resolve(), Path(args.image).resolve()
+    design = Path(args.design).resolve()
     doc = info(cli, design)
-    ids = [f["id"] for _, f in frames_of(doc) if f["name"] == args.frame]
-    if not ids:
+    frames = [f for _, f in frames_of(doc) if f["name"] == args.frame]
+    if not frames:
         print("figcraft: no top-level frame named %r in %s" % (args.frame, design), file=sys.stderr)
         return 1
+    ids = [frames[0]["id"]]
+    if not args.image:
+        print("viewport: %dx%d (capture the built screen at this size in CSS pixels, then pass it with --image)"
+              % (frames[0]["width"], frames[0]["height"]))
+        return 0
+    image = Path(args.image).resolve()
     with tempfile.TemporaryDirectory() as scratch:
         roots = [scratch]
         session = Session(mcp_argv(cli, roots, [str(design.parent), str(image.parent)]))
@@ -466,6 +505,7 @@ def parser():
                                 formatter_class=argparse.RawDescriptionHelpFormatter, epilog=__doc__)
     sub = p.add_subparsers(dest="command", required=True)
     sub.add_parser("locate")
+    sub.add_parser("serve")
     s = sub.add_parser("mcp-config")
     s.add_argument("--root", required=True)
     s.add_argument("--host", choices=("claude", "codex", "json"), default="claude")
@@ -485,13 +525,13 @@ def parser():
     s = sub.add_parser("compare")
     s.add_argument("design")
     s.add_argument("--frame", required=True)
-    s.add_argument("--image", required=True)
+    s.add_argument("--image")
     s = sub.add_parser("check")
     s.add_argument("page")
     return p
 
 
-COMMANDS = {"locate": cmd_locate, "mcp-config": cmd_mcp_config, "call": cmd_call, "audit": cmd_audit,
+COMMANDS = {"locate": cmd_locate, "serve": cmd_serve, "mcp-config": cmd_mcp_config, "call": cmd_call, "audit": cmd_audit,
             "export": cmd_export, "compare": cmd_compare, "check": cmd_check}
 
 

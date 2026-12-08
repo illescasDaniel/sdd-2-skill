@@ -30,7 +30,9 @@ python3 <skill-dir>/scripts/figcraft.py locate          # which FigCraft CLI is 
 
 ### Headless (the default)
 
-FigCraft's MCP server runs without a window when started with `--headless`. It then needs both `--automation-read-root` and `--automation-write-root` (existing folders) and refuses any read or write outside them. Confine it to the project's `sdd/` folder. Two ways to use it:
+FigCraft's MCP server runs without a window when started with `--headless`. It then needs both `--automation-read-root` and `--automation-write-root` (existing folders) and refuses any read or write outside them. Confine it to the project's `sdd/` folder. Three ways to use it:
+
+- **From the sdd-2 Claude Code plugin:** the plugin starts the server itself (`figcraft.py serve`), confined to `<project>/sdd`; its tools appear as `mcp__plugin_sdd-2_figcraft__*`. If `sdd/` did not exist when the session started, the server may read the project but writes only to a scratch folder: create `sdd/design/`, then reconnect the server with `/mcp`, or use `figcraft.py call` for this session.
 
 - **Through the shell, nothing to register:** `figcraft.py call STEPS.json --root sdd` starts one headless session, runs the MCP tool calls in `STEPS.json` (a JSON array of `{"tool": ..., "args": {...}, "save": "shot.png"}`) in order, prints one JSON line per step and saves screenshots. Start each session with `open_file` on the design file and end it with `save_file`; paths in the steps are relative to the folder you run it from. Nodes created in a new document get the same IDs every run, so a later step can name them. `examples/csv-export/design-steps.json` in the skill's repository builds the worked example this way.
 - **As an MCP server in the agent host:** `figcraft.py mcp-config --root sdd [--host claude|codex|json]` prints the command that registers it (for Claude Code: `claude mcp add figcraft -- <cli> mcp --headless --no-system-fonts --automation-read-root <sdd> --automation-write-root <sdd>`). It only prints; adding a server changes the user's configuration, so ask first. The host usually needs a restart to see the new tools.
@@ -56,7 +58,7 @@ figcraft --control 47800 --automation-read-root sdd --automation-write-root sdd 
 | Scenario IDs on frames | `annotation.add`, `annotation.list` |
 | Flows | `proto.interaction.add {id, trigger: {type: onClick}, action: {type: navigate, dest: <frame id>}}`, `proto.flow.add {start, name}` |
 | Design review before the user sees it | `design.audit` (spacing, radii, type, colour, contrast, copy, naming), `design.fix` for the fixable findings; `figcraft.py audit FILE` |
-| Save | `save_file {path}` |
+| Save | `save_file {path}` (the folder must exist: create `sdd/design/` first) |
 | Export the approved frames | `figcraft.py export FILE --out DIR` (one PNG per top-level frame, built-in fonts only, plus `manifest.json`) |
 | Compare a capture of the build with a frame | `compare_design {id, image}`; `figcraft.py compare FILE --frame NAME --image PNG` |
 
@@ -70,7 +72,7 @@ Run `list_commands {filter}` for anything else: every menu item is a command.
 4. **Mirror into the page.** Fill the Design report's frame table (Frame, Node, Viewport, Scenario) with the node IDs from `figcraft-cli info` and the `**Design file:**` line with the path relative to the page, in backticks: `design/<feature>.figcraft`. Add or update the scenarios for every new frame and state, then run `figcraft.py check sdd/<feature>.md`.
 5. **Present.** In chat, name the file and the frames that are new or changed this round, and render the `proposal` view. The user opens the file in FigCraft (`figcraft sdd/design/<feature>.figcraft`); say which frames to look at first. To show a frame in chat, export it to a scratch folder and display the PNG if the host can show images.
 6. **Iterate.** Apply feedback in the design file first, then update the three tabs in the same turn, run `audit` and `check`, and render again, naming the frames that changed. Comments the user left in the file are listed by `comment.list`.
-7. **Snapshot at approval.** `figcraft.py export sdd/design/<feature>.figcraft --out sdd/assets/<feature>/design`, embed each PNG in the Design report with `![Report / too many rows](assets/<feature>/design/report-too-many-rows.png)`, and put the first 12 characters of `design_sha256` from `manifest.json` on the `**Design file:**` line. That hash is the approved version: in 0.20.0 a headless save writes no version history (`version.list` stays empty), so FigCraft's own versions cannot identify it. From then on the exports are what the QA tester and the code reviewer compare against.
+7. **Snapshot at approval.** `figcraft.py export sdd/design/<feature>.figcraft --out sdd/assets/<feature>/design`, embed each PNG in the Design report with `![Report / too many rows](assets/<feature>/design/report-too-many-rows.png)`, and put the first 12 characters of `design_sha256` from `manifest.json` on the `**Design file:**` line. That hash is the approved version: in 0.20.0 a headless save writes no version history (`version.list` stays empty), so FigCraft's own versions cannot identify it. From then on the exports are what the QA tester and the code reviewer compare against; the QA tester also gets the design file path, to measure its captures with `figcraft.py compare`.
 8. **During the build** do not edit the design file. `figcraft.py check` fails when the file's hash no longer matches the approved export; a design change found necessary is a stop (`references/workflow.md`, Stops) and reopens the proposal.
 
 ## Other design tools
