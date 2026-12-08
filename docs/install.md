@@ -34,10 +34,9 @@ claude plugin install sdd-2@illescasdaniel
 
 ```
 /plugin marketplace update illescasdaniel
-/plugin update sdd-2@illescasdaniel
 ```
 
-Restart the session afterwards. An update arrives when the plugin's version number goes up ([CONTRIBUTING.md](../CONTRIBUTING.md)).
+This refreshes the marketplace and updates sdd-2 when its version went up; it then says "1 plugin bumped". Run `/reload-plugins` or restart the session. If the plugin was not updated, run `claude plugin update sdd-2@illescasdaniel` in a shell, then restart. Inside Claude Code, `/plugin update ...` opens the plugin browser instead of updating. An update arrives when the plugin's version number goes up ([CONTRIBUTING.md](../CONTRIBUTING.md)).
 
 ## As a plain skill (any agent)
 

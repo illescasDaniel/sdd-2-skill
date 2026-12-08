@@ -21,6 +21,14 @@ In Claude Code, with [FigCraft](https://github.com/storytold/figcraft) installed
 
 Then ask: *"use sdd-2 to add CSV export to the report page"*. Reply **approved** when the proposal is right.
 
+To update to a new version:
+
+```
+/plugin marketplace update illescasdaniel
+```
+
+It reports "1 plugin bumped" when it updated sdd-2; run `/reload-plugins` or restart the session. If it doesn't update it, run `claude plugin update sdd-2@illescasdaniel` in a shell.
+
 The plugin includes the skill and FigCraft's headless MCP server. To use it as a plain skill with any agent, copy `skills/sdd-2` into your skills folder. More options and requirements: [docs/install.md](docs/install.md).
 
 ## Why it's different

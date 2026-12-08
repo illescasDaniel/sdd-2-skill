@@ -5,7 +5,7 @@
 `main` is the release branch. The plugin is installed from the [illescasdaniel marketplace](https://github.com/illescasDaniel/claude-plugins), which points at this repository's default branch, so a merge into `main` is a release:
 
 - **New installs** (`/plugin install sdd-2@illescasdaniel`) get `main` as it is, right away.
-- **Existing installs** get the change only when the version number goes up. Claude Code keeps one copy per version, and with an unchanged version `/plugin update` reports "already at the latest version", even after the user runs `/plugin marketplace update illescasdaniel`. This was checked with Claude Code's plugin commands on 8 December 2026.
+- **Existing installs** get the change only when the version number goes up. Claude Code keeps one copy per version, and with an unchanged version `claude plugin update` reports "already at the latest version", even after the user runs `/plugin marketplace update illescasdaniel`. This was checked with Claude Code's plugin commands on 8 December 2026.
 
 So a pull request that changes what users get (anything under `skills/`, `.claude-plugin/` or `.mcp.json`) also bumps the version, using [semantic versioning](https://semver.org): patch for fixes, minor for new behaviour, major for changes to the page format or the flow. The version lives in three places, and a test fails when they disagree:
 
@@ -18,10 +18,9 @@ Users then update with:
 
 ```
 /plugin marketplace update illescasdaniel
-/plugin update sdd-2@illescasdaniel
 ```
 
-and restart the session.
+which updates the plugin too ("1 plugin bumped"), then `/reload-plugins` or a restart. `claude plugin update sdd-2@illescasdaniel` in a shell is the fallback.
 
 After a release you can tag it with `claude plugin tag .` (creates `sdd-2--v<version>`) and `git push --tags`.
 
