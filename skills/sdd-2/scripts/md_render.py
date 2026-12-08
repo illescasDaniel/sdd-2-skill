@@ -197,8 +197,8 @@ def md_to_html(lines) -> str:
             i += 1
             code = "<pre><code>%s</code></pre>" % htmllib.escape("\n".join(body))
             if _first_match(FENCE, line).group("info").strip().lower() == "mermaid":
-                code = ('<figure class="mermaid-src"><figcaption>Diagram (Mermaid source, drawn in the page on GitHub '
-                        'and in IDE previews)</figcaption>%s</figure>' % code)
+                code = ('<figure class="mermaid-src"><figcaption>Diagram (Mermaid source; drawn when the viewer allows '
+                        'scripts)</figcaption>%s</figure>' % code)
             out.append(code)
             continue
         m = HEADING.match(s)
@@ -289,6 +289,35 @@ def embed_assets(fragment: str, base: Path) -> str:
 
 CSS_FILE = Path(__file__).with_name("md_render.css")  # the look of the chat view; edit it there
 
+# Draws every Mermaid fence in the chat view. The source stays in the fragment, so a viewer that blocks scripts or the
+# import (CSP, offline) still shows it as source. esm.sh is on the Claude desktop widget's allowlist. A fixed light theme
+# on a white card keeps every diagram readable in light and dark mode, whatever fill colours the diagram sets.
+MERMAID_SCRIPT = r"""<script type="module">
+const figs = [...document.querySelectorAll("figure.mermaid-src")];
+const mark = (f, text) => { f.querySelector("figcaption").textContent = text; };
+try {
+  const { default: mermaid } = await import("https://esm.sh/mermaid@11/dist/mermaid.esm.min.mjs");
+  mermaid.initialize({ startOnLoad: false, securityLevel: "strict", theme: "base", fontFamily: "sans-serif",
+    themeVariables: { darkMode: false, fontSize: "13px", fontFamily: "sans-serif", textColor: "#1e293b", lineColor: "#475569" } });
+  let n = 0;
+  for (const f of figs) {
+    try {
+      const { svg } = await mermaid.render("sdd-mmd-" + n++, f.querySelector("code").textContent);
+      const box = document.createElement("div");
+      box.className = "mermaid-drawn";
+      box.innerHTML = svg;
+      f.querySelector("pre").replaceWith(box);
+      mark(f, "Diagram");
+    } catch (e) { mark(f, "Diagram (Mermaid source; could not be drawn here: " + String(e.message || e).split("\n")[0] + ")"); }
+  }
+} catch (e) { figs.forEach(f => mark(f, "Diagram (Mermaid source; the drawing library did not load)")); }
+</script>
+"""
+
+def with_mermaid(body: str) -> str:
+    """The fragment body plus the drawing script, only when it holds a Mermaid fence."""
+    return body + MERMAID_SCRIPT if 'class="mermaid-src"' in body else body
+
 def html_fragment(title: str, page: str, tab_id: str, tab: dict, base: Path, glance_only: bool = False) -> str:
     status = (tab["status"] or "unknown").lower()
     cls = STATUS_CLASS.get(status, "wait")
@@ -300,7 +329,7 @@ def html_fragment(title: str, page: str, tab_id: str, tab: dict, base: Path, gla
             '<p class="src">Source: <code>%s#%s</code></p>') % (
         htmllib.escape(title), TAB_NAMES[tab_id], cls, htmllib.escape(status), glance, detail,
         htmllib.escape(page), tab_id)
-    return embed_assets("<style>%s</style>\n<div class=\"sdd\">\n%s\n</div>\n" % (CSS_FILE.read_text(encoding="utf-8"), body), base)
+    return with_mermaid(embed_assets("<style>%s</style>\n<div class=\"sdd\">\n%s\n</div>\n" % (CSS_FILE.read_text(encoding="utf-8"), body), base))
 
 PROPOSAL_TABS = ("design", "spec", "arch")  # the three tabs a single approval covers
 
@@ -326,7 +355,7 @@ def proposal_fragment(title: str, page: str, tabs: dict, base: Path) -> str:
     body = ('<header class="tabhead"><span class="crumb">%s</span><span class="tabname">Proposal: design, spec and '
             'architecture</span></header>\n%s\n%s\n<p class="src">Source: <code>%s#design</code>, <code>#spec</code>, '
             '<code>#arch</code></p>') % (htmllib.escape(title), "\n".join(sections), tail, htmllib.escape(page))
-    return embed_assets("<style>%s</style>\n<div class=\"sdd\">\n%s\n</div>\n" % (CSS_FILE.read_text(encoding="utf-8"), body), base)
+    return with_mermaid(embed_assets("<style>%s</style>\n<div class=\"sdd\">\n%s\n</div>\n" % (CSS_FILE.read_text(encoding="utf-8"), body), base))
 
 def proposal_markdown(title: str, page: str, tabs: dict) -> str:
     parts, gate = ["**Proposal: design, spec and architecture** (%s)" % title], None

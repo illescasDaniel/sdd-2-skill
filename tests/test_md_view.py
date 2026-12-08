@@ -7,6 +7,7 @@ import os
 import re
 import shutil
 import sys
+import subprocess
 import tempfile
 import unittest
 from pathlib import Path
@@ -244,6 +245,25 @@ class DiagramTests(unittest.TestCase):
         self.assertIn('flowchart TD', html)
         self.assertIn('&lt;b&gt;x&lt;/b&gt;', html)  # source is escaped, never executed as markup
 
+    def test_mermaid_script_only_when_a_diagram_is_present(self):
+        tab = {'status': 'awaiting approval', 'glance': ['```mermaid', 'flowchart TD', '  A --> B', '```'], 'report': None}
+        out = render.html_fragment('T', 'p.md', 'design', tab, Path('.'))
+        self.assertEqual(out.count('<script type="module">'), 1)
+        self.assertIn('esm.sh/mermaid@11', out)
+        self.assertIn('securityLevel: "strict"', out)
+        self.assertIn('<pre><code>flowchart TD', out)  # the source stays, so a blocked script still shows it
+        plain = render.html_fragment('T', 'p.md', 'design', {'status': 'x', 'glance': ['hello'], 'report': None}, Path('.'))
+        self.assertNotIn('<script', plain)
+
+    @unittest.skipUnless(shutil.which('node'), 'Node is not installed')
+    def test_mermaid_script_is_valid_javascript(self):
+        # a raw newline inside a JS string once slipped in through a Python escape and silently disabled the drawing
+        body = render.MERMAID_SCRIPT.split('<script type="module">')[1].split('</script>')[0]
+        path = Path(tempfile.mkdtemp(prefix='mermaid-js-')) / 'draw.mjs'
+        path.write_text(body, encoding='utf-8')
+        done = subprocess.run(['node', '--check', str(path)], capture_output=True, text=True)
+        self.assertEqual(done.returncode, 0, done.stderr)
+
     def test_other_fences_stay_plain_code(self):
         html = render.md_to_html(['```python', 'print(1)', '```'])
         self.assertNotIn('mermaid-src', html)
@@ -394,6 +414,7 @@ class ProposalViewTests(unittest.TestCase):
         self.assertGreater(out.index('class="note gate"'), out.rindex('<section class="glance">'))
         self.assertNotIn('<details class="report">', out)
         self.assertIn('mermaid-src', out)
+        self.assertEqual(out.count('<script type="module">'), 1)
         self.assertLessEqual(len(out.encode('utf-8')), 12000)
 
     def test_md_view_has_the_three_glances_and_the_gate(self):

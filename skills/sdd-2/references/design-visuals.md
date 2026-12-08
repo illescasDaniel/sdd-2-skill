@@ -37,4 +37,4 @@ Blue is existing, green is new, amber is changed, dashed violet is deferred. Fai
 - Keep each diagram readable at chat width: about a dozen nodes, or split it.
 - No HTML labels, no links to remote resources, no scripts.
 - Run `python3 <skill-dir>/scripts/mermaid_check.py sdd/<feature>.md` to parse every block, and `--out-dir sdd/assets/<feature>/diagrams` when the user wants the drawn versions.
-- The chat view shows Mermaid as source, because a drawn diagram is larger than the 12 KB chat cap; say where the drawn version is when it matters.
+- The chat view draws each Mermaid block in the widget (Mermaid loaded from esm.sh, on a white card with a fixed light theme, so set no `color:` in `classDef`). If the host blocks scripts it shows the source instead; say where the drawn version is when that happens.

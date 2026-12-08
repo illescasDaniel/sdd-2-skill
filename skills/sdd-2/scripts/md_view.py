@@ -15,9 +15,9 @@ md: the tab's "At a glance" as Markdown, only for a host with no HTML renderer a
   it to the host's renderer.
 
 Subset of Markdown understood: ATX headings, paragraphs, - and 1. lists (nested by indent), GFM pipe tables,
-fenced code (a ```mermaid fence is shown as labelled Mermaid source), > quotes, --- rules, **bold**, *italic*, `code`, [links](url), ![images](path), and raw HTML blocks
+fenced code (a ```mermaid fence is drawn by a script in the fragment, and stays as labelled source if scripts are blocked), > quotes, --- rules, **bold**, *italic*, `code`, [links](url), ![images](path), and raw HTML blocks
 (a line starting with <, up to the next blank line) passed through unchanged. Inline <span>, <br>, <kbd>, <sub>,
-<sup>, <mark>, <small>, <b>, <i>, <u>, <em>, <strong> and <code> tags are allowed in text. No scripts, no remote assets.
+<sup>, <mark>, <small>, <b>, <i>, <u>, <em>, <strong> and <code> tags are allowed in text. No scripts, no remote assets in the page; the html fragment adds one Mermaid script when the tab has a diagram.
 
 --check: structural lint. Exit 0 with warnings only, 1 on errors, 2 on wrong usage.
 """

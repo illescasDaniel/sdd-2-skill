@@ -3,10 +3,10 @@ name: sdd-2
 description: 'Use when SDD is adopted for a new or changed screen, API, schema or job: approve one FigCraft or Mermaid design, spec and architecture, then build test-first with fresh reviews. Not for tiny fixes.'
 license: MIT
 permissions: [shell, file_read, file_write, env]
-version: "0.3.0"
+version: "0.3.1"
 metadata:
   author: Daniel Illescas Romero <illescas.daniel@protonmail.com>
-  version: "0.3.0"
+  version: "0.3.1"
   tags: [spec-driven-development, markdown, figcraft, design-review, single-approval, experiment]
 ---
 
@@ -41,7 +41,7 @@ The Spec mirrors the Design: every frame or flow state and every failure ID (`F1
 
 ## Markdown subset
 
-The renderer understands: headings, paragraphs, `-` and `1.` lists (nested by indent), pipe tables, fenced code, `>` quotes, `---`, **bold**, *italic*, inline code in backticks, links and images in standard Markdown syntax, and raw HTML blocks. A fenced block labelled `mermaid` is a diagram: GitHub and IDE previews draw it, and the chat view shows it as labelled source. A raw HTML block starts with a line beginning `<` and ends at the next blank line. Inline `<span>`, `<br>`, `<kbd>`, `<sub>`, `<sup>`, `<mark>`, `<small>`, `<b>`, `<i>`, `<u>`, `<em>`, `<strong>` and `<code>` are allowed in text. No `<script>`, no remote URLs, no CSS `@import`.
+The renderer understands: headings, paragraphs, `-` and `1.` lists (nested by indent), pipe tables, fenced code, `>` quotes, `---`, **bold**, *italic*, inline code in backticks, links and images in standard Markdown syntax, and raw HTML blocks. A fenced block labelled `mermaid` is a diagram: GitHub and IDE previews draw it, and the chat view draws it too (a small script in the HTML fragment loads Mermaid from esm.sh) and falls back to labelled source when scripts are blocked. A raw HTML block starts with a line beginning `<` and ends at the next blank line. Inline `<span>`, `<br>`, `<kbd>`, `<sub>`, `<sup>`, `<mark>`, `<small>`, `<b>`, `<i>`, `<u>`, `<em>`, `<strong>` and `<code>` are allowed in text. No `<script>`, no remote URLs, no CSS `@import` in the page itself; the chat view adds its own Mermaid script.
 
 ## Visuals
 
@@ -115,7 +115,7 @@ The worked example page is [assets/feature.md](assets/feature.md): a small UI fe
 
 ## Limitations
 
-- Renders only the subset above. Anything else passes through as text. Mermaid is shown as source in chat because a drawn diagram is larger than the 12 KB chat cap; the page and `mermaid_check.py --out-dir` give the drawn version.
+- Renders only the subset above. Anything else passes through as text. The chat view draws Mermaid in the widget with Mermaid loaded from esm.sh when the host allows scripts and that origin; otherwise it shows the source, and the page and `mermaid_check.py --out-dir` give the drawn version. The 12 KB cap counts the Mermaid source and the drawing script, not the drawn SVG.
 - The design is a FigCraft file next to the page, and proposals rely on FigCraft's branch format, which FigCraft does not document; FigCraft is an alpha app, so the PNG exports and their hashes, not the file, are the durable record of what was approved. Headed use and other platforms than Linux were tried only as far as `references/design-tool.md` says.
 - The unattended phase, the black-box QA and the read-only reviewer are enforced by instructions, not technically. How isolated QA's temporary copy is depends on the host's sandbox and permission settings.
 - No validator proves the feature meets the spec: the reviewers' results are a model's judgement, and a finding is a claim to verify, not a fact.
