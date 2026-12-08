@@ -68,6 +68,8 @@ Both follow `references/reviewer-context.md` (fresh context, paths instead of re
 
 **Handoff.** Render the Verify tab. It holds the reviewers' result lines pasted verbatim, a scorecard, a findings table with Q#/G# IDs, label, severity and status, what was fixed after the review and not re-reviewed, what nobody verified, the budget used, and the `**Gate:**` handoff line. Never write an overall PASS of your own, and never claim complete while requirements remain unmet. Publishing, deployment, installation and commits are separate actions that need their own authorization.
 
+**Merge the design (UI).** When the user accepts the handoff, run `figcraft.py merge sdd/design/<feature>.figcraft --dry-run`, then without `--dry-run`. It merges the proposal into `sdd/design.figcraft` and keeps what other features merged since. If it reports a conflict (the same layer changed on both sides), show both sides and ask the user which one wins, then pass their answer with `--resolve`. Never choose a side yourself. Record the merge and the main design's new hash in Verify.
+
 ## Approvals tab
 
 Record only approvals actually received in chat: gate (Proposal, or Proposal revision N), date, approved content, the user's words. A hash of the approved tabs is optional and identifies what was approved, not what the page shows now. Later status or traceability edits are not approvals. A reviewer's result is never an approval. The table's rules are in `references/markdown-page.md`.

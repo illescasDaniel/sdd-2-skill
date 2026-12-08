@@ -1,5 +1,9 @@
 # Evaluation
 
+## Tier 1 recheck, 8 December 2026 (version 0.2.0)
+
+0.2.0 adds design proposals and merges (`figcraft.py propose` and `merge`). Only Tier 1 was rerun on it, offline (`tier1 SKILL_PATH --no-llm`, SkillEvaluator 1.3.1, on a copy of the files git tracks): **passed**, every validator, quality A, six medium security advisories of the kinds listed below (excessive agency, subprocess calls) and no high or critical finding. Tier 2 and the full quality check below were not rerun, so their results describe 0.1.0.
+
 ## SkillEvaluator, 8 December 2026 (version 0.1.0)
 
 | Check | Result |

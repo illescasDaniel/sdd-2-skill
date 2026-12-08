@@ -331,12 +331,12 @@ class ProposalLintTests(unittest.TestCase):
         self.assertIn('embeds no exported frame', out)
 
     def test_design_scenarios_must_exist_in_spec(self):
-        text = TEMPLATE.read_text(encoding='utf-8').replace('| `Report / exporting` | 41 | 1280 px | S1 |',
-                                                             '| `Report / exporting` | 41 | 1280 px | S9 |')
+        text = TEMPLATE.read_text(encoding='utf-8').replace('| `Report / exporting` | new | 1280 px | S1 |',
+                                                             '| `Report / exporting` | new | 1280 px | S9 |')
         rc, out = self.check(text)
         self.assertEqual(rc, 0, out)
         self.assertIn('scenario S9 is used in Design but not defined in Spec', out)
-        rc, out = self.check(approved_template().replace('| 41 | 1280 px | S1 |', '| 41 | 1280 px | S9 |'))
+        rc, out = self.check(approved_template().replace('| new | 1280 px | S1 |', '| new | 1280 px | S9 |', 1))
         self.assertEqual(rc, 1)
 
     def test_approval_needs_all_three_tabs_and_a_row(self):

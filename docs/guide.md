@@ -2,7 +2,7 @@
 
 ## Origin
 
-sdd-2 started as the experimental Markdown variant of [sdd-html-feature-skill](https://github.com/illescasDaniel/sdd-html-feature-skill) (`sdd-html-feature-beta-md`, branch `claude/sdd-single-phase-design-cffrt3`, commit `444434b`, version 0.3.0). That branch replaced the three approval gates of the HTML skill with one, and by then had little in common with the original, so it moved here under a new name. The first release here, 0.1.0 (version numbers restart because sdd-2 had never been released), adds the FigCraft tooling and the Claude Code plugin: the design procedure was rewritten after trying FigCraft 0.20.0, because the source branch described a different project of the same name (a Figma plugin).
+sdd-2 started as the experimental Markdown variant of [sdd-html-feature-skill](https://github.com/illescasDaniel/sdd-html-feature-skill) (`sdd-html-feature-beta-md`, branch `claude/sdd-single-phase-design-cffrt3`, commit `444434b`, version 0.3.0). That branch replaced the three approval gates of the HTML skill with one, and by then had little in common with the original, so it moved here under a new name. The first release here, 0.1.0 (version numbers restart because sdd-2 had never been released), adds the FigCraft tooling and the Claude Code plugin: the design procedure was rewritten after trying FigCraft 0.20.0, because the source branch described a different project of the same name (a Figma plugin). 0.2.0 splits the design in two: the app's main design, `sdd/design.figcraft`, and one proposal per feature, `sdd/design/<feature>.figcraft`, a FigCraft branch that is merged into the main design after the handoff.
 
 The rules on spec contents, failure handling, trust boundaries, human checkpoints and subagent cost come from a study guide for the Anthropic Partner Academy CCDV-F course (December 2026); the skill cites it where it is used.
 
@@ -45,7 +45,7 @@ The template is [skills/sdd-2/assets/feature.md](../skills/sdd-2/assets/feature.
 | Command | Checks |
 |---|---|
 | `md_view.py --check PAGE` | Structure, statuses, gates, the mirror between Design, Spec and Architecture (failure and scenario IDs), open questions at approval, embedded exports at approval, remote or missing assets |
-| `figcraft.py check PAGE` | The Design frame table against the `.figcraft` file (frames, node IDs, scenario annotations), and after approval the exports and the design file's hash |
+| `figcraft.py check PAGE` | The Design frame table against the proposal (frames it adds or changes, scenario annotations, edits made on the main side by mistake), and after approval the exports and the design file's hash |
 | `figcraft.py audit FILE` | FigCraft's own design review: spacing grid, radii, type, colour, contrast, copy, naming |
 | `mermaid_check.py PAGE` | Parses every Mermaid block with Mermaid CLI; can write SVGs |
 
@@ -60,7 +60,7 @@ What was verified and what was not is listed in [design-tool.md](../skills/sdd-2
 
 To make every agent in a project follow approved pages, add a paragraph like this:
 
-> Features are specified in `sdd/<feature>.md` (sdd-2 skill). Before changing code a page covers (`sdd-covers` in its frontmatter), read the page. Do not edit an approved design file in `sdd/design/` or change approved behaviour without a new approval in chat.
+> Features are specified in `sdd/<feature>.md` (sdd-2 skill). Before changing code a page covers (`sdd-covers` in its frontmatter), read the page. Do not edit an approved design file in `sdd/design/`, or the main design `sdd/design.figcraft` other than through `figcraft.py merge`, or change approved behaviour without a new approval in chat.
 
 ## Tests
 
@@ -75,7 +75,8 @@ The offline tests cover:
 - the plugin manifests.
 
 When FigCraft is installed, more tests run against it:
-- They build the example design headless, then audit, export, check and compare it.
+- They build the example's main design and its proposal headless, then audit, export, check and compare it.
+- They merge proposals into the main design, including two parallel ones that conflict, resolved with `--resolve`.
 - They start the plugin's MCP server and confirm that writes outside the root are refused.
 
 CI does not install FigCraft, so it skips those tests. Behavioural cases that run a real agent are in [evals/](../evals/README.md).

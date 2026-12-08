@@ -4,7 +4,7 @@
 
 <p align="center"><b>Approve once. Then let the agent build.</b><br>Spec-driven development for coding agents, with designs drawn in FigCraft.</p>
 
-<p align="center"><a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-3a3a3a"></a> <a href="docs/install.md"><img alt="Claude Code plugin" src="https://img.shields.io/badge/Claude%20Code-plugin-d97757"></a> <a href="docs/evaluation.md"><img alt="SkillEvaluator 1.3.1: quality A, 100/100; Tier 1 and Tier 2 passed" src="https://img.shields.io/badge/SkillEvaluator-A%20100%2F100-2e7d32"></a></p>
+<p align="center"><a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-3a3a3a"></a> <a href="docs/install.md"><img alt="Claude Code plugin" src="https://img.shields.io/badge/Claude%20Code-plugin-d97757"></a> <a href="docs/evaluation.md"><img alt="SkillEvaluator 1.3.1: quality A, 100/100 and Tier 2 passed on 0.1.0; Tier 1 passed on 0.2.0" src="https://img.shields.io/badge/SkillEvaluator-A%20100%2F100-2e7d32"></a></p>
 
 First the agent writes the whole proposal: the **design** (UI frames in [FigCraft](https://github.com/storytold/figcraft), Mermaid for systems), the **spec** and the **architecture**, kept in step. You refine it until nothing is open, then approve it **once**. From there the agent works on its own: tests first, then code. Next comes a black-box QA pass and a code review by two fresh subagents, then one round of fixes and a report. It all lives in one Markdown page per feature, `sdd/<feature>.md`.
 
@@ -26,7 +26,7 @@ The plugin includes the skill and FigCraft's headless MCP server. To use it as a
 ## Why it's different
 
 - **One checkpoint, where mistakes cost most.** You review the whole proposal before any code exists. After that you are asked nothing, except when an action is destructive, the approved proposal turns out wrong, or a budget runs out.
-- **Real designs, not prose.** UI frames are drawn headless in FigCraft, annotated with their scenarios, audited, exported to PNG and hashed at approval.
+- **Real designs, not prose.** UI frames are drawn headless in FigCraft, annotated with their scenarios, audited, exported to PNG and hashed at approval. Each feature is a branch of the app's main design, `sdd/design.figcraft`, merged back once you accept the result.
 - **Everything traces.** Every frame and failure ID maps to a scenario, and every scenario maps to its tests and code. A lint refuses the approval while Design, Spec and Architecture disagree.
 - **Honest verification.** The QA tester only uses the running app and compares it with the approved frames. The reviewer only reads the code. Their verdicts go into the report word for word.
 
@@ -39,7 +39,7 @@ The plugin includes the skill and FigCraft's headless MCP server. To use it as a
 | [Install](docs/install.md) | Plugin, plain skill, requirements and limits |
 | [Guide](docs/guide.md) | The flow, the page and its tabs, the checks, tests |
 | [FigCraft](docs/figcraft.md) | Headless and headed design, the `figcraft.py` commands |
-| [Evaluation](docs/evaluation.md) | SkillEvaluator: Tier 1, Tier 2, quality A 100/100. Behavioural cases: 12 of 12 runs with the plugin passed, incl. `claude plugin eval` ([evals](evals/README.md)) |
+| [Evaluation](docs/evaluation.md) | SkillEvaluator: Tier 1 passed on 0.2.0; Tier 2 and quality A 100/100 measured on 0.1.0. Behavioural cases: 14 of 14 runs with the plugin passed, incl. `claude plugin eval` ([evals](evals/README.md)) |
 | [The skill](skills/sdd-2/SKILL.md) | What the agent reads |
 | [Contributing](CONTRIBUTING.md) | How a merge to `main` reaches users, and when to bump the version |
 

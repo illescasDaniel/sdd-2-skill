@@ -3,10 +3,10 @@ name: sdd-2
 description: 'Use when SDD is adopted for a new or changed screen, API, schema or job: approve one FigCraft or Mermaid design, spec and architecture, then build test-first with fresh reviews. Not for tiny fixes.'
 license: MIT
 permissions: [shell, file_read, file_write, env]
-version: "0.1.0"
+version: "0.2.0"
 metadata:
   author: Daniel Illescas Romero <illescas.daniel@protonmail.com>
-  version: "0.1.0"
+  version: "0.2.0"
   tags: [spec-driven-development, markdown, figcraft, design-review, single-approval, experiment]
 ---
 
@@ -21,11 +21,11 @@ One Markdown page per feature, `sdd/<feature>.md`, is the source of truth, with 
 ## Instructions
 
 1. **Start.** Read project instructions, existing designs, relevant code and the page's Approvals tab if one exists. Identify the feature, its user outcome and its feature type (UI, backend, CLI, library, jobs, or uses an LLM). Resume at the first unfinished step: no approval row means the proposal is still open.
-2. **Draft the proposal.** Copy `assets/feature.md` to `sdd/<feature>.md` and write Design, Spec and Architecture together, following `references/workflow.md` and `references/spec-contents.md`. For UI changes, design every screen and state in FigCraft, headless by default (`references/design-tool.md`). For system changes, draw Mermaid diagrams, choosing every diagram type the change needs (`references/design-visuals.md`).
+2. **Draft the proposal.** Copy `assets/feature.md` to `sdd/<feature>.md` and write Design, Spec and Architecture together, following `references/workflow.md` and `references/spec-contents.md`. For UI changes, start a FigCraft proposal with `figcraft.py propose <feature>` and design every new or changed screen and state on its branch, headless by default (`references/design-tool.md`). For system changes, draw Mermaid diagrams, choosing every diagram type the change needs (`references/design-visuals.md`).
 3. **Present and iterate.** Run `md_view.py --check` (and, for UI, `figcraft.py audit` and `figcraft.py check`), then render the `proposal` view: a summary of the spec, the open questions with a recommended answer each, the design so far and the architecture. Each round of feedback changes the design (the FigCraft file for UI) and the three tabs in the same turn, then renders again. Repeat until no open question is left and the user agrees.
 4. **Approve once.** When the user approves, record it in the Approvals tab, set Design, Spec and Architecture to `approved`, and snapshot the design: `figcraft.py export`, embed the frames, record the design file's hash (`references/design-tool.md`). From here the user is not asked anything else, except for the stops listed in `references/workflow.md` (Stops).
 5. **Build test-first.** Derive tests from the scenarios, watch them fail for the right reason, then implement in small chunks until they and the project's quality gate pass.
-6. **Verify.** Spawn two fresh subagents in parallel: `agents/qa-tester.md` uses the running feature without reading any code, and `agents/code-reviewer.md` reads the code and the spec. Triage their findings, fix what holds up (a failing test first), and hand over. One extra round happens only if the user asks for it.
+6. **Verify.** Spawn two fresh subagents in parallel: `agents/qa-tester.md` uses the running feature without reading any code, and `agents/code-reviewer.md` reads the code and the spec. Triage their findings, fix what holds up (a failing test first), and hand over. One extra round happens only if the user asks for it. For UI, once the user accepts the handoff, merge the proposal into the main design with `figcraft.py merge`; a conflict goes to the user.
 
 Run `md_view.py --check` before every stop and fix each error it reports; for UI, run `figcraft.py check` too.
 
@@ -45,7 +45,7 @@ The renderer understands: headings, paragraphs, `-` and `1.` lists (nested by in
 
 ## Visuals
 
-- **UI:** the FigCraft file `sdd/design/<feature>.figcraft` is the design. The page lists its frames (name, node, viewport, scenario) and, at approval, holds PNG exports of them under `sdd/assets/<feature>/design/`, embedded with `![alt text](assets/<feature>/design/<frame>.png)`, relative to `sdd/`. `figcraft.py` builds (through FigCraft's MCP server, headless), reviews, exports and checks it. Details in `references/design-tool.md`.
+- **UI:** `sdd/design.figcraft` is the main design, the app as built. Each feature is a proposal, `sdd/design/<feature>.figcraft`: a FigCraft branch of the main design that holds only this feature's changes until it is merged. The page lists the frames the proposal adds or changes (name, change, viewport, scenario) and, at approval, holds PNG exports of them under `sdd/assets/<feature>/design/`, embedded with `![alt text](assets/<feature>/design/<frame>.png)`, relative to `sdd/`. `figcraft.py` starts, builds (through FigCraft's MCP server, headless), reviews, exports, checks and merges it. Details in `references/design-tool.md`.
 - **System:** Mermaid blocks in the page: sequence diagrams for interactions and failures, plus flowchart, state, class, ER and C4 diagrams wherever they explain the change. Details and a colour convention in `references/design-visuals.md`.
 - `python3 <skill-dir>/scripts/mermaid_check.py sdd/<feature>.md` parses every Mermaid block with Mermaid CLI and can write SVG files (`--out-dir`). Run it when `mmdc` is installed; if it is not, record in "Checks run on this page" that the diagrams were not parsed.
 
@@ -84,7 +84,7 @@ The phase rules, the stops, the verification budget and the Verify and Approvals
 | Script | Purpose | Arguments | Exit codes |
 |---|---|---|---|
 | `scripts/md_view.py` | Renders a tab or the proposal for chat, or lints the page | `PAGE TAB [--format html\|md] [--out FILE]`; `--check PAGE` | 0 ok (warnings only); 1 errors; 2 wrong usage |
-| `scripts/figcraft.py` | Drives FigCraft headless: finds its CLI, runs MCP tool calls, audits, exports frames, compares a capture with a frame, checks the page's frame table against the design file | `locate`; `serve` (the plugin's MCP server); `mcp-config --root DIR`; `call STEPS.json --root DIR [--attach PORT]`; `audit FILE`; `export FILE --out DIR`; `compare FILE --frame NAME [--image PNG]`; `check PAGE` | 0 ok; 1 a step, finding or check failed; 2 wrong usage; 3 FigCraft not found |
+| `scripts/figcraft.py` | Drives FigCraft headless: finds its CLI, runs MCP tool calls, audits, exports frames, compares a capture with a frame, checks the page's frame table against the design file, starts a proposal and merges it into the main design | `locate`; `serve` (the plugin's MCP server); `mcp-config --root DIR`; `propose FEATURE`; `call STEPS.json --root DIR [--branch PROPOSAL] [--attach PORT]`; `audit FILE`; `export FILE --out DIR [--all]`; `compare FILE --frame NAME [--image PNG]`; `check PAGE`; `merge PROPOSAL [--resolve KEY=branch\|main] [--dry-run]` | 0 ok; 1 a step, finding or check failed; 2 wrong usage; 3 FigCraft not found |
 | `scripts/mermaid_check.py` | Parses each Mermaid block with `mmdc`; optionally writes SVGs | `PAGE [--out-dir DIR] [--puppeteer-config FILE]` | 0 ok; 1 a block failed; 2 wrong usage; 3 `mmdc` not installed |
 | `scripts/md_lint.py` | The page lint behind `md_view.py --check`. Not run directly | none | none |
 | `scripts/md_render.py` | The Markdown-to-HTML renderer that `md_view.py` imports; its look is in `scripts/md_render.css`. Not run directly | none | none |
@@ -116,7 +116,7 @@ The worked example page is [assets/feature.md](assets/feature.md): a small UI fe
 ## Limitations
 
 - Renders only the subset above. Anything else passes through as text. Mermaid is shown as source in chat because a drawn diagram is larger than the 12 KB chat cap; the page and `mermaid_check.py --out-dir` give the drawn version.
-- The design is a FigCraft file next to the page; FigCraft is an alpha app, so the PNG exports and their hashes, not the file, are the durable record of what was approved. Headed use and other platforms than Linux were tried only as far as `references/design-tool.md` says.
+- The design is a FigCraft file next to the page, and proposals rely on FigCraft's branch format, which FigCraft does not document; FigCraft is an alpha app, so the PNG exports and their hashes, not the file, are the durable record of what was approved. Headed use and other platforms than Linux were tried only as far as `references/design-tool.md` says.
 - The unattended phase, the black-box QA and the read-only reviewer are enforced by instructions, not technically. How isolated QA's temporary copy is depends on the host's sandbox and permission settings.
 - No validator proves the feature meets the spec: the reviewers' results are a model's judgement, and a finding is a claim to verify, not a fact.
 - `scripts/mermaid_check.py` starts Mermaid CLI, which launches a headless browser, through Python's subprocess module. SkillEvaluator may flag this as a "dangerous code execution" finding (AST4). The command is a fixed argument list with no shell, the only program it starts is `mmdc` found on `PATH`, the input is a temporary file holding the diagram text, and each run has a 90-second timeout. Skip the script if your policy forbids starting a browser. `scripts/figcraft.py` starts the FigCraft CLI the same way (fixed argument lists, no shell, a 120-second timeout per CLI run); `figcraft.py serve` (the plugin's MCP server) runs the same CLI as a child process with this process's input and output; its headless MCP sessions are confined to the root folder given on its command line, and FigCraft refuses paths outside it.

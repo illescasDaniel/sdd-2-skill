@@ -14,6 +14,7 @@ import stat
 import sys
 import tempfile
 import unittest
+import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -63,6 +64,8 @@ if cmd == "mcp":
             result = {"capabilities": {}, "argv": args}
         elif msg["params"]["name"] == "screenshot":
             result = {"content": [{"type": "image", "data": "iVBORw0KGgo=", "mimeType": "image/png"}]}
+        elif msg["params"]["name"] == "make":
+            result = {"content": [{"type": "text", "text": json.dumps({"id": 42})}]}
         elif msg["params"]["name"] == "broken":
             result = {"content": [{"type": "text", "text": "no such layer"}], "isError": True}
         else:
@@ -90,7 +93,7 @@ class PureTests(unittest.TestCase):
         status, lines = fc.design_section(TEMPLATE.read_text(encoding='utf-8'))
         self.assertEqual(status, 'awaiting approval')
         rows = fc.frame_table(lines)
-        self.assertEqual([(r['frame'], r['node']) for r in rows], [(n, str(i)) for n, i in FRAMES])
+        self.assertEqual([(r['frame'], r['node']) for r in rows], [(n, '') for n, _ in FRAMES])
         self.assertEqual(rows[2]['scenario'], 'S2 (F1)')
         path, line = fc.design_file(lines, Path('/p/sdd/csv-export.md'))
         self.assertEqual(path, Path('/p/sdd/design/csv-export.figcraft'))
@@ -100,6 +103,162 @@ class PureTests(unittest.TestCase):
         lines = ['| Frame (design file) | State | What the user sees |', '|---|---|---|', '| `A` | x | y |', '',
                  '| Frame | Node | Scenario |', '|---|---|---|', '| `B` | 7 | S1 |']
         self.assertEqual([r['frame'] for r in fc.frame_table(lines)], ['B'])
+
+
+def figcraft_zip(path, document, branch=None, base=None, head=None, images=()):
+    with zipfile.ZipFile(path, 'w') as z:
+        z.writestr('document.json', document)
+        for name in images:
+            z.writestr('images/' + name, b'png ' + name.encode())
+        if branch:
+            z.writestr('branches/index.json', json.dumps({'branches': [branch]}))
+            z.writestr('branches/%s/base.json' % branch['id'], base)
+            z.writestr('branches/%s/head.json' % branch['id'], head)
+
+
+class ProposalTests(unittest.TestCase):
+    """The proposal file format (a design plus one FigCraft branch), checked on hand-made zips."""
+
+
+    def test_node_find_resolves_to_the_one_exact_name(self):
+        names = {2: 'Report / default', 39: 'Report / default / 320'}
+
+        class Session:
+            def call(self, tool, args):
+                return {'content': [{'type': 'text', 'text': json.dumps({'name': names[args['id']]})}]}
+        step = {'tool': 'run_command', 'args': {'command': 'node.find', 'params': {'name': 'Report / default'}}}
+        self.assertEqual(fc.exact_match(Session(), step, [2, 39]), 2)
+        self.assertEqual(fc.exact_match(Session(), step, [39]), 39)
+        step['args']['params']['name'] = 'Report'
+        self.assertIsNone(fc.exact_match(Session(), step, [2, 39]))
+    def setUp(self):
+        self.tmp = Path(tempfile.mkdtemp(prefix='figcraft-proposal-'))
+        self.base = json.dumps({"format": "figcraft", "version": 1, "pages": [1],
+                                "nodes": {"1": {"id": 1, "type": "page"}, "2": {"id": 2, "name": "Home"}}}).encode()
+        head = json.loads(self.base)
+        head["nodes"]["8589934593"] = {"id": 8589934593, "name": "Export"}
+        self.head = json.dumps(head).encode()
+        self.branch = {'id': 'b1', 'name': 'csv-export', 'state': 'active', 'client': 2,
+                       'baseImages': [], 'headImages': ['img1']}
+        self.proposal = self.tmp / 'sdd' / 'design' / 'csv-export.figcraft'
+        self.proposal.parent.mkdir(parents=True)
+        figcraft_zip(self.proposal, self.base, self.branch, self.base, self.head, images=['img1'])
+
+    def tearDown(self):
+        shutil.rmtree(self.tmp, ignore_errors=True)
+
+    def test_active_branch(self):
+        items = fc.read_zip(self.proposal)
+        self.assertEqual(fc.active_branch(items)['id'], 'b1')
+        self.assertIsNone(fc.active_branch({'document.json': self.base}))
+        two = dict(items)
+        two['branches/index.json'] = json.dumps({'branches': [self.branch, {**self.branch, 'id': 'b2'}]}).encode()
+        with self.assertRaisesRegex(ValueError, '2 active branches'):
+            fc.active_branch(two)
+        merged = dict(items)
+        merged['branches/index.json'] = json.dumps({'branches': [{**self.branch, 'state': 'merged'}]}).encode()
+        self.assertIsNone(fc.active_branch(merged))
+        del items['branches/b1/head.json']
+        with self.assertRaisesRegex(ValueError, 'no head.json'):
+            fc.active_branch(items)
+
+    def test_not_a_figcraft_zip(self):
+        bad = self.tmp / 'bad.figcraft'
+        bad.write_bytes(b'plain')
+        with self.assertRaisesRegex(ValueError, 'not a FigCraft 0.20 file'):
+            fc.read_zip(bad)
+
+    def test_design_view_reads_the_branch_head_with_its_images(self):
+        with fc.design_view(self.proposal) as view:
+            self.assertNotEqual(view, self.proposal)
+            with zipfile.ZipFile(view) as z:
+                self.assertEqual(z.read('document.json'), self.head)
+                self.assertIn('images/img1', z.namelist())
+            kept = view
+        self.assertFalse(kept.exists())
+        plain = self.tmp / 'main.figcraft'
+        figcraft_zip(plain, self.base)
+        with fc.design_view(plain) as view:
+            self.assertEqual(view, plain)
+
+    def test_main_side_edits_are_detected_but_saving_noise_is_not(self):
+        items = fc.read_zip(self.proposal)
+        noisy = json.loads(self.base)
+        noisy.update(name='renamed', fonts=[{'family': 'Inter'}])
+        items['document.json'] = json.dumps(noisy).encode()
+        self.assertFalse(fc.main_side_edited(items, self.branch))
+        items['document.json'] = self.head
+        self.assertTrue(fc.main_side_edited(items, self.branch))
+
+    def test_client_numbers_keep_node_ids_json_safe(self):
+        clients = {fc.client_for('feature-%d' % i, 'b%d' % i) for i in range(500)}
+        self.assertTrue(all(2 <= c <= fc.MAX_CLIENT for c in clients))
+        self.assertLess((fc.MAX_CLIENT << 32) + 2 ** 32 - 1, 2 ** 53)
+        self.assertGreater(len(clients), 490)
+        self.assertEqual(fc.client_for('a', 'b'), fc.client_for('a', 'b'))
+
+    def test_changed_frames(self):
+        base = {'nodes': {'1': {'id': 1, 'type': 'page', 'children': [2, 5]}, '2': {'id': 2, 'children': [3]},
+                          '3': {'id': 3, 'text': 'a'}, '5': {'id': 5, 'children': []}}}
+        head = json.loads(json.dumps(base))
+        head['nodes']['3']['text'] = 'b'  # a layer inside frame 2 changed
+        head['nodes']['1']['children'].append(9)
+        head['nodes']['9'] = {'id': 9}  # a new frame
+        items = {'branches/b1/base.json': json.dumps(base).encode(), 'branches/b1/head.json': json.dumps(head).encode()}
+        self.assertEqual(fc.changed_frames(items, {'id': 'b1'}), {2, 9})
+
+    def test_step_ids(self):
+        self.assertEqual(fc.with_ids({'id': '$0', 'ids': ['$1', 'x'], 'n': '$12a'}, {0: 7, 1: 8}),
+                         {'id': 7, 'ids': [8, 'x'], 'n': '$12a'})
+        with self.assertRaisesRegex(KeyError, 'step 3 returned no id'):
+            fc.with_ids({'id': '$3'}, {})
+
+    def test_merge_without_main_design_makes_the_branch_the_main_design(self):
+        rc, out, _ = run(['merge', str(self.proposal)])
+        self.assertEqual(rc, 0, out)
+        main = self.proposal.parent.parent / 'design.figcraft'
+        items = fc.read_zip(main)
+        self.assertEqual(items['document.json'], self.head)
+        self.assertIn('images/img1', items)
+        self.assertFalse(any(n.startswith('branches/') for n in items))
+        self.assertTrue(json.loads(out.splitlines()[-1])['created'])
+
+    def test_merge_refuses_main_side_edits_and_reports_an_already_merged_proposal(self):
+        main = self.proposal.parent.parent / 'design.figcraft'
+        figcraft_zip(main, self.head)
+        rc, out, _ = run(['merge', str(self.proposal)])
+        self.assertEqual(rc, 0)
+        self.assertIn('looks merged', out)
+        edited = self.tmp / 'edited.figcraft'
+        figcraft_zip(edited, self.head, self.branch, self.base, self.head)
+        rc, _, err = run(['merge', str(edited), '--main', str(main)])
+        self.assertEqual(rc, 1)
+        self.assertIn('main side', err)
+
+    def test_merge_refuses_colliding_node_ids(self):
+        main = self.proposal.parent.parent / 'design.figcraft'
+        other = json.loads(self.base)
+        other['nodes']['8589934593'] = {'id': 8589934593, 'name': 'Other'}
+        other['nodes']['3'] = {'id': 3, 'name': 'Third'}
+        head = json.loads(self.head)
+        head['nodes']['9'] = {'id': 9, 'name': 'New'}
+        clash = self.tmp / 'clash.figcraft'
+        figcraft_zip(clash, self.base, self.branch, self.base, json.dumps(head).encode())
+        figcraft_zip(main, json.dumps(other).encode())
+        rc, _, err = run(['merge', str(clash), '--main', str(main)])
+        self.assertEqual(rc, 1)
+        self.assertIn('node ids 8589934593', err)
+
+    def test_merge_and_propose_usage(self):
+        self.assertEqual(run(['merge', str(self.proposal), '--resolve', 'nope'])[0], 0)  # no main: no conflicts
+        main = self.proposal.parent.parent / 'design.figcraft'
+        figcraft_zip(main, self.base)
+        self.assertEqual(run(['merge', str(self.proposal), '--resolve', 'k=left'])[0], 2)
+        self.assertEqual(run(['propose', 'Not A Slug', '--sdd', str(self.tmp / 'sdd')])[0], 2)
+        self.assertEqual(run(['propose', 'csv-export', '--sdd', str(self.tmp / 'sdd')])[0], 1)  # exists
+        plain = self.tmp / 'plain.figcraft'
+        figcraft_zip(plain, self.base)
+        self.assertEqual(run(['merge', str(plain)])[0], 1)
 
 
 class LocateTests(unittest.TestCase):
@@ -238,6 +397,12 @@ class FakeCliTests(unittest.TestCase):
         self.state['frames'] = [f for f in FRAMES if f[0] != 'Report / exporting'] + [('Report / empty', 200)]
         self.state['frames'][0] = ('Report / default', 99)
         self.save_state()
+        # The Node column is optional; add one so the node check runs.
+        text = self.page.read_text(encoding='utf-8')
+        text = text.replace('| Frame | Change | Viewport | Scenario |\n|---|---|---|---|',
+                            '| Frame | Node | Viewport | Scenario |\n|---|---|---|---|')
+        text = text.replace('| `Report / default` | changed: Export CSV button |', '| `Report / default` | 2 |')
+        self.page.write_text(text, encoding='utf-8')
         rc, out, _ = run(['check', str(self.page)])
         self.assertEqual(rc, 1)
         self.assertIn("frame 'Report / exporting' is in the page but not in csv-export.figcraft", out)
@@ -245,8 +410,8 @@ class FakeCliTests(unittest.TestCase):
         self.assertIn("warning: frame 'Report / empty' is in csv-export.figcraft but not in the page", out)
 
     def test_check_flags_rows_without_scenario_and_annotation_drift(self):
-        text = self.page.read_text(encoding='utf-8').replace('| `Report / exporting` | 41 | 1280 px | S1 |',
-                                                             '| `Report / exporting` | 41 | 1280 px | |')
+        text = self.page.read_text(encoding='utf-8').replace('| `Report / exporting` | new | 1280 px | S1 |',
+                                                             '| `Report / exporting` | new | 1280 px | |')
         self.page.write_text(text, encoding='utf-8')
         rc, out, _ = run(['check', str(self.page)])
         self.assertEqual(rc, 1)
@@ -332,6 +497,39 @@ class FakeCliTests(unittest.TestCase):
         rc, out, _ = run(['call', str(steps), '--root', str(self.sdd), '--keep-going'])
         self.assertEqual(len(out.splitlines()), 4)
 
+    def test_call_branch_opens_the_proposal_branch_and_fills_step_ids(self):
+        proposal = self.sdd / 'design' / 'p.figcraft'
+        base = json.dumps({'nodes': {}, 'pages': []}).encode()
+        figcraft_zip(proposal, base, {'id': 'b9', 'name': 'p', 'state': 'active'}, base, base)
+        steps = self.tmp / 'steps.json'
+        steps.write_text(json.dumps([{'tool': 'make'}, {'tool': 'annotate', 'args': {'id': '$0'}},
+                                     {'tool': 'annotate', 'args': {'id': '$5'}}]), encoding='utf-8')
+        rc, out, _ = run(['call', str(steps), '--root', str(self.sdd), '--branch', str(proposal), '--keep-going'])
+        lines = [json.loads(l) for l in out.splitlines()]
+        self.assertEqual([l['step'] for l in lines], [-2, -1, 0, 1, 2])
+        self.assertEqual(json.loads(lines[0]['text'])['args'], {'path': str(proposal.resolve())})
+        self.assertEqual(json.loads(lines[1]['text'])['args'], {'command': 'branch.open', 'params': {'id': 'b9'}})
+        self.assertEqual(json.loads(lines[3]['text'])['args'], {'id': 42})
+        self.assertFalse(lines[4]['ok'])
+        self.assertIn('step 5 returned no id', lines[4]['text'])
+        self.assertEqual(rc, 1)
+        plain = self.sdd / 'design' / 'plain.figcraft'
+        figcraft_zip(plain, base)
+        self.assertEqual(run(['call', str(steps), '--root', str(self.sdd), '--branch', str(plain)])[0], 2)
+
+    def test_check_reads_the_proposal_branch_and_flags_main_side_edits(self):
+        design = self.sdd / 'design' / 'csv-export.figcraft'
+        base = json.dumps({'nodes': {}, 'pages': []}).encode()
+        head = json.dumps({'nodes': {'5': {'id': 5}}, 'pages': []}).encode()
+        branch = {'id': 'b1', 'name': 'csv-export', 'state': 'active'}
+        figcraft_zip(design, base, branch, base, head)
+        rc, out, _ = run(['check', str(self.page)])
+        self.assertEqual(rc, 0, out)
+        figcraft_zip(design, head, branch, base, head)
+        rc, out, _ = run(['check', str(self.page)])
+        self.assertEqual(rc, 1)
+        self.assertIn("edits landed on the main design side, not on branch 'csv-export'", out)
+
     def test_call_attach_is_headed(self):
         steps = self.tmp / 'steps.json'
         steps.write_text(json.dumps([{'tool': 'inspect_ui'}]), encoding='utf-8')
@@ -379,24 +577,40 @@ def real_cli():
 
 @unittest.skipUnless(real_cli(), 'FigCraft CLI not installed (set FIGCRAFT_CLI or put figcraft-cli on PATH)')
 class RealFigCraftTests(unittest.TestCase):
-    """End to end with the installed FigCraft: build the example design headless, export it, check the page."""
+    """End to end with the installed FigCraft: build the example's main design, propose the feature on a branch,
+    export it, check the page, then merge proposals into the main design."""
 
     @classmethod
     def setUpClass(cls):
         cls.tmp = Path(tempfile.mkdtemp(prefix='figcraft-real-'))
         cls.sdd = cls.tmp / 'sdd'
         (cls.sdd / 'design').mkdir(parents=True)
-        cwd = os.getcwd()
-        os.chdir(cls.tmp)  # the steps use paths relative to where the server runs
-        try:
-            cls.rc, cls.out, cls.err = run(['call', str(EXAMPLE / 'design-steps.json'), '--root', str(cls.sdd)])
-        finally:
-            os.chdir(cwd)
         cls.design = cls.sdd / 'design' / 'csv-export.figcraft'
+        cls.main = cls.sdd / 'design.figcraft'
+        with cls.cwd(cls.tmp):  # the steps use paths relative to where the server runs
+            cls.app = run(['call', str(EXAMPLE / 'app-steps.json'), '--root', str(cls.sdd)])
+            cls.proposed = run(['propose', 'csv-export', '--sdd', str(cls.sdd)])
+            cls.rc, cls.out, cls.err = run(['call', str(EXAMPLE / 'design-steps.json'), '--root', str(cls.sdd),
+                                            '--branch', str(cls.design)])
+
+    @staticmethod
+    @contextlib.contextmanager
+    def cwd(path):
+        old = os.getcwd()
+        os.chdir(path)
+        try:
+            yield
+        finally:
+            os.chdir(old)
 
     @classmethod
     def tearDownClass(cls):
         shutil.rmtree(cls.tmp, ignore_errors=True)
+
+    def steps(self, name, steps):
+        path = self.tmp / name
+        path.write_text(json.dumps(steps), encoding='utf-8')
+        return str(path)
 
     def test_build_audit_export_check_compare(self):
         self.assertEqual(self.rc, 0, self.out[-2000:] + self.err)
@@ -421,6 +635,92 @@ class RealFigCraftTests(unittest.TestCase):
                           '--image', str(exports / 'report-default.png')])
         self.assertEqual(rc, 1, out)
         self.assertIn('Message / row limit', out)
+
+    def test_merge_into_main_and_resolve_a_conflict(self):
+        self.assertEqual(self.app[0], 0, self.app[1][-1000:])
+        self.assertEqual(self.proposed[0], 0, self.proposed[2])
+        work = self.tmp / 'merge'
+        shutil.copytree(self.sdd, work / 'sdd')
+        main, design = work / 'sdd' / 'design.figcraft', work / 'sdd' / 'design' / 'csv-export.figcraft'
+        before = main.read_bytes()
+        rc, out, err = run(['merge', str(design), '--dry-run'])
+        self.assertEqual(rc, 0, out + err)
+        self.assertIn("proposal: added frame 'Report / exporting'", out)
+        self.assertEqual(main.read_bytes(), before)
+        rc, out, err = run(['merge', str(design)])
+        self.assertEqual(rc, 0, out + err)
+        self.assertNotIn('branches/index.json', zipfile.ZipFile(main).namelist())
+        rc, out, err = run(['merge', str(design)])
+        self.assertEqual(rc, 0, err)
+        self.assertIn('looks merged', out + err)
+        # Two features proposed from the merged main both retitle the report: the second merge conflicts.
+        title = {'tool': 'run_command', 'args': {'command': 'node.find', 'params': {'name': 'Title', 'root': '$0'}}}
+        frame = {'tool': 'run_command', 'args': {'command': 'node.find',
+                                                 'params': {'name': 'Report / default', 'type': 'frame'}}}
+        with self.cwd(work):
+            for feature, text in (('rename', 'Sales'), ('help-page', 'Sales report and help')):
+                rc, _, err = run(['propose', feature])
+                self.assertEqual(rc, 0, err)
+                retitle = {'tool': 'run_command', 'args': {'command': 'node.set', 'params': {
+                    'ids': ['$1'], 'props': {'characters': text}}}}
+                save = {'tool': 'save_file', 'args': {'path': 'sdd/design/%s.figcraft' % feature}}
+                note = {'tool': 'create_node', 'args': {'type': 'frame', 'name': 'Note / ' + feature,
+                                                        'x': 0, 'y': 3000, 'width': 200, 'height': 100}}
+                rc, out, err = run(['call', self.steps(feature + '.json', [frame, title, retitle, note, save]),
+                                    '--root', 'sdd', '--branch', 'sdd/design/%s.figcraft' % feature])
+                self.assertEqual(rc, 0, out + err)
+        rc, out, err = run(['merge', str(work / 'sdd' / 'design' / 'rename.figcraft')])
+        self.assertEqual(rc, 0, out + err)
+        help_page = str(work / 'sdd' / 'design' / 'help-page.figcraft')
+        rc, out, err = run(['merge', help_page])
+        self.assertEqual(rc, 1, out + err)
+        self.assertIn('Ask the user which side wins', out + err)
+        key = re.search(r'(\d+/\w+)', out[out.index('conflict'):]).group(1)
+        rc, out, err = run(['merge', help_page, '--resolve', key + '=branch'])
+        self.assertEqual(rc, 0, out + err)
+        # The resolved side won, and every merged feature's other changes are still in the main design.
+        find = lambda **params: {'tool': 'run_command', 'args': {'command': 'node.find', 'params': params}}
+        probe = [{'tool': 'open_file', 'args': {'path': 'sdd/design.figcraft'}},
+                 find(name='Title', text='Sales report and help'), find(name='Note / rename'),
+                 find(name='Note / help-page'), find(name='Report / exporting', type='frame'),
+                 find(name='Button / Export CSV')]
+        with self.cwd(work):
+            rc, out, err = run(['call', self.steps('probe.json', probe), '--root', 'sdd'])
+        self.assertEqual(rc, 0, out + err)
+        totals = [json.loads(json.loads(line)['text'])['total'] for line in out.splitlines()[1:]]
+        self.assertEqual(totals, [1, 1, 1, 1, 5])
+
+    def test_proposal_ignores_findings_the_main_design_already_had(self):
+        work = self.tmp / 'legacy'
+        (work / 'sdd').mkdir(parents=True)
+        app = json.loads((EXAMPLE / 'app-steps.json').read_text(encoding='utf-8'))
+        app = [step for step in app if step['args'].get('command') != 'design.fix']
+        app.insert(2, {'tool': 'create_node', 'args': {
+            'type': 'frame', 'name': 'Legacy / settings', 'x': 0, 'y': 2000, 'width': 400, 'height': 300,
+            'props': {'layout': 'vertical', 'padding': 13, 'gap': 7, 'fill': '#FFFFFF'},
+            'children': [{'type': 'text', 'name': 'Label', 'text': 'Old settings',
+                          'props': {'fontFamily': 'Inter', 'fontSize': 13, 'fill': '#999999'}}]}})
+        with self.cwd(work):
+            self.assertEqual(run(['call', self.steps('legacy-app.json', app), '--root', 'sdd'])[0], 0)
+            self.assertEqual(run(['propose', 'csv-export'])[0], 0)
+            rc, out, err = run(['call', str(EXAMPLE / 'design-steps.json'), '--root', 'sdd',
+                                '--branch', 'sdd/design/csv-export.figcraft'])
+            self.assertEqual(rc, 0, out + err)
+        design = work / 'sdd' / 'design' / 'csv-export.figcraft'
+        self.assertNotIn('Legacy / settings', self.frame_names(design))
+        self.assertIn('Report / default', self.frame_names(design))
+        rc, out, _ = run(['audit', str(design), '--fail-on', 'low'])
+        self.assertEqual(rc, 0, out)
+        rc, out, _ = run(['audit', str(design), '--all'])
+        self.assertEqual(rc, 1, out)
+        self.assertIn('Legacy / settings', out)
+
+    def frame_names(self, design):
+        items = fc.read_zip(design)
+        branch = fc.active_branch(items, design)
+        nodes = json.loads(items['branches/%s/head.json' % branch['id']])['nodes']
+        nodes = nodes.values() if isinstance(nodes, dict) else nodes
+        return {n.get('name') for n in nodes if int(n['id']) in fc.changed_frames(items, branch)}
 
     def test_plugin_serve_speaks_mcp(self):
         env = {**os.environ, 'CLAUDE_PROJECT_DIR': str(self.tmp)}

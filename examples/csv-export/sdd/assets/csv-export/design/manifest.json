@@ -1,12 +1,13 @@
 {
   "design": "csv-export.figcraft",
-  "design_sha256": "44e388afa845228326dd847e628e7283694b6058f1a9c97f3ee72ced74424ef6",
+  "design_sha256": "2e60e57654f62b6f60fda3b46797d7ee96b5f6b69598a1ae710f3dde192689f2",
   "figcraft": "figcraft-cli 0.20.0",
   "scale": 1,
+  "frames_exported": "added or changed by the proposal",
   "frames": [
     {
       "frame": "Report / default",
-      "page": "csv-export",
+      "page": "Reports",
       "node": 2,
       "width": 1280.0,
       "height": 720.0,
@@ -14,9 +15,18 @@
       "sha256": "b1c46c80bd19bec85bcaa1b5110cf784a9885eeb3d919b695320a22031aefd01"
     },
     {
+      "frame": "Report / default / 320",
+      "page": "Reports",
+      "node": 39,
+      "width": 320.0,
+      "height": 640.0,
+      "file": "report-default-320.png",
+      "sha256": "33ca0c409db611c3e94ea274548e5cb9c14b9cdd0498077c46f7a36424a4064b"
+    },
+    {
       "frame": "Report / exporting",
-      "page": "csv-export",
-      "node": 41,
+      "page": "Reports",
+      "node": 1364042958503941,
       "width": 1280.0,
       "height": 720.0,
       "file": "report-exporting.png",
@@ -24,26 +34,17 @@
     },
     {
       "frame": "Report / too many rows",
-      "page": "csv-export",
-      "node": 82,
+      "page": "Reports",
+      "node": 1364042958503982,
       "width": 1280.0,
       "height": 720.0,
       "file": "report-too-many-rows.png",
       "sha256": "f4c88b2a0b9605c0c6f3f5f83802e19ef46d5ae49491e7f83ff562e6ff3779f8"
     },
     {
-      "frame": "Report / default / 320",
-      "page": "csv-export",
-      "node": 123,
-      "width": 320.0,
-      "height": 640.0,
-      "file": "report-default-320.png",
-      "sha256": "33ca0c409db611c3e94ea274548e5cb9c14b9cdd0498077c46f7a36424a4064b"
-    },
-    {
       "frame": "Report / too many rows / 320",
-      "page": "csv-export",
-      "node": 150,
+      "page": "Reports",
+      "node": 1364042958504023,
       "width": 320.0,
       "height": 640.0,
       "file": "report-too-many-rows-320.png",

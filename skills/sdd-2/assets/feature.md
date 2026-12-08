@@ -54,15 +54,15 @@ Figure: the report hands its visible rows to a new CSV builder; F1 is the only f
 
 #### Design file
 
-**Design file:** `design/csv-export.figcraft` (FigCraft, relative to this page), page `csv-export`, sha256 `<first 12 characters, recorded at approval>`. At approval, `figcraft.py export` writes every frame and a `manifest.json` to `sdd/assets/csv-export/design/`, so later checks compare against what was approved.
+**Design file:** `design/csv-export.figcraft` (FigCraft proposal: branch `csv-export` of the main design `design.figcraft`; paths relative to this page), page `Reports`, sha256 `<first 12 characters, recorded at approval>`. At approval, `figcraft.py export` writes every frame the proposal adds or changes and a `manifest.json` to `sdd/assets/csv-export/design/`, so later checks compare against what was approved. After the handoff is accepted, `figcraft.py merge` merges the branch into `design.figcraft`.
 
-| Frame | Node | Viewport | Scenario |
+| Frame | Change | Viewport | Scenario |
 |---|---|---|---|
-| `Report / default` | 2 | 1280 px | S1 |
-| `Report / exporting` | 41 | 1280 px | S1 |
-| `Report / too many rows` | 82 | 1280 px | S2 (F1) |
-| `Report / default / 320` | 123 | 320 px | S1 |
-| `Report / too many rows / 320` | 150 | 320 px | S2 (F1) |
+| `Report / default` | changed: Export CSV button | 1280 px | S1 |
+| `Report / exporting` | new | 1280 px | S1 |
+| `Report / too many rows` | new | 1280 px | S2 (F1) |
+| `Report / default / 320` | changed: Export CSV button | 320 px | S1 |
+| `Report / too many rows / 320` | new | 320 px | S2 (F1) |
 
 Design review: `figcraft.py audit` reports score 100, no findings. Flow: `Export CSV` on `Report / default` leads to `Report / exporting`, or to `Report / too many rows` over the limit.
 

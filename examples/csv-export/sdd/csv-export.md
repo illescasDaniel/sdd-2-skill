@@ -54,15 +54,15 @@ None.
 
 #### Design file
 
-**Design file:** `design/csv-export.figcraft` (FigCraft, relative to this page), page `csv-export`, sha256 `44e388afa845`. At approval, `figcraft.py export` writes every frame and a `manifest.json` to `sdd/assets/csv-export/design/`, so later checks compare against what was approved.
+**Design file:** `design/csv-export.figcraft` (FigCraft proposal: branch `csv-export` of the main design `design.figcraft`; paths relative to this page), page `Reports`, sha256 `2e60e57654f6`. At approval, `figcraft.py export` writes every frame the proposal adds or changes and a `manifest.json` to `sdd/assets/csv-export/design/`, so later checks compare against what was approved. After the handoff is accepted, `figcraft.py merge` merges the branch into `design.figcraft`.
 
-| Frame | Node | Viewport | Scenario |
+| Frame | Change | Viewport | Scenario |
 |---|---|---|---|
-| `Report / default` | 2 | 1280 px | S1 |
-| `Report / exporting` | 41 | 1280 px | S1 |
-| `Report / too many rows` | 82 | 1280 px | S2 (F1) |
-| `Report / default / 320` | 123 | 320 px | S1 |
-| `Report / too many rows / 320` | 150 | 320 px | S2 (F1) |
+| `Report / default` | changed: Export CSV button | 1280 px | S1 |
+| `Report / exporting` | new | 1280 px | S1 |
+| `Report / too many rows` | new | 1280 px | S2 (F1) |
+| `Report / default / 320` | changed: Export CSV button | 320 px | S1 |
+| `Report / too many rows / 320` | new | 320 px | S2 (F1) |
 
 #### Approved frames
 
@@ -232,4 +232,4 @@ One approval: the proposal, 2026-12-08.
 
 | Gate | Date | Approved content | The user's words |
 |---|---|---|---|
-| Proposal | 2026-12-08 | Design, Spec and Architecture as on this page; design file sha256 `44e388afa845` | "approved, visible columns only" |
+| Proposal | 2026-12-08 | Design, Spec and Architecture as on this page; design file sha256 `2e60e57654f6` | "approved, visible columns only" |
