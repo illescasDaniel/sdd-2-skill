@@ -23,7 +23,7 @@ Users then update with:
 
 which updates the plugin too ("1 plugin bumped"), then `/reload-plugins` or a restart. `claude plugin update sdd-2@illescasdaniel` in a shell is the fallback.
 
-After a release you can tag it with `claude plugin tag .` (creates `sdd-2--v<version>`) and `git push --tags`.
+CI tags each new version on `main` as `sdd-2--v<version>` (the format of `claude plugin tag .`) once the tests pass, so bumping the version is all a release needs.
 
 ## Before opening a pull request
 
